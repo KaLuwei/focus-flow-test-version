@@ -1,0 +1,444 @@
+[
+  {
+    "id": "quiz-semantic",
+    "course": "html",
+    "video": "semantic",
+    "start": 8,
+    "title": "語意標籤",
+    "q": "作品集頁面的主要內容應放在哪個元素？",
+    "options": [
+      "<nav>",
+      "<main>",
+      "<aside>"
+    ],
+    "correct": 1,
+    "hint": "用 nav 包住主要導覽連結，用 main 標示頁面主內容。語意標籤讓讀者更容易找到想看的區塊。",
+    "example": "<nav>…</nav> <main>…</main>",
+    "due": 0
+  },
+  {
+    "id": "quiz-forms",
+    "course": "html",
+    "video": "forms",
+    "start": 16,
+    "title": "必填與送出",
+    "q": "哪個屬性讓瀏覽器阻止送出空白的必填欄位？",
+    "options": [
+      "placeholder",
+      "autocomplete",
+      "required"
+    ],
+    "correct": 2,
+    "hint": "替必填欄位加上 required，再使用送出按鈕。空白時先提示使用者補填。",
+    "example": "<button type=\"submit\">送出</button>",
+    "due": 0
+  },
+  {
+    "id": "quiz-box",
+    "course": "css",
+    "video": "box",
+    "start": 8,
+    "title": "盒模型的內外距",
+    "q": "卡片的文字太靠近邊框，應調整哪個屬性？",
+    "options": [
+      "padding",
+      "margin",
+      "outline"
+    ],
+    "correct": 0,
+    "hint": "在盒模型裡，padding 留出文字和邊框之間的內距。margin 則控制盒子外部的間隔。",
+    "example": "padding: 16px; margin: 8px;",
+    "due": 0
+  },
+  {
+    "id": "quiz-tokens",
+    "course": "css",
+    "video": "tokens",
+    "start": 8,
+    "title": "套用顏色",
+    "q": "如何讀取已定義的 CSS 自訂屬性 --brand？",
+    "options": [
+      "color(--brand)",
+      "var(--brand)",
+      "#brand"
+    ],
+    "correct": 1,
+    "hint": "按鈕背景用 var 讀取品牌色。之後只要修改變數，使用它的按鈕就會一起變色。",
+    "example": "background: var(--brand);",
+    "due": 0
+  },
+  {
+    "id": "quiz-flex",
+    "course": "layout",
+    "video": "flex",
+    "start": 8,
+    "title": "交叉軸置中",
+    "q": "橫向 Flex 導覽列要在交叉軸置中，該選哪個設定？",
+    "options": [
+      "justify-content: center",
+      "align-content: end",
+      "align-items: center"
+    ],
+    "correct": 2,
+    "hint": "橫向排列時，設定 align-items 為 center，讓不同高度的圖示和文字垂直置中。",
+    "example": "align-items: center;",
+    "due": 0
+  },
+  {
+    "id": "quiz-grid",
+    "course": "layout",
+    "video": "grid",
+    "start": 8,
+    "title": "三欄等寬",
+    "q": "作品牆要三欄等寬，應設定什麼？",
+    "options": [
+      "grid-template-columns: repeat(3, 1fr)",
+      "grid-row: 3",
+      "column-gap: 3fr"
+    ],
+    "correct": 0,
+    "hint": "用 repeat 建立三條一樣的欄軌。每欄各分到一份可分配空間。",
+    "example": "grid-template-columns: repeat(3, 1fr);",
+    "due": 0
+  },
+  {
+    "id": "quiz-breakpoint",
+    "course": "rwd",
+    "video": "breakpoint",
+    "start": 8,
+    "title": "媒體查詢",
+    "q": "手機預設單欄，寬螢幕才雙欄，如何設定斷點？",
+    "options": [
+      "固定 body 寬度",
+      "用 min-width 媒體查詢",
+      "用 line-height 設定"
+    ],
+    "correct": 1,
+    "hint": "逐漸加寬視窗，找到兩欄都能清楚閱讀的寬度，再用媒體查詢把它設為斷點。",
+    "example": "@media (min-width: 48rem) { … }",
+    "due": 0
+  },
+  {
+    "id": "quiz-responsiveimg",
+    "course": "rwd",
+    "video": "responsiveimg",
+    "start": 8,
+    "title": "保留圖片比例",
+    "q": "圖片隨容器縮放時，哪個設定有助維持原始比例？",
+    "options": [
+      "height: 100vh",
+      "固定寬高都為 300px",
+      "height: auto"
+    ],
+    "correct": 2,
+    "hint": "設定圖片寬度後，讓高度自動計算，就能保留原本比例，避免照片被拉長。",
+    "example": "height: auto;",
+    "due": 0
+  },
+  {
+    "id": "quiz-typeface",
+    "course": "visual",
+    "video": "typeface",
+    "start": 8,
+    "title": "調整行距",
+    "q": "長段落行與行太擠，先調整什麼？",
+    "options": [
+      "line-height",
+      "letter-spacing",
+      "font-style"
+    ],
+    "correct": 0,
+    "hint": "行高使用不帶單位的倍數，會隨文字大小調整。觀察相鄰兩行是否容易辨識。",
+    "example": "line-height: 1.65;",
+    "due": 0
+  },
+  {
+    "id": "quiz-hierarchy",
+    "course": "visual",
+    "video": "hierarchy",
+    "start": 16,
+    "title": "次要操作",
+    "q": "結帳頁只需要一個明顯的主要動作，應如何處理？",
+    "options": [
+      "所有按鈕都套滿版強色",
+      "強調結帳並降低次要按鈕的視覺權重",
+      "把文字縮到最小"
+    ],
+    "correct": 1,
+    "hint": "把查看說明改用外框按鈕，保留清楚的文字與邊界，讓主要操作更突出。",
+    "example": ".secondary { background: transparent; }",
+    "due": 0
+  },
+  {
+    "id": "quiz-events",
+    "course": "js",
+    "video": "events",
+    "start": 16,
+    "title": "同步選單狀態",
+    "q": "展開選單後，哪個屬性應隨開關同步更新？",
+    "options": [
+      "tabindex 的正負號",
+      "lang",
+      "aria-expanded"
+    ],
+    "correct": 2,
+    "hint": "點擊時切換選單的隱藏狀態。再同步更新按鈕的 aria-expanded，表達選單是否展開。",
+    "example": "menu.hidden = !menu.hidden;",
+    "due": 0
+  },
+  {
+    "id": "quiz-filter",
+    "course": "js",
+    "video": "filter",
+    "start": 16,
+    "title": "處理空結果",
+    "q": "搜尋作品時沒有符合項目，應怎麼呈現？",
+    "options": [
+      "顯示空結果與重設搜尋的提示",
+      "留下一頁空白",
+      "移除輸入欄"
+    ],
+    "correct": 0,
+    "hint": "找不到作品時，顯示沒有符合結果的提示，並提供清除搜尋條件的操作。",
+    "example": "if (!hits.length) showHint();",
+    "due": 0
+  },
+  {
+    "id": "quiz-keyboard",
+    "course": "a11y",
+    "video": "keyboard",
+    "start": 8,
+    "title": "可見焦點",
+    "q": "鍵盤使用者移動到按鈕時，應保留什麼？",
+    "options": [
+      "只能用滑鼠的提示",
+      "清楚可見的焦點樣式",
+      "自動將焦點移走"
+    ],
+    "correct": 1,
+    "hint": "替鍵盤焦點保留清楚的外框。使用者才能知道下一次按鍵會操作哪個項目。",
+    "example": ":focus-visible { outline: 3px solid; }",
+    "due": 0
+  },
+  {
+    "id": "quiz-alttext",
+    "course": "a11y",
+    "video": "alttext",
+    "start": 8,
+    "title": "裝飾圖片",
+    "q": "只為裝飾且不傳遞資訊的圖片，alt 怎麼寫？",
+    "options": [
+      "alt=\"圖片\"",
+      "省略所有替代文字屬性",
+      "alt=\"\""
+    ],
+    "correct": 2,
+    "hint": "如果波浪圖案只用來裝飾，就把替代文字設為空字串，避免重複朗讀。",
+    "example": "<img src=\"wave.svg\" alt=\"\">",
+    "due": 0
+  },
+  {
+    "id": "quiz-easing",
+    "course": "motion",
+    "video": "easing",
+    "start": 8,
+    "title": "緩動曲線",
+    "q": "按鈕 hover 要讓位移有緩入緩出效果，應調整什麼？",
+    "options": [
+      "transition-timing-function",
+      "z-index",
+      "background-size"
+    ],
+    "correct": 0,
+    "hint": "使用 ease-out 時，動作在接近終點時減速。按鈕會平順地停在新的位置。",
+    "example": "transition-timing-function: ease-out;",
+    "due": 0
+  },
+  {
+    "id": "quiz-keyframes",
+    "course": "motion",
+    "video": "keyframes",
+    "start": 16,
+    "title": "減少動態",
+    "q": "使用者偏好減少動態時應採取哪種方式？",
+    "options": [
+      "增加動畫循環",
+      "用 prefers-reduced-motion 降低或停用動畫",
+      "讓所有動畫變快兩倍"
+    ],
+    "correct": 1,
+    "hint": "當使用者偏好減少動態效果，停用非必要的位移和淡入，直接呈現可閱讀的內容。",
+    "example": "@media (prefers-reduced-motion: reduce)",
+    "due": 0
+  },
+  {
+    "id": "quiz-tables",
+    "course": "dataui",
+    "video": "tables",
+    "start": 8,
+    "title": "數字對齊",
+    "q": "哪個做法符合「數字對齊」的目的？",
+    "options": [
+      "使用等寬數字並靠右對齊，方便逐列比較。",
+      "隱藏所有狀態說明。",
+      "將整個頁面轉成一張圖片。"
+    ],
+    "correct": 0,
+    "hint": "使用等寬數字並靠右對齊，方便逐列比較。",
+    "example": "font-variant-numeric: tabular-nums;",
+    "due": 0
+  },
+  {
+    "id": "quiz-feedback",
+    "course": "contentux",
+    "video": "feedback",
+    "start": 8,
+    "title": "錯誤提示",
+    "q": "哪個做法符合「錯誤提示」的目的？",
+    "options": [
+      "在問題欄位旁說明如何修正，並將提示與欄位連結。",
+      "隱藏所有狀態說明。",
+      "將整個頁面轉成一張圖片。"
+    ],
+    "correct": 0,
+    "hint": "在問題欄位旁說明如何修正，並將提示與欄位連結。",
+    "example": "aria-describedby=\"email-hint\"",
+    "due": 0
+  },
+  {
+    "id": "quiz-wayfinding",
+    "course": "discovery",
+    "video": "wayfinding",
+    "start": 8,
+    "title": "目前位置",
+    "q": "哪個做法符合「目前位置」的目的？",
+    "options": [
+      "讓目前頁有醒目的文字標記，並提供語意狀態。",
+      "隱藏所有狀態說明。",
+      "將整個頁面轉成一張圖片。"
+    ],
+    "correct": 0,
+    "hint": "讓目前頁有醒目的文字標記，並提供語意狀態。",
+    "example": "aria-current=\"page\"",
+    "due": 0
+  },
+  {
+    "id": "quiz-imgperf",
+    "course": "perf",
+    "video": "imgperf",
+    "start": 8,
+    "title": "延後載入",
+    "q": "哪個做法符合「延後載入」的目的？",
+    "options": [
+      "折線下方的圖片接近畫面時才下載，首屏主圖優先載入。",
+      "隱藏所有狀態說明。",
+      "將整個頁面轉成一張圖片。"
+    ],
+    "correct": 0,
+    "hint": "折線下方的圖片接近畫面時才下載，首屏主圖優先載入。",
+    "example": "loading=\"lazy\"",
+    "due": 0
+  },
+  {
+    "id": "quiz-bookmark",
+    "course": "eventlab",
+    "video": "bookmark",
+    "start": 8,
+    "title": "翻轉狀態",
+    "q": "收藏兩次要回到未收藏，用哪塊？",
+    "options": [
+      "固定設為 true",
+      "翻轉布林值",
+      "只改按鈕顏色"
+    ],
+    "correct": 1,
+    "hint": "同一個按鈕按兩次應該回到原點。翻轉布林值讓 true 和 false 交替。",
+    "example": "saved = !saved",
+    "due": 0
+  },
+  {
+    "id": "quiz-stockgate",
+    "course": "branchlab",
+    "video": "stockgate",
+    "start": 8,
+    "title": "先檢查再扣",
+    "q": "哪個順序能避免超賣？",
+    "options": [
+      "先扣一件，再檢查",
+      "每次都扣一件",
+      "先檢查庫存，再扣一件"
+    ],
+    "correct": 2,
+    "hint": "庫存是零就結束這一次處理。把守門條件接在扣庫存之前，才能防止負數。",
+    "example": "if (stock <= 0) return",
+    "due": 0
+  },
+  {
+    "id": "quiz-gridwall",
+    "course": "gridlab",
+    "video": "gridwall",
+    "start": 8,
+    "title": "卡片下限",
+    "q": "卡片下限 120px、間距 12px，三欄至少多寬？",
+    "options": [
+      "384px",
+      "360px",
+      "396px"
+    ],
+    "correct": 0,
+    "hint": "每張卡至少 120 像素，超過的空間平均分配。第三張放不下就換行。",
+    "example": "repeat(auto-fit, minmax(120px, 1fr))",
+    "due": 0
+  },
+  {
+    "id": "quiz-easerace",
+    "course": "easelab",
+    "video": "easerace",
+    "start": 8,
+    "title": "改變緩動",
+    "q": "想要一開始快、接近終點慢，選哪條曲線？",
+    "options": [
+      "linear",
+      "ease-out",
+      "ease-in"
+    ],
+    "correct": 1,
+    "hint": "ease-out 在開頭走得快，終點前放慢。兩個標記仍會同時到達。",
+    "example": "easing: \"ease-out\"",
+    "due": 0
+  },
+  {
+    "id": "quiz-keybounce",
+    "course": "keylab",
+    "video": "keybounce",
+    "start": 8,
+    "title": "放置最高點",
+    "q": "一秒的動畫在 300 毫秒到最高點，offset 是多少？",
+    "options": [
+      "0.7",
+      "3",
+      "0.3"
+    ],
+    "correct": 2,
+    "hint": "offset 表示整段時間的比例。把最高點放在 30%，球會在前段升起，後段落下。",
+    "example": "offset: 0.3",
+    "due": 0
+  },
+  {
+    "id": "quiz-readmeter",
+    "course": "scrolllab",
+    "video": "readmeter",
+    "start": 8,
+    "title": "真正的總路程",
+    "q": "捲到最底時要得到 100%，分母該用什麼？",
+    "options": [
+      "全文高度減可視高度",
+      "全文高度",
+      "可視高度"
+    ],
+    "correct": 0,
+    "hint": "文章到底時，還有一個視窗高度留在螢幕上。分母要用全文高度減去可視高度。",
+    "example": "scrollHeight - clientHeight",
+    "due": 0
+  }
+]

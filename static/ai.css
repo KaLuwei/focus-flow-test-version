@@ -1,0 +1,42 @@
+.aiStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.aiStats>div{display:grid;gap:6px;padding:16px 19px;background:white;border:1px solid var(--line);border-radius:15px}
+.aiStats strong{font-size:clamp(20px,2vw,27px);font-weight:660;line-height:1.25;color:#46337a}
+.aiStats>div:first-child{background:#322651;border-color:transparent}
+.aiStats>div:first-child small{color:#e5dcfc}
+.aiStats>div:first-child strong{color:white}
+.material{padding:15px 0 19px}
+.material+.material{border-top:1px solid var(--line);margin-top:0}
+.material .actions button,.votes button{font-size:14px}
+.job,.proof,#curateSource:not(:empty){background:#f5f4fb;border-radius:11px;padding:12px 14px;margin-top:10px;overflow-wrap:anywhere}
+.job.failed{background:#fff2eb}
+.job.done{background:#eff8f5}
+.job progress{margin:6px 0}
+.proof p{font-size:15px;line-height:1.7}
+.proof small{color:#584887}
+.auditItem{border-top:1px solid var(--line);padding:14px 3px}
+.auditItem>summary{font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.auditItem>summary span{display:block;font-size:13px;font-weight:450;color:#615d71;margin:4px 0 0 18px}
+.auditGrid,.editGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:16px;align-items:start}
+#textEditor{width:min(1150px,95vw);max-width:95vw;max-height:94vh;padding:24px}
+#textEditor .editGrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+#editCues{max-height:32vh;overflow:auto;display:grid;align-content:start;gap:4px}
+.editCue{display:grid;grid-template-columns:105px 1fr;text-align:left;align-items:baseline;gap:9px;border-color:transparent;font-size:14px}
+.editCue time{font-size:13px;color:#61488e;font-variant-numeric:tabular-nums}
+.editCue span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#editPanel label,#editPanel input,#editPanel textarea,#aiCurate label,#aiCurate select{width:100%;min-width:0}
+.timings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#editError{color:#913e23;font-size:14px}
+#editSearch{max-width:74%}
+#editFilm{max-height:36vh}
+#aiCurate{grid-template-columns:minmax(0,1fr)}
+#aiConfig .notice{font-size:14px}
+#editPanel textarea{line-height:1.7}
+@media(max-width:860px){
+  .aiStats{grid-template-columns:1fr 1fr;gap:9px}
+  .aiStats>div{padding:12px 15px}
+  .auditGrid,#textEditor .editGrid{grid-template-columns:minmax(0,1fr);gap:16px}
+  #textEditor{padding:16px}
+  #editCues{max-height:146px}
+  .editCue{grid-template-columns:90px 1fr;padding:8px}
+  .editGrid .film{max-height:25vh}
+}

@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FocusFlow AI 網頁設計分鏡工作室</title><body style="max-width:840px;margin:22px auto;padding:0 10px"><div id="ff-board6" lang="zh-Hant">
+<style>
+#ff-board6{color-scheme:light dark;--ink:light-dark(#24213c,#f0edf8);--sheet:light-dark(#fff,#242330);--edge:light-dark(#dfdaee,#49455a);--tint:light-dark(#f3effc,#352e4b);--brand:light-dark(#5c429c,#bfa9fc);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;color:var(--ink);background:var(--sheet);border:1px solid var(--edge);border-radius:17px;overflow:hidden}
+#ff-board6 *{box-sizing:border-box;min-width:0}
+#ff-board6 .ffbar,#ff-board6 .ffrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#ff-board6 .ffbar{padding:14px 18px;justify-content:space-between;border-bottom:1px solid var(--edge)}
+#ff-board6 .ffmark{font-size:19px;letter-spacing:-.6px;font-weight:750;color:var(--brand)}
+#ff-board6 button,#ff-board6 input,#ff-board6 textarea,#ff-board6 select{font:inherit;background:var(--sheet);color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:8px 10px;max-width:100%}
+#ff-board6 button[aria-pressed=true],#ff-board6 .ffgo{background:#594096;color:#fff;border-color:#594096}
+#ff-board6 label{display:grid;gap:4px;font-weight:550}#ff-board6 input,#ff-board6 textarea,#ff-board6 select{width:100%;font-weight:400}
+#ff-board6 .ffstrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:14px 16px}
+#ff-board6 .ffstrip button{font-variant-numeric:tabular-nums;padding:9px 2px}
+#ff-board6 .ffgrid{display:grid;grid-template-columns:minmax(170px,.83fr) minmax(0,1.17fr);gap:18px;padding:0 16px 16px;align-items:start}
+#ff-board6 .ffstack{display:grid;gap:10px}#ff-board6 canvas{display:block;width:100%;max-width:268px;margin:auto;border-radius:13px;aspect-ratio:9/16}
+#ff-board6 .ffduo{display:grid;grid-template-columns:minmax(0,1fr) 95px;gap:8px}
+#ff-board6 .ffquote{background:var(--tint);padding:12px;border-radius:9px;overflow-wrap:anywhere}
+#ff-board6 #fferr{color:light-dark(#9e2733,#ffb3b5)}
+#ff-board6 details{padding:12px 16px;border-top:1px solid var(--edge)}
+#ff-board6 summary{font-weight:600}#ff-board6 details[open] summary{margin-bottom:12px}#ff-board6 button,#ff-board6 summary{cursor:pointer}
+@media(max-width:500px){#ff-board6 .ffgrid{grid-template-columns:1fr}#ff-board6 .ffstrip{grid-template-columns:repeat(4,1fr)}#ff-board6 canvas{max-width:195px}#ff-board6 .ffstrip button{padding:10px 2px}}
+</style>
+<div class="ffbar"><span class="ffmark">FocusFlow AI</span><span id="ffclock" aria-live="polite"></span></div>
+<div style="padding:14px 16px 0"><label>網頁設計教材<select id="ffcourse"></select></label></div><div class="ffstrip" id="ffnav" aria-label="選擇分鏡"></div>
+<div class="ffgrid">
+<div class="ffstack"><div style="position:relative"><canvas id="ffpic" width="540" height="960" role="img" aria-label="直式短片分鏡預覽"></canvas><canvas id="ffprevious" width="540" height="960" style="position:absolute;inset:0;opacity:0;pointer-events:none" aria-hidden="true"></canvas></div>
+<div class="ffrow"><button id="ffplay" class="ffgo">連續預覽</button><span id="ffnow"></span></div>
+<label>影片配色<select id="fftheme"><option value="ink">深紫夜色</option><option value="jade">青綠黑板</option><option value="paper">暖白紙張</option></select></label></div>
+<div class="ffstack">
+<label>短片主題<input id="fftopic" maxlength="30"></label>
+<div class="ffduo"><label>分鏡標題<input id="fftitle" maxlength="20"></label><label>秒數<input id="ffseconds" type="number" min="2" max="12" step="1"></label></div>
+<label>口白與字幕<textarea id="ffline" maxlength="80" rows="3"></textarea></label>
+<label>畫面建議<input id="ffvisual" maxlength="160"></label>
+<label>引用片段<select id="ffref"></select></label>
+<div id="ffbody" class="ffquote"></div>
+<span role="alert" id="fferr"></span>
+</div></div>
+<details><summary>編輯教材與時間碼</summary><div class="ffstack">
+<label>來源影片名稱<input id="ffvideo" maxlength="60"></label>
+<div class="ffduo"><label>開始秒數<input type="number" min="0" id="ffstart"></label><label>結束秒數<input type="number" min="1" id="ffend"></label></div>
+<label>所選引用的原文<textarea id="ffraw" rows="3" maxlength="600"></textarea></label>
+</div></details>
+<details><summary>匯出與匯入</summary><div class="ffstack"><div class="ffrow"><button id="ffjson" class="ffgo">匯出分鏡 JSON</button><button id="ffsrt">匯出字幕 SRT</button><button id="ffselect">全選文字</button></div><label>匯出文字或貼上分鏡 JSON<textarea rows="6" id="ffdata"></textarea></label><div class="ffrow"><button id="ffimport">套用貼上的 JSON</button><button id="ffundo">復原上次匯入</button></div><div id="ffstatus" role="status"></div></div></details>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('ff-board6'),get=k=>root.querySelector('#ff'+k);
+const reelRefs=e=>e.context,fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+let reelTheme='ink',index=0,timer=0,prev=null;
+const palettes={ink:['#221e43','#393367','#c8bcff','#fffef9','#83ebc8'],jade:['#073e42','#11595c','#9bebe0','#fffbe6','#f6c975'],paper:['#faf5e6','#eee5d0','#76462d','#342520','#ad492d']};
+function drawReel(canvas,s,rows,i){
+ const ctx=canvas.getContext('2d'),[bg,panel,accent,ink,high]=palettes[reelTheme],r=rows[i];
+ const font=(size,weight=600)=>{ctx.font=weight+' '+size+'px -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif'};
+ const text=(v,x,y,c,w=452)=>{ctx.fillStyle=c;ctx.fillText(v,x,y,w)};
+ const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+ const dot=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()};
+ rect(0,0,540,960,bg);
+ font(23,750);text('FocusFlow  /  AI',40,67,ink);font(21);text('0'+(i+1)+'   /   08',397,67,accent);
+ for(let n=0;n<8;n++)rect(40+n*58,91,52,5,n<=i?high:panel);
+ font(24);text(s.topic,40,148,accent);rect(40,182,460,228,panel);
+ ctx.save();ctx.beginPath();ctx.rect(40,182,460,228);ctx.clip();
+ rect(74,207,392,179,bg);rect(74,207,392,32,accent);
+ for(let n=0;n<3;n++)dot(94+n*15,223,4,bg);
+ font(19,700);text('WEB   /   0'+(i+1),100,276,high);
+ const item=reelRefs(s.evidence).find(x=>x.id===r.ref);
+ const code=item?.code||r.visual;
+ font(21,500);text(code,100,317,ink,340);
+ for(let j=0;j<3;j++)rect(100+j*113,343,101,18,j===i%3?high:panel);
+ ctx.restore();font(25,650);text(r.title,40,472,high);
+ let size=42,lines;
+ do{
+  font(size,660);lines=[];let line='';
+  for(const ch of r.line.replace(/\s+/g,' ')){
+   if(ctx.measureText(line+ch).width>454){lines.push(line);line=''}line+=ch;
+  }
+  lines.push(line);
+  if(lines.length*size*1.38<=300)break;
+  size-=2;
+ }while(size>=20);
+ lines.forEach((line,j)=>text(line,40,516+size*.78+j*size*1.38,ink));
+ const ref=reelRefs(s.evidence).find(x=>x.id===r.ref)||s.evidence;
+ rect(40,839,460,1,accent);font(20,500);text(ref.videoTitle,40,883,accent);
+ font(19);text('原課程   '+fmt(ref.start)+' – '+fmt(ref.end),40,921,ink);
+}
+
+const library=[{"id":"semantic","course":"html","title":"用語意標籤搭出首頁","question":"語意標籤如何區分導覽和主要內容？","sections":[["頁面主標題","<h1>我的作品集</h1>","用 h1 說明這一頁的主題。下方用 h2 區分作品和聯絡方式。","h1,h2,標題,層級"],["語意標籤","<nav>…</nav> <main>…</main>","用 nav 包住主要導覽連結，用 main 標示頁面主內容。語意標籤讓讀者更容易找到想看的區塊。","語意標籤,語義,nav,main,主內容,導覽"],["頁內連結","<a href=\"#work\">作品</a>","在作品區塊加上 id=\"work\"。按下導覽列的作品連結，瀏覽器就會跳到這個位置。","錨點,連結,href,id,跳轉"]]},{"id":"forms","course":"html","title":"讓聯絡表單更好填","question":"標籤要怎麼連到輸入欄？","sections":[["欄位名稱","<label for=\"mail\">信箱</label>","讓 label 的 for 對應輸入欄的 id。點選「信箱」文字時，焦點就能移到對應的欄位。","標籤,label,for,欄位"],["輸入格式","<input id=\"mail\" type=\"email\">","將輸入欄的 type 設為 email。送出時，瀏覽器會檢查有內容的欄位是否符合信箱格式。","email,type,輸入格式,信箱"],["必填與送出","<button type=\"submit\">送出</button>","替必填欄位加上 required，再使用送出按鈕。空白時先提示使用者補填。","必填,required,送出,submit"]]},{"id":"box","course":"css","title":"卡片為什麼會超出容器？","question":"盒模型的 padding 與 margin 差在哪裡？","sections":[["內容與邊框",".card { border: 1px solid; }","每個元素都能想成一個盒子。邊框圍住內容與內距，可以用它看清區塊的範圍。","邊框,border,內容"],["盒模型的內外距","padding: 16px; margin: 8px;","在盒模型裡，padding 留出文字和邊框之間的內距。margin 則控制盒子外部的間隔。","盒模型,內距,外距,padding,margin"],["控制總寬","box-sizing: border-box;","設定 border-box 後，指定寬度會包含內距與邊框。卡片加厚邊框時，外框寬度能維持不變。","box-sizing,border-box,總寬,溢出"]]},{"id":"tokens","course":"css","title":"用 CSS 變數統一配色","question":"如何一起更換所有按鈕的品牌色？","sections":[["定義品牌色",":root { --brand: #5145ad; }","在根元素定義名為 brand 的自訂屬性，讓不同元件共用同一組品牌色。","根元素,自訂屬性,brand,品牌色"],["套用顏色","background: var(--brand);","按鈕背景用 var 讀取品牌色。之後只要修改變數，使用它的按鈕就會一起變色。","變數,按鈕,配色,var"],["局部覆寫",".promo { --brand: #126451; }","在活動區塊重新指定品牌色，區塊內的按鈕便會繼承新色，其他區塊維持原樣。","繼承,覆寫,局部"]]},{"id":"flex","course":"layout","title":"用 Flexbox 排導覽列","question":"如何使導覽項目垂直置中？","sections":[["建立彈性容器","display: flex;","將導覽列設為 flex 容器，直接子元素預設沿著橫向主軸排列。","flex,容器,主軸"],["交叉軸置中","align-items: center;","橫向排列時，設定 align-items 為 center，讓不同高度的圖示和文字垂直置中。","置中,垂直,交叉軸,align-items"],["分配剩餘空間","justify-content: space-between;","使用 space-between，首尾項目靠向兩端，剩下的空間平均分配在項目之間。","justify-content,space-between,間隔"]]},{"id":"grid","course":"layout","title":"把作品排成網格","question":"怎麼把作品牆平均分成三欄？","sections":[["建立網格","display: grid;","先將作品清單設成網格容器，每張作品卡就會成為一個網格項目。","grid,網格,作品牆"],["三欄等寬","grid-template-columns: repeat(3, 1fr);","用 repeat 建立三條一樣的欄軌。每欄各分到一份可分配空間。","三欄,等寬,repeat,1fr"],["統一間距","gap: 16px;","在容器設定 gap，同時控制列與欄的間距，外框周圍的空間另用內距處理。","gap,間距,欄距"]]},{"id":"breakpoint","course":"rwd","title":"手機優先與版面斷點","question":"何時該加上媒體查詢？","sections":[["手機優先",".list { display: grid; }","先讓內容在窄螢幕以單欄呈現。把最重要的標題和操作放在容易看到的位置。","手機優先,單欄,窄螢幕"],["媒體查詢","@media (min-width: 48rem) { … }","逐漸加寬視窗，找到兩欄都能清楚閱讀的寬度，再用媒體查詢把它設為斷點。","媒體查詢,斷點,media,寬度"],["切換雙欄","grid-template-columns: 1fr 1fr;","在斷點以上套用雙欄配置。縮回手機寬度時，檢查長標題有沒有造成水平捲動。","雙欄,水平捲動,手機版"]]},{"id":"responsiveimg","course":"rwd","title":"讓圖片跟著螢幕縮放","question":"怎麼讓圖片縮小又不變形？","sections":[["避免超寬","max-width: 100%;","圖片的最大寬度設為容器的百分之百。當螢幕變窄，圖片就能跟著縮小。","max-width,縮放,超寬"],["保留圖片比例","height: auto;","設定圖片寬度後，讓高度自動計算，就能保留原本比例，避免照片被拉長。","比例,變形,高度,auto"],["縮圖裁切","object-fit: cover;","把縮圖放進固定長寬的框內，使用 cover 讓圖片填滿框。記得確認主體沒有被裁掉。","cover,裁切,object-fit,縮圖"]]},{"id":"typeface","course":"visual","title":"建立文字層級","question":"內文行距要怎麼調整？","sections":[["建立層級","h1 { font-size: 2rem; }","用較大的字級突顯主標題。次標題與內文逐步縮小，讓讀者可以快速掃讀。","字級,層級,rem"],["調整行距","line-height: 1.65;","行高使用不帶單位的倍數，會隨文字大小調整。觀察相鄰兩行是否容易辨識。","行高,行距,line-height"],["控制行長","max-width: 38em;","限制文章區塊的最大寬度，避免寬螢幕上一行文字太長，讀者換行時不容易迷失。","行長,閱讀,文章"]]},{"id":"hierarchy","course":"visual","title":"讓主要按鈕更容易找到","question":"如何突顯主要操作？","sections":[["辨識主任務",".primary { font-weight: 700; }","先決定這一頁最重要的操作。以報名頁為例，讓讀者一眼就能找到報名按鈕。","主按鈕,主要操作,報名"],["色彩對比","color: white; background: #342584;","按鈕文字和底色要有足夠對比。用對比檢查工具確認文字在不同狀態都能看清楚。","對比,色彩,底色"],["次要操作",".secondary { background: transparent; }","把查看說明改用外框按鈕，保留清楚的文字與邊界，讓主要操作更突出。","次要操作,外框,層次"]]},{"id":"events","course":"js","title":"點擊按鈕展開選單","question":"怎麼監聽按鈕點擊事件？","sections":[["找到按鈕","const btn = document.querySelector(\"button\");","用 querySelector 選取頁面中的第一個按鈕。確認按鈕已經載入，再綁定事件。","選取,querySelector,DOM"],["監聽點擊","btn.addEventListener(\"click\", toggle);","用 addEventListener 監聽點擊事件。把處理函式交給它，點擊時才執行。","點擊,click,事件,監聽,addEventListener"],["同步選單狀態","menu.hidden = !menu.hidden;","點擊時切換選單的隱藏狀態。再同步更新按鈕的 aria-expanded，表達選單是否展開。","選單,hidden,展開,aria-expanded"]]},{"id":"filter","course":"js","title":"即時篩選作品清單","question":"搜尋框輸入後如何篩選作品？","sections":[["讀取搜尋字串","const q = input.value.trim();","監聽搜尋欄的 input 事件。每次輸入時讀取內容，先移除頭尾多餘空白。","搜尋,input,trim"],["比對作品名稱","items.filter(x => x.title.includes(q))","用 filter 逐筆檢查標題。只留下包含搜尋文字的作品，再更新清單。","篩選,filter,includes"],["處理空結果","if (!hits.length) showHint();","找不到作品時，顯示沒有符合結果的提示，並提供清除搜尋條件的操作。","空結果,搜尋條件,提示"]]},{"id":"keyboard","course":"a11y","title":"不用滑鼠也能操作","question":"為什麼要保留鍵盤焦點？","sections":[["鍵盤巡覽","Tab　／　Shift + Tab","用 Tab 鍵依序移動焦點，再用 Shift 加 Tab 回到上一個操作項目。","鍵盤,tab,巡覽"],["可見焦點",":focus-visible { outline: 3px solid; }","替鍵盤焦點保留清楚的外框。使用者才能知道下一次按鍵會操作哪個項目。","焦點,外框,focus-visible"],["原生按鈕","<button type=\"button\">展開</button>","需要觸發動作時使用原生按鈕。鍵盤使用者可以按 Enter 或空白鍵操作。","原生按鈕,空白鍵,enter"]]},{"id":"alttext","course":"a11y","title":"寫出有用的替代文字","question":"裝飾圖片需要填寫替代文字嗎？","sections":[["描述資訊","alt=\"紅色背包的側邊拉鍊\"","先想像圖片消失後會缺少哪一項資訊。把這個重點寫進替代文字。","替代文字,alt,資訊"],["裝飾圖片","<img src=\"wave.svg\" alt=\"\">","如果波浪圖案只用來裝飾，就把替代文字設為空字串，避免重複朗讀。","裝飾圖片,空字串,朗讀"],["連結圖片","alt=\"回到首頁\"","如果圖片是連結唯一的內容，替代文字應說明連結目的，例如回到首頁。","連結圖片,目的,首頁"]]},{"id":"easing","course":"motion","title":"讓按鈕動得更自然","question":"緩動曲線如何影響轉場？","sections":[["指定過渡屬性","transition: transform 240ms;","把過渡效果限定在需要變化的屬性，例如按鈕位移，避免其他樣式一起變動。","transition,過渡,位移"],["緩動曲線","transition-timing-function: ease-out;","使用 ease-out 時，動作在接近終點時減速。按鈕會平順地停在新的位置。","緩動,轉場,曲線,ease-out"],["小幅移動","transform: translateY(-3px);","游標移入按鈕時向上移動三個像素。移出時沿相同的過渡設定回到原位。","translateY,移動,游標"]]},{"id":"keyframes","course":"motion","title":"淡入動畫與減少動態","question":"如何照顧希望減少動畫的使用者？","sections":[["起始畫面","from { opacity: 0; }","在關鍵影格的起點把不透明度設為零，準備讓內容從透明狀態開始出現。","起點,opacity,透明度"],["結束畫面","to { opacity: 1; }","結束時將不透明度調到一。替元素指定動畫名稱和持續時間，完成淡入效果。","淡入,動畫,結束,keyframes"],["減少動態","@media (prefers-reduced-motion: reduce)","當使用者偏好減少動態效果，停用非必要的位移和淡入，直接呈現可閱讀的內容。","減少動態,減少動畫,偏好,reduced"]]}];
+function lessonModel(l){
+ const context=l.sections.map(([title,code,body],i)=>({id:l.id+'-'+i,videoTitle:l.title,title,body,code,start:i*8,end:i*8+8}));
+ const [a,b,c]=context;
+ const scenes=[['先想一想',l.question,0], [a.title,a.body,0],['試著寫寫看',a.code,0],[b.title,b.body,1],['關鍵語法',b.code,1],[c.title,c.body,2],['實際操作',c.code,2],['回顧重點',l.question+' 試著在自己的網頁上驗證。',1]].map(([title,line,k])=>({title,line,seconds:Math.min(8,Math.max(4,Math.ceil(line.length/6))),visual:context[k].code,ref:context[k].id}));
+ return {topic:l.title,theme:'ink',evidence:{context},scenes};
+}
+let model=lessonModel(library[0]);
+const drafts=new Map();
+get('course').replaceChildren(...library.map((x,i)=>new Option(String(i+1).padStart(2,'0')+'　'+x.title,i)));
+let selected=0;
+get('course').onchange=()=>{drafts.set(selected,model);selected=Number(get('course').value);swap(drafts.get(selected)||lessonModel(library[selected]));prev=null;get('data').value='';get('status').textContent=''};
+function total(m){return m.scenes.reduce((a,r)=>a+r.seconds,0)}
+function problem(m){
+ const str=(x,max)=>typeof x==='string'&&x.trim().length>0&&x.length<=max;
+ const refs=m?.evidence?.context;
+ if(!str(m?.topic,30)||!Array.isArray(refs)||refs.length<1||refs.length>3||!Array.isArray(m.scenes)||m.scenes.length!==8)return '需有主題、1 至 3 個引用及 8 個分鏡。';
+ if(refs.some(x=>!str(x?.id,80)||!str(x.videoTitle,60)||!str(x.body,600)||!Number.isFinite(x.start)||x.start<0||!Number.isFinite(x.end)||x.end<=x.start))return '請確認教材名稱、原文和起訖秒數。';
+ const bad=m.scenes.findIndex(r=>!str(r?.title,20)||!str(r.line,80)||!str(r.visual,160)||!refs.some(x=>x.id===r.ref)||!Number.isInteger(r.seconds)||r.seconds<2||r.seconds>12);
+ if(bad>=0)return '請檢查第 '+(bad+1)+' 鏡的文字、引用與秒數（2 至 12 秒）。';
+ return total(m)>60?'總長超過 60 秒，請縮短部分鏡頭。':'';
+}
+function ref(){return reelRefs(model.evidence).find(x=>x.id===model.scenes[index].ref)}
+function paint(){
+ const row=model.scenes[index],start=total({scenes:model.scenes.slice(0,index)});
+ get('clock').textContent='第 '+(index+1)+' 鏡　·　'+total(model)+' / 60 秒';
+ get('now').textContent=fmt(start)+' – '+fmt(start+row.seconds);
+ get('err').textContent=problem(model);get('body').textContent=ref().body;
+ get('pic').setAttribute('aria-label',row.title+'。'+row.line);
+ drawReel(get('pic'),model,model.scenes,index);
+}
+function show(i){
+ if(i!==index&&get("pic").animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){const pic=get("pic"),old=get("previous");old.getContext("2d").drawImage(pic,0,0);old.getAnimations().forEach(a=>a.cancel());old.animate([{opacity:1},{opacity:0}],{duration:750,easing:"ease-in-out"})}
+ index=i;const r=model.scenes[i];
+ get('topic').value=model.topic;get('theme').value=reelTheme;
+ for(const k of ['title','line','visual','seconds'])get(k).value=r[k];
+ get('ref').replaceChildren(...reelRefs(model.evidence).map((x,n)=>new Option('片段 '+(n+1)+'　'+fmt(x.start)+' – '+fmt(x.end),x.id,false,x.id===r.ref)));
+ get('raw').value=ref().body;get('video').value=ref().videoTitle;
+ for(const k of ['start','end'])get(k).value=ref()[k];
+ [...get('nav').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i?'true':'false'));paint();
+}
+function stop(){clearTimeout(timer);timer=0;get('play').textContent='連續預覽'}
+function run(i){if(i===8){stop();return}show(i);get('play').textContent='停止預覽';timer=setTimeout(()=>run(i+1),model.scenes[i].seconds*1000+(i===0?-375:i===7?375:0))}
+for(let i=0;i<8;i++){const b=document.createElement('button');b.textContent='0'+(i+1);b.setAttribute('aria-label','第 '+(i+1)+' 鏡');b.onclick=()=>{stop();show(i)};get('nav').append(b)}
+get('play').onclick=()=>{if(timer)stop();else if(!problem(model))run(0);else paint()};
+for(const k of ['title','line','visual','seconds','topic','start','end','raw','video']){
+ get(k).oninput=()=>{stop();const v=get(k).value;
+ if(k==='topic')model.topic=v;
+ else if(k==='video')ref().videoTitle=v;
+ else if(k==='raw')ref().body=v;
+ else if(k==='start'||k==='end')ref()[k]=Number(v);
+ else model.scenes[index][k]=k==='seconds'?Number(v):v;
+ paint()};
+}
+get('ref').onchange=()=>{stop();model.scenes[index].ref=get('ref').value;show(index)};
+get('theme').onchange=()=>{model.theme=reelTheme=get('theme').value;paint()};
+function emit(kind){
+ stop();const err=problem(model);if(err){get('status').textContent=err;return}
+ let at=0;const time=n=>'00:'+String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+',000';
+ const data=kind==='json'?JSON.stringify(model,null,2):model.scenes.map((r,i)=>{const a=at;at+=r.seconds;return (i+1)+'\n'+time(a)+' --> '+time(at)+'\n'+r.line.replace(/\s+/g,' ')+'\n'}).join('\n');
+ get('data').value=data;get('status').textContent='已產生 '+kind.toUpperCase()+'。請全選並複製文字保存。';
+}
+get('json').onclick=()=>emit('json');get('srt').onclick=()=>emit('srt');
+get('select').onclick=()=>{get('data').focus();get('data').select()};
+function swap(next){
+ stop();prev=model;model=next;reelTheme=Object.keys(palettes).includes(next.theme)?next.theme:'ink';model.theme=reelTheme;show(0);
+}
+get('import').onclick=()=>{try{const x=JSON.parse(get('data').value),err=problem(x);if(err)throw Error(err);swap(x);get('status').textContent='已匯入 8 個分鏡。'}catch(e){get('status').textContent='匯入失敗，原稿已保留。'+e.message}};
+get('undo').onclick=()=>{if(prev){swap(prev);get('status').textContent='已切換回上一份分鏡。'}else get('status').textContent='目前沒有可復原的匯入。'};
+show(0);
+})();
+</script></body></html>

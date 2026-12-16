@@ -1,0 +1,1025 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>focus flow test version</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#20213c;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}button,textarea,input,select{font:inherit;color:inherit;min-width:0;max-width:100%;background:white;border:1px solid #dadbea;border-radius:9px;padding:7px 12px}button,select,summary{cursor:pointer}button:hover{background:#eeebfa}button:disabled{opacity:.5;cursor:default}button.on,button.main{background:#5945ab;color:#fff;border-color:#5945ab}h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,2.6vw,29px);letter-spacing:-.6px}h2{font-size:18px}h3{font-size:15px}small,footer{font-size:13px;color:#636680}.row,.group,.brand,.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row,.head{justify-content:space-between}.brand{font-size:22px;font-weight:750;letter-spacing:-.8px}.brand i{background:#5a46aa;border-radius:10px;color:white;width:36px;text-align:center;font:italic bold 29px/36px Georgia}.brand em{font:700 12px system-ui;color:#624baf;letter-spacing:1px}header{background:white;border-bottom:1px solid #dedfeb}.head,#page{max-width:1480px;padding:14px clamp(14px,3vw,40px);margin:auto}#page{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;padding-top:24px}main,aside{min-width:0}.box,.shelf{background:white;border-radius:15px;padding:16px;border:1px solid #e1e3ee;margin-bottom:14px}.shelf{padding:13px 10px}.shelf h3{margin:13px 8px 5px;font-size:13px;color:#555678}.shelf button{display:block;width:100%;text-align:left;border:0;font-size:14px;padding:8px 9px}.shelf button.current{background:#ede9fc;color:#43348b;font-weight:650}.shelf button small{display:block;font-size:12px}.shelf select{width:100%}.metric{background:#2b2853;border-radius:15px;padding:17px;color:white;margin-bottom:14px}.metric small{color:#dcd7ff}.metric b{font-size:25px}progress{width:100%;height:9px;accent-color:#75cbc3;display:block;margin:9px 0}.title{margin:0 0 14px}.filmgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}video{display:block;width:100%;aspect-ratio:16/9;background:#1f2342;border-radius:11px}#cues{display:grid;gap:4px}#cues button{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;text-align:left;padding:10px;border:1px solid transparent;transition:background .45s,border-color .45s}#cues button b{font-size:15px}#cues button span{grid-column:2;font-size:14px;color:#545973}#cues button small{font-variant-numeric:tabular-nums;color:#5e49ac;font-weight:700}#cues .playing{background:#f1eefa;border-color:#dfd9f6}.memo{margin-top:12px;border-top:1px solid #edeef4;padding-top:10px}.memo input{flex:1 1 170px}.memo p,.feedback{white-space:pre-wrap;overflow-wrap:anywhere}.memo button{font-size:13px}.log{margin:9px 0}.log button{margin:0 6px 5px 0;font-size:14px}.feedback{background:#f4f2ff;padding:10px;border-radius:8px}#feedback{width:100%;display:block;margin:10px 0}#grade{width:105px}#error{color:#a23d21}#error:not(:empty){margin:8px 0;padding:10px;background:#fff1ea;border-radius:9px}footer{padding:10px 0 34px}footer p{margin-bottom:10px}#mobile{display:none}.shelf h2{padding:0 8px 8px}.hidden,[hidden]{display:none!important}#nextTask{width:100%;margin-top:12px;font-weight:600;font-size:14px;color:#3a3372}
+.fflab{--labink:#24253b;--accent:#5340a6;display:grid;gap:14px;color:var(--labink);min-width:0;grid-template-columns:minmax(0,1fr);margin:16px 0}
+.labnav,.labgoal,.labfoot,.labtools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.labnav{margin:12px 0}.labgoal,.labfoot{justify-content:space-between;gap:12px}.labgoal>div:first-child{flex:1 1 300px}
+.labgoal small{color:var(--accent);display:block;letter-spacing:.12em;font-weight:bold}.labgoal strong{display:block;font-size:18px}
+.labpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+.labpane,.labcheck,.fflab details{background:white;border-radius:15px;border:1px solid #dcdfea;overflow:hidden;min-width:0}
+.labpane>.labtools{padding:10px 12px;min-height:54px;gap:4px;border-bottom:1px solid #e5e6ef}
+.labtools button{padding:6px 11px;font-size:14px;line-height:1.5;border-radius:8px}
+.labtools [data-p=check],.labtools [data-p=submit]{background:#5844ac;color:#fff;border-color:#5844ac;font-weight:600}
+.labtools [data-p=check]:hover,.labtools [data-p=submit]:hover{background:#412e89}
+.previewtools b{margin-right:auto;font-size:14px}.previewtools button{border:0}.previewtools [aria-pressed=true]{color:#4b3e95;background:#edeafc;font-weight:700}
+.labdark{background:#1c2038;border-color:#1c2038}.labdark>.labtools{border-color:#363a55}.labdark button{background:transparent;border:none;color:#bdc5de}
+.labdark button[aria-pressed=true],.labdark button:hover{background:#3e4565;color:white}
+.fflab .labdark textarea{resize:vertical;min-height:288px;height:310px;display:block;margin:0;width:100%;padding:18px;border:0;border-radius:0;background:#1c2038;color:#e5eeff;caret-color:#aaf6d1;outline-offset:-3px;font:14px/1.75 ui-monospace,Menlo,Consolas,monospace;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.labcanvas{height:310px;overflow:hidden;background:#f0f1fa;display:flex;justify-content:center}
+.labcanvas iframe{flex-shrink:0;border:0;display:block;transform-origin:top center;background:white;max-width:none}
+.labcheck,.fflab details{padding:13px 18px}.labcheck span{font-size:13px;margin-left:12px;color:#605c78}.labcheck ul{display:flex;flex-wrap:wrap;gap:6px 24px;margin:6px 0 0;list-style:none;padding:0;font-size:14px;color:#575974}
+.labcheck .pass{color:#00644c}.labcheck .retry,.laberror,#labProblem{color:#a63822}.laberror:empty{display:none}.laberror,.labcomment{overflow-wrap:anywhere;white-space:pre-wrap}
+.fflab summary{cursor:pointer;font-weight:600;color:#514783}.fflab pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#2b3759;background:#f3f5fa;padding:12px;border-radius:8px}.fflab small{font-size:13px}
+@media(max-width:940px){.labpair{grid-template-columns:minmax(0,1fr)}.fflab .labdark textarea{min-height:190px;height:235px}.labcanvas{height:245px}.labcheck ul{display:grid}.labtools button{padding:6px 9px}}
+.pathmetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.pathmetrics div{background:#fff;border:1px solid #e1e1ef;border-radius:14px;padding:16px}.pathmetrics b{display:block;font-size:23px;color:#43358a}.pathbar,.memoLine{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}.pathbar input,.memoLine input,.memoLine span{min-width:0;flex:1 1 140px;overflow-wrap:anywhere;white-space:pre-wrap}.pathbar select{width:auto}.pathbar{margin-bottom:18px}.labpreview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}.labpreview video{width:100%;border-radius:12px;display:block}.labpreview button{text-align:left;width:100%;margin:4px 0}.labpreview button.current{background:#efebfd;color:#423492;border-color:#c9bfe8}@media(max-width:720px){.pathmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.labpreview{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:1100px){#page{grid-template-columns:205px minmax(0,1fr);gap:14px}.filmgrid{grid-template-columns:1fr 1fr;gap:10px}#cues button span{font-size:13px}#cues button{padding:7px}.labpair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){#page{display:block;padding-top:12px}.shelf{display:none}#mobile{display:block;width:100%;margin:8px 0 12px}.metric{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:11px 14px;align-items:center}.metric #nextTask{grid-column:2;grid-row:1/4;margin:0;width:auto}.metric b{font-size:19px}.metric progress{margin:4px 0}.head{padding:10px 14px}.brand{font-size:19px}.head button{font-size:13px}.title{margin-bottom:10px}}
+@media(max-width:640px){.filmgrid{grid-template-columns:1fr}#cues button:not(.playing) span{display:none}#cues button{padding:6px}.box{padding:11px}.metric small{font-size:12px}.metric #nextTask{font-size:12px;padding:6px}.head .group{gap:4px}.head button{padding:6px 8px}.title button{font-size:13px}.labtools button{padding:6px 8px}}
+html{--ink:#153137;--forest:#214947;--paper:#f5f2e9;--card:#fffdf8;--line:#cbd3c6;--quiet:#53655e;--gold:#ffd078;--soft:#e0eadc;--link:#15594f;color-scheme:light}
+html.night{--ink:#eef3dc;--forest:#192f34;--paper:#10252a;--card:#20383c;--line:#49605d;--quiet:#bfd0be;--gold:#ffd078;--soft:#304b49;--link:#afdfb5;color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}body>header{background:#152e32;color:#f8f5e9;border-bottom:3px solid #ecb658;height:auto;min-height:66px;gap:12px}header .brand,.brand{color:#fff9e9;letter-spacing:-1px}header .brand i{background:#ffc46c;color:#142f32;border-radius:3px 15px 3px 12px}header .brand em,.headstamp{color:#b9d3be}.headstamp{font-size:13px;margin-right:auto}.themeToggle,header #account button,.head button{background:#234447;color:#f8f2db;border-color:#49625d}.themeToggle{font-size:13px}body.login #shell{max-width:1440px}.login main{padding:clamp(16px,3.6vw,56px)}.front{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,.8fr);gap:clamp(18px,3vw,44px);align-items:start;max-width:1370px;margin:auto}.frontIntro{display:grid;gap:18px;min-width:0}.mast{isolation:isolate;position:relative;overflow:hidden;border-radius:21px;background:linear-gradient(110deg,#173637,#254c48);color:#fff6df;padding:clamp(23px,3.3vw,52px);min-height:258px}.edition{font:650 11px/1.5 system-ui,sans-serif;letter-spacing:.19em;color:#bbd8bb}.mast h1{font:750 clamp(38px,4.9vw,78px)/1.12 "PingFang TC",sans-serif;letter-spacing:-.06em;margin:16px 0;color:#fff9e9}.mast h1 em{font-style:normal;color:#ffd083}.mast p{margin:8px 0 0;font-size:14px;color:#d8e4d4;position:relative;z-index:2}.paperart{position:absolute;width:43%;height:100%;inset:0 0 0 auto;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 27px,#49605a 28px,transparent 29px),repeating-linear-gradient(90deg,transparent 0 27px,#49605a 28px,transparent 29px);overflow:hidden}.paperart i{position:absolute;top:20%;left:18%;width:74%;height:67%;border-radius:50% 9% 49% 5%;transform:skew(-7deg) rotate(-18deg);background:repeating-linear-gradient(0deg,#cda35c 0 4px,#f7cc80 5px 8px);box-shadow:6px 10px 0 #102f30}.paperart i:nth-child(2){top:14%;left:9%;background:repeating-linear-gradient(140deg,#589583 0 4px,#8ac1a4 5px 8px)}.paperart i:nth-child(3){top:8%;left:0;background:linear-gradient(140deg,#f4ebbf,#dbe9bf 62%,#9dc6a6)}.paperart b{position:absolute;left:18%;top:12%;font:italic 700 clamp(80px,10vw,164px)/1.1 Georgia;color:#234742;transform:rotate(-13deg)}.entryCard>.card,.entryCard>.box{padding:clamp(18px,2.2vw,33px);margin:0;border-top:5px solid #478b76}.tourPlayer,.card,.box,.shelf,.metric,.labpane,.labcheck,.fflab details{background:var(--card);border:1px solid var(--line);border-radius:15px;color:var(--ink);box-shadow:0 3px 10px #17392c08}.tourPlayer{overflow:hidden}.tourBar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:12px}.tourBar h2{font-size:17px;margin:0}.tourBar span,.tourIndex small{color:var(--quiet);font-size:12px}.tourPlayer video{display:block;width:100%;aspect-ratio:16/9;background:#142e32;max-height:420px}.tourIndex{padding:8px 17px;font-size:13px}.tourIndex summary{cursor:pointer;font-weight:650}.tourIndex div{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:10px 0}.tourIndex button{text-align:left}.showTour{background:var(--paper);border:0;border-radius:18px;width:min(850px,94vw);max-height:92dvh;color:var(--ink)}.showTour::backdrop{background:#0b2027b8}.closeTour{display:block;margin:0 0 10px auto}
+#nav{background:var(--soft);border-color:var(--line)}#nav strong,#nav button{color:var(--ink)}#nav button.on,.head button.on,#list button.current{background:var(--forest);color:#fff5dc;border-left:4px solid #e6a94c}.heading{background:var(--forest);color:#fff8e8;border-radius:16px;padding:20px clamp(14px,2.6vw,34px);border-bottom:4px solid #dfb46f}.heading h1{color:#fff8e8}.heading p,.heading label{color:#d7e4d4}.heading select{color:var(--ink)}button,input,textarea,select{border-color:var(--line);color:var(--ink)}button,input,textarea,select,.item,details.item{background:var(--card)}button:hover,.bare:hover{background:var(--soft);color:var(--ink)}button.primary,button.main,#page button.main,.labtools [data-p=submit],.labtools [data-p=check],.head button.on{background:#285b4f;color:#fff8e8;border-color:#285b4f}.tag,.soft{color:var(--link);background:var(--soft)}h2,h3,h4,.fflab,.fflab .labgoal small,.box>h2{color:var(--ink)}.muted,small,.empty,.heading~p{color:var(--quiet)}.fflab{--accent:var(--link);--labink:var(--ink)}.head{width:100%}.entry #page,.entry>header{display:none!important}#portal{padding:clamp(12px,3.3vw,45px);max-width:1510px;margin:auto}#portal[hidden]{display:none}.rolePick{display:grid;gap:10px}.rolePick button{text-align:left;padding:12px}.rolePick small{display:block}.campusGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:15px;align-items:start}.campusBox{display:grid;gap:12px;align-content:start}.campusBox fieldset{border:1px solid var(--line);border-radius:9px;min-width:0}.campusBox .thread{padding:14px 0;border-top:1px solid var(--line)}.campusBox label,.campusBox label input,.campusBox label textarea,.campusBox select{display:block;width:100%}.campusBox .feedback{border-left:3px solid #558471;padding-left:12px}.campusBox pre{white-space:pre-wrap;overflow-wrap:anywhere}.pillGroup{display:flex;flex-wrap:wrap;gap:6px}.campusBox progress{width:100%;accent-color:#407d69}#studioTop{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;max-width:1370px;margin:auto}#studioTop b{letter-spacing:-.05em;font-size:23px}#studioTop small{letter-spacing:.12em;margin-left:8px}.night .item,.night #list button,.night .ccard,.night .labfoot,.night .labgoal,.night .metric,.night .memo,.night .labpane,.night .labtools,.night details,.night [class~=panel]{background:var(--card);color:var(--ink)}.rolePick button.main small{color:#dfedda}.night .box small,.night #course,.night .title h1{color:var(--ink)}
+@media(max-width:850px){.front{grid-template-columns:minmax(0,1.4fr) minmax(235px,1fr);gap:13px}.mast{min-height:225px}.headstamp{display:none}}
+@media(max-width:680px){.front{grid-template-columns:1fr}.mast{min-height:194px;padding:20px}.mast h1{font-size:39px;margin:10px 0}.mast p{font-size:12px}.frontIntro{gap:12px}.entryCard{grid-row:auto}.tourBar{padding:8px 12px}.login main,#portal{padding:12px}.tourPlayer video{max-height:224px}.heading{align-items:flex-start}.headstamp{display:none}.themeToggle{margin-left:auto}.brand em{font-size:10px}.campusGrid{grid-template-columns:1fr}.paperart b{top:20%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.labcoach{background:var(--soft);border-radius:12px;padding:10px 14px}.coachOut{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:5px 0}.labcomment{white-space:pre-wrap}.entryCard summary{cursor:pointer}.plDialog{--pl-paper:#fffaf0;--pl-ink:#192d30;--pl-line:#c7c6ae;box-sizing:border-box;background:var(--pl-paper);color:var(--pl-ink);width:min(880px,95vw);max-height:92dvh;overflow:auto;border:1px solid #94a59c;border-radius:20px;padding:0;box-shadow:0 18px 64px #11282f55;font:16px/1.55 system-ui,sans-serif}.plDialog::backdrop{background:#0e252b99}.plDialog *{box-sizing:border-box}.plDialog .plHead{position:static;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:#173c40;color:#fffaf0;border:0;height:auto}.plHead h2,.plDialog h3{margin:0;color:inherit}.plHead small{color:#b7ded3}.plDialog button,.plDialog select{font:inherit;background:#fffaf0;color:var(--pl-ink);border:1px solid #82938c;border-radius:8px;padding:6px 11px;cursor:pointer}.plDialog button:hover,.plDialog button:focus-visible{background:#cce6d5;color:#173c40}.plDialog :focus-visible{outline:3px solid #cc671f;outline-offset:2px}.plGoal{margin:16px 24px}.plGrid{display:grid;grid-template-columns:1fr 1.12fr;gap:14px;padding:0 24px}.plControls,.plStage{min-width:0;padding:16px;border:1px solid var(--pl-line);border-radius:12px}.plStage{background:#edf1e6}.plControls p,.plStage p,.plFoot p{margin:6px 0 10px}.plPalette,.plFoot>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.plPalette{margin-bottom:16px}.plPalette button{background:#f4d3a2;border-color:#b18858;cursor:grab}.plChain{padding:0;list-style:none;counter-reset:slot;margin:8px 0 0}.plChain li{display:flex;align-items:center;gap:5px;margin:5px 0;border:1px dashed #91a89c;border-radius:7px;min-height:45px;padding:5px;counter-increment:slot}.plChain li::before{content:counter(slot);font:12px monospace;color:#435e59}.plChain li b{cursor:grab}.plChain li div{margin-left:auto}.plChain li button{font-size:12px;padding:3px}.plDialog .plRange,.plControls label{display:block;margin-bottom:12px}.plRange input,.plControls select{display:block;width:100%;margin:4px 0}.plRange output{float:right;font-family:monospace}.plControls input[type=range]{accent-color:#187c69}.plFoot{padding:16px 24px}.plFoot pre{background:#172f32;color:#cff5dd;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:8px}.plFoot button[data-do=check],.plLaunch{background:#245b53;color:white}.plFoot .plMark{font-weight:650;color:#24654a}.plDialog .plMsg{font-weight:550}.plTicket{padding:20px 15px;margin:10px 0 14px;background:#254c52;color:#fff4d2;border-radius:15px;border-bottom:4px solid #fac187}.plTicket span,.plStage small{letter-spacing:.08em}.plScale{position:relative;overflow:hidden;margin:15px 0}.plWall{display:grid;transform-origin:top left}.plWall b{background:var(--sw);color:#26322e;padding:12px 5px;text-align:center;border-radius:5px}.plLane{height:25px;background:repeating-linear-gradient(to right,#c2d2c8 0 2px,transparent 2px 10%);border-bottom:2px solid #aabaa9;position:relative}.plCar,.plCourt i{display:block;width:24px;height:24px;border-radius:50%;background:#246257}.plCar.c1{background:#b95932;border-radius:7px}.plCourt{height:145px;border-bottom:4px solid #41776c;display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,#dbe4d8 0 1px,transparent 1px 20px)}.plCourt i{width:31px;height:31px;background:#cc734c}.plBar{background:#cbd9ce;height:8px;margin:10px 0}.plBar i{display:block;background:#1b7561;height:100%;transform-origin:left}.plArticle{height:162px;overflow-y:auto;overscroll-behavior:contain;background:#fffaf1;padding:14px;border:1px solid #bdc9b9}.plArticle h3{font-size:16px}.plArticle p{margin:6px 0 35px}.plLaunch{border-radius:7px;padding:6px 12px}.night .plDialog,.night .plDialog p,.night .plDialog label,.night .plDialog small,.night .plDialog h3{color:#203838}.night .plDialog .plHead,.night .plHead small,.night .plTicket h3,.night .plTicket p{color:#fffaf0}@media(max-width:640px){.plDialog{width:96vw}.plGrid{grid-template-columns:1fr;padding:0 12px;gap:8px}.plGoal{margin:10px 14px}.plFoot,.plDialog .plHead{padding:12px}.plStage,.plControls{padding:12px}}
+
+/* The lesson and its experiment share one responsive workspace. */
+.classActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.classActions[hidden],#plLessonEntry[hidden],.classFilmCaption[hidden]{display:none!important}
+.classRoom{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin-bottom:20px}
+.classRoom>*{min-width:0}
+.classRoom video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#142b2e;border-radius:8px}
+.classRoom .filmgrid{display:grid;grid-template-columns:minmax(0,1fr)}
+.classRoom .classFilmCaption{margin-top:0}
+.classRoom #lesson{margin:0}
+.classRoom #inlineExperiment,.classRoom #plLessonEntry{scroll-margin-top:5rem;container-type:inline-size}
+.plDialog.plInline{position:static;display:block;width:100%;max-width:100%;max-height:none;overflow:visible;margin:0;border-radius:14px;box-shadow:none}
+.plInline .plHead{border-radius:13px 13px 0 0}
+@container(max-width:600px){.plInline .plGrid{grid-template-columns:1fr;padding:0 12px}.plInline .plGoal{margin:12px 14px}.plInline .plHead,.plInline .plFoot{padding:12px 14px}}
+@media(min-width:1100px){.classRoom{grid-template-columns:minmax(290px,.85fr) minmax(355px,1.15fr)}.classRoom .classFilm{position:sticky;top:16px}}
+#tools18,.iconBar18{display:flex;gap:5px;align-items:center}.ib,header .themeToggle,#studioTop .themeToggle{width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid #55716d;color:#f5f6eb;background:#224340;border-radius:12px;padding:0;flex:none}.ib:hover,header .themeToggle:hover{background:#385854}button:focus-visible,a:focus-visible{outline:3px solid #ea9f52;outline-offset:3px}
+body header{gap:8px;flex-wrap:wrap}.login #rail18,.login #shell>#nav{display:none}body:not(.login) #shell,.offlineShell{display:grid;grid-template-columns:220px minmax(0,1fr);transition:grid-template-columns .32s ease}body.fold18:not(.login) #shell,body.fold18 .offlineShell{grid-template-columns:0px minmax(0,1fr)}
+#shell>#nav,.offlineShell>#nav{display:block;overflow:hidden;min-width:0;padding:0;margin:0;border:0;position:relative;top:auto;height:auto;max-height:none}.navWrap{width:220px;padding:18px 12px;display:grid;gap:5px;transition:transform .32s ease,opacity .25s ease}.fold18 .navWrap{transform:translateX(-100%);opacity:0}.navWrap button{text-align:left;white-space:nowrap;padding:10px 14px;border:0;border-radius:8px}.front{align-items:start}.login .frontIntro,#portal .frontIntro{display:block}.guideCopy{padding:15px 20px}.guideCopy p{margin:12px 0}.course18,#reelWall,.recaps18{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px;align-items:start;margin-top:14px}.course18>.card,.recaps18 article{margin:0}.unit18{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding:9px 0}.unit18 b{flex:1;min-width:100px}.filter18{margin:14px 0}
+#reelWall,.recaps18{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));max-width:none}.recaps18 video,#reelWall .reelFilm{width:100%;max-height:365px;background:#17322f;object-fit:contain;border-radius:12px;aspect-ratio:9/16}.campusGrid.tabbed18,.campusGrid.chat18{display:block}.tabs18{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chatlog18{display:flex;flex-direction:column;gap:9px;max-height:54vh;min-height:140px;overflow:auto;padding:12px;background:var(--paper);border-radius:14px}.bubble18{max-width:min(78%,580px);overflow-wrap:anywhere;padding:9px 14px;border-radius:12px 12px 12px 3px;background:var(--card);align-self:flex-start;border:1px solid var(--line)}.bubble18.mine{align-self:flex-end;background:var(--soft);border-radius:12px 12px 3px 12px}.bubble18 p{white-space:pre-wrap;margin:3px 0}.bubble18 small{font-size:12px}.compose18{display:flex;align-items:center;gap:8px;margin-top:10px}.compose18 input{flex:1}.tabbed18 [hidden],.chat18 [hidden]{display:none!important}
+@media(max-width:760px){body:not(.login) #shell,.offlineShell{position:relative;grid-template-columns:minmax(0,1fr)!important}#shell>#nav,.offlineShell>#nav{position:absolute;z-index:4;left:0;top:0;bottom:0;width:220px;background:var(--soft);transform:translateX(0);transition:transform .32s ease;box-shadow:4px 4px 12px #0002}.fold18 #shell>#nav,.fold18 .offlineShell>#nav{transform:translateX(-105%)}body header{padding:7px 10px}#account strong,.headstamp{display:none}.ib,header .themeToggle{width:34px;height:34px}.brand{font-size:18px}.course18{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.navWrap,#nav,#shell,.offlineShell{transition-duration:0s!important}}
+
+#log,#localAsk18 [role="log"]{height:clamp(7rem,22vh,14rem);overflow-y:auto;overscroll-behavior-y:contain;overflow-anchor:none}
+#localAsk18 [role="log"]{margin-top:.65rem}
+#askStatus{display:block;min-height:1.6em}
+#ask input,#localAsk18 input{font-size:max(16px,1em)}
+#desk18[hidden],#page[hidden],#offlineView[hidden],.legacy,.pmain #page>aside,.pmain #mobile,.pmain .title .group{display:none!important}#phead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#153134;color:#fff8ee;padding:10px clamp(12px,3vw,40px);border-bottom:3px solid #e3b267}.spacer{flex:1}#phead em{font:13px system-ui;color:#b9d3be}.pmain{min-width:0;padding:clamp(12px,2.5vw,32px)}.pmain #page{display:block;padding:0;margin:0;max-width:none}.pmain .unit18,.pmain .box{color:var(--ink)}.offlineShell{min-height:calc(100vh - 65px)}.pmain .heading{margin-bottom:14px}.box h2{margin-bottom:8px}.pmain #page[data-mode=lesson] :is(#lab,#review,#history,#localQuiz),.pmain #page[data-mode=lab] :is(#lesson,#localQuiz,#localAsk18),.pmain #page[data-mode=quiz] :is(#lab,#review,#history,#localAsk18){display:none!important}.offlineShell #nav button.on{border-left:4px solid #dfac57}.pmain input,.pmain select{background:var(--card);color:var(--ink)}.pmain .recaps18 h2{min-height:3em}.rolePick button{margin-top:7px}.entry #studioTop .themeToggle{padding:0}#studioTop{position:relative}#desk18 .pmain .tabs18 button.main{background:var(--forest);color:#fff}
+.staffHead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:20px clamp(18px,3vw,32px);background:var(--forest);color:#fff8e8;border-radius:16px;border-bottom:4px solid #dfb46f}.staffHead h1{font-size:clamp(24px,3.5vw,34px);margin:0;color:inherit}.staffHead small,.staffHead p{color:#cee3d6;margin:0}.staffHead label{display:grid;color:#fff8e8}.staffTabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}.staffTabs button{border-radius:20px;padding:7px 16px}.staffListHead{margin:16px 0 10px}.staffCourses{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr))}.staffCourses>.card,.staffCourses>.box{margin:0;display:flex;flex-direction:column;gap:8px}.staffCourses p{margin:0;color:var(--quiet)}.staffCourses h3{margin:0}.staffCourses .actions{margin-top:auto}.staffTable{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}.staffTable table{border-collapse:collapse;width:100%;min-width:420px}.staffTable td,.staffTable th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}.staffTable th{background:var(--soft)}.staffSearch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.staffSearch input{flex:1;min-width:145px}.staffBody{margin-top:14px}.staffBody form{display:grid;gap:9px}.staffBody video{display:block;max-height:330px;max-width:100%;margin:12px auto}.staffBody form input,.staffBody textarea{width:100%}.staffBody input[type=checkbox]{width:auto}.staffBody summary{padding:7px 0}.staffBody .box,.staffBody .card{margin:10px 0}:is([data-workspace="teacher"],[data-workspace="admin"]) .navWrap .on:focus-visible{outline:3px solid #eca85e}
+</style></head><body class="entry"><div id="portal"></div>
+<div id="desk18" hidden><header id="phead"></header><div class="offlineShell"><nav id="nav" aria-label="工作區"></nav><div class="pmain"><div id="offlineView"></div><header class="legacy"><div class="head"><div class="brand"><i>ƒ</i>focus flow test version</div><div class="group"><button id="deskHome">入口</button><button id="student" class="on">學生</button><button id="teacher">教師批改</button></div></div></header>
+<div id="page" hidden><aside><div class="metric"><div><small id="metricLabel">已通過實作</small>　<b id="count">0 / 16</b></div><progress max="16" value="0" id="progress"></progress><small id="stats"></small><button id="nextTask">下一個待辦</button></div>
+<div class="shelf"><h2>學習清單</h2><select id="filter" aria-label="篩選進度"><option value="all">全部單元</option><option value="todo">待完成</option><option value="returned">待修改</option><option value="pending">待批改</option><option value="approved">已通過</option><option value="notes">有筆記</option></select><div id="list"></div></div></aside>
+<main><select id="mobile" aria-label="切換課堂"></select><div id="classTools" class="classActions" hidden><button id="classBack" type="button">返回互動課程</button><button type="button" id="classCode" hidden>進入程式實作</button><button id="classJump" type="button">前往互動區</button></div><div class="row title"><div><small id="course"></small><h1 id="title">網頁設計實作室</h1></div><div class="group"><button id="prev">上一題</button><button id="next">下一題</button></div></div>
+<div id="error" role="alert"></div><div id="plRoom"><div class="box" id="lesson"><h2 class="classFilmCaption" hidden>本課影片</h2><div class="filmgrid"><video id="movie" controls playsinline preload="metadata" aria-label="課程教學動畫"></video><div id="cues"></div></div>
+<div class="memo"><div class="row"><small id="point">00:00</small><input id="memo" maxlength="500" aria-label="時間筆記" placeholder="把這一秒的重點記下來"><button id="addNote">新增筆記</button></div><button type="button" id="readCue">朗讀目前片段</button><div id="notes"></div></div></div>
+<div id="plLessonEntry" tabindex="-1" hidden></div></div><section class="box campusBox" id="localQuiz"></section><div id="history" class="box" hidden></div><div id="lab"></div>
+<div id="review" class="box" hidden><h2>批改這份作品</h2><textarea id="feedback" maxlength="1500" rows="3" placeholder="輸入評語與修改方向"></textarea><div class="row"><label>分數　<input id="grade" type="number" min="0" max="100" placeholder="0–100"></label><div class="group"><button id="back">退回修改</button><button class="main" id="pass">通過並送出</button></div></div><p role="alert" id="warning"></p></div>
+<footer><p id="notice"></p><div class="group"><button id="export">匯出學習紀錄</button><button id="importBtn">匯入紀錄</button><input type="file" accept=".json" id="import" hidden><button id="csv">下載成績表</button></div></footer>
+<noscript>請下載檔案後使用已啟用 JavaScript 的瀏覽器開啟。</noscript></main></div></div></div></div>
+<script>'use strict';
+const Practice=(()=>{
+const base=`body{margin:0;padding:26px;color:#202845;background:#fff;font:16px/1.6 system-ui,sans-serif}
+h1,h2,p{margin:0 0 14px}a{color:#5543bd}button,input{font:inherit;border-radius:8px;padding:8px 14px;border:1px solid #b4b8d0}button{cursor:pointer;background:#eeecff;color:#372975}article,li{background:#eff3ff;padding:16px;border-radius:12px}small{letter-spacing:.12em;color:#6857be;font-weight:700}`;
+const mountain='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"><rect width="720" height="300" fill="#c8e6eb"/><circle cx="518" cy="100" r="56" fill="#ffa755"/><path d="M0 245L255 36 605 300H0Z" fill="#5263ad"/><path d="M100 300L433 128 720 240V300Z" fill="#25366b"/></svg>');
+const catalog={};
+function task(id,goal,tab,html,css,js,checks,solution){
+ catalog[id]={goal,tab,code:{html,css,js},checks,solution};
+}
+const cards='<section>\n  <article>01　品牌</article>\n  <article>02　介面</article>\n  <article>03　插畫</article>\n</section>';
+const menu='<button aria-expanded="false">作品分類</button>\n<nav hidden>海報 · 網站 · 攝影</nav>';
+const hero='<article>\n  <small>FIELD NOTES　/　01</small>\n  <h1>沿著海岸散步</h1>\n  <p>在潮汐之間，記錄一座城市的顏色。</p>\n</article>';
+const btn='<button>探索作品</button>';
+task('tables','替兩個欄名加上 scope，讓表格資料有對應標題。','html','<table><tr><td>月份</td><td>銷量</td></tr><tr><td>六月</td><td>32</td></tr></table>','','',['使用表格','兩個欄標題','保留資料列'],'<table><tr><th scope="col">月份</th><th scope="col">銷量</th></tr><tr><td>六月</td><td>32</td></tr></table>');
+task('feedback','將具體的修正提示與輸入欄位連結，並設置狀態區。','html','<label>電子郵件<input></label><p>請輸入含 @ 的地址。</p>','','',['保留輸入欄位','提示已與欄位連結','加入狀態回饋區'],'<label>電子郵件<input aria-describedby="hint"></label><p id="hint">請輸入含 @ 的地址。</p><p role="status"></p>');
+task('semantic','把作品集首頁改成有主標題、導覽與主要內容的網頁。','html',
+'<div>沐光設計</div>\n<div>精選作品</div>\n<article id="work">海岸攝影集</article>','','',
+['只有一個非空白的 h1','nav 內的連結指向 #work','main 包住作品區塊'],
+'<h1>沐光設計</h1>\n<nav><a href="#work">精選作品</a></nav>\n<main><article id="work">海岸攝影集</article></main>');
+task('forms','讓訪客點選標籤就能輸入信箱，並阻止空白或格式錯誤的內容。','html',
+'<form>\n  <p>電子信箱</p>\n  <input id="mail">\n  <button>訂閱</button>\n</form>','label{display:block;margin-bottom:8px}','','信箱欄有對應的標籤|使用 email 欄位|空白時無法送出'.split('|'),
+'<form>\n  <label for="mail">電子信箱</label>\n  <input id="mail" type="email" required>\n  <button>訂閱</button>\n</form>');
+task('box','讓卡片連同內距與邊框剛好填滿容器。','css',hero,'article { width:100%; padding:0; }','',
+['採用 border-box','內距至少 16px','加上可見邊框且寬度不溢出'],'article {\n  width:100%; box-sizing:border-box;\n  padding:24px; border:2px solid #6552b8;\n}');
+task('tokens','用同一個 --brand 變數控制標題與按鈕配色。','css','<h1>海岸日誌</h1>\n'+btn,'h1 {color:#473197}\nbutton {background:#225599;color:white}','','設定根元素的 --brand|標題文字與按鈕背景使用同色|兩處均使用 var(--brand)'.split('|'),':root{--brand:#5942b2}\nh1{color:var(--brand)}\nbutton{background:var(--brand);color:white}');
+task('flex','讓導覽列兩端對齊，文字和按鈕垂直置中。','css','<nav>\n  <b>沐光設計</b>\n  <button>聯絡我</button>\n</nav>','nav { padding:16px; background:#eef5ff }','',['使用 Flexbox','交叉軸置中','兩端對齊'],'nav {\n  display:flex; align-items:center;\n  justify-content:space-between;\n  padding:16px; background:#eef5ff;\n}');
+task('grid','把三張作品卡排成等寬三欄，留下 16px 的間隔。','css',cards,'section { display:block; }','',['使用 Grid','三欄等寬','列與欄間距均為 16px'],'section {\n  display:grid;\n  grid-template-columns:repeat(3,1fr);\n  gap:16px;\n}');
+task('breakpoint','先做手機單欄，寬度達 48rem 時改成三欄。切換預覽尺寸看看。','css',cards,'section { display:grid; gap:12px; }','',['使用 Grid','有 48rem 或 768px 的最小寬度斷點','目前尺寸下欄數正確'],'section { display:grid; gap:12px; }\n@media (min-width:48rem) {\n  section {grid-template-columns:repeat(3,1fr)}\n}');
+task('responsiveimg','讓山景照在窄螢幕縮小並維持比例。','css','<img alt="夕陽下的山稜" src="'+mountain+'">','img { height:200px; }','',['最大寬度為 100%','高度設為 auto','圖片不溢出且保持原始比例'],'img { max-width:100%; height:auto; object-fit:cover; }');
+task('typeface','拉開標題與內文的字級差，並讓段落更容易閱讀。','css',hero,'h1 {font-size:18px}\np {font-size:14px;line-height:1.2}','','標題至少是內文的 1.5 倍|內文至少 16px|行高至少 1.5 倍'.split('|'),'h1 {font-size:32px}\np {font-size:18px;line-height:1.7}');
+task('hierarchy','為主要行動使用深色底與白色文字，次要按鈕保留透明底與外框。','css','<button class="primary">送出作品</button>\n<button class="secondary">稍後再說</button>','button { margin:4px; }','',['主按鈕底色與次按鈕不同','主按鈕白字並有足夠對比','次按鈕透明且有外框'],'.primary { background:#45339a; color:white; }\n.secondary { background:transparent; border:1px solid #45339a; }');
+task('events','按一下展開選單，再按一下收合，同步更新 aria-expanded。','js',menu,'nav {padding:16px;background:#f4f1fc}',"const btn = document.querySelector('button');\nconst nav = document.querySelector('nav');\n// 在這裡加入 click 事件",['第一次點擊會展開','展開時更新 aria-expanded','第二次點擊會收合並更新狀態'],`const btn=document.querySelector('button');
+const nav=document.querySelector('nav');
+btn.addEventListener('click',()=>{
+  nav.hidden=!nav.hidden;
+  btn.setAttribute('aria-expanded',String(!nav.hidden));
+});`);
+task('filter','輸入「海」只留下符合的作品。查無資料時顯示提示，清空後恢復全部。','js','<input aria-label="搜尋作品" placeholder="搜尋作品">\n<ul><li>海岸</li><li>山林</li></ul>\n<p hidden>找不到作品</p>','li{margin:6px}',"const q=document.querySelector('input');\n// 監聽 input 事件",['「海」只找到海岸','沒有結果時顯示提示','清空後顯示全部並隱藏提示'],`const q=document.querySelector('input');
+const items=[...document.querySelectorAll('li')];
+q.addEventListener('input',()=>{
+  items.forEach(x=>x.hidden=!x.textContent.includes(q.value));
+  document.querySelector('p').hidden=items.some(x=>!x.hidden);
+});`);
+task('keyboard','用原生按鈕取代 div，並讓鍵盤焦點清楚可見。先改 HTML，再改 CSS。','html','<div>探索作品</div>','/* 加上 :focus-visible 樣式 */','',['原生按鈕可聚焦','按鈕有可讀名稱','提供 focus-visible 外框'],'<button>探索作品</button>\n<style>\nbutton:focus-visible { outline:3px solid #5745bf; outline-offset:4px; }\n</style>');
+task('alttext','第一張圖描述山景，第二張只是裝飾。分別設定合適的 alt。','html','<img src="'+mountain+'">\n<img src="'+mountain+'">','img{width:70%;display:block}img+img{width:48px;margin-top:12px;border-radius:50%}','','保留兩張圖|山景圖有描述|裝飾圖使用空白 alt 屬性'.split('|'),'<img alt="橘色夕陽落在藍色山稜後方" src="'+mountain+'">\n<img alt="" src="'+mountain+'">');
+task('easing','滑鼠移上按鈕時向上移動 4px，用 0.25 秒平順過渡。','css',btn,'button:hover { background:#dcd4ff; }','',['過渡屬性包含 transform','時間為 0.25 秒','hover 套用 translateY(-4px)'],'button { transition:transform .25s ease-out; }\nbutton:hover { transform:translateY(-4px); }');
+task('keyframes','製作淡入動畫，並為偏好減少動態效果的人停用動畫。','css',hero,'article {opacity:1}','',['定義從透明到不透明的影格','卡片套用動畫','減少動態時停用動畫'],'@keyframes fade {\n  from {opacity:0} to {opacity:1}\n}\narticle {animation:fade .8s ease-out}\n@media (prefers-reduced-motion:reduce) {\n  article {animation:none}\n}');
+// Executed inside the opaque-origin preview only. Results are guidance, never grades.
+function inspect(id){
+ const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],style=s=>getComputedStyle(q(s)),size=s=>parseFloat(style(s).fontSize);
+ const css=all('style').slice(1).map(s=>s.textContent).join('').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s/g,'').toLowerCase();
+ const visible=x=>!!x&&getComputedStyle(x).display!=='none'&&!x.hidden;
+ const fits=el=>{
+   const r=el.getBoundingClientRect(),box=el.parentElement.getBoundingClientRect(),p=getComputedStyle(el.parentElement);
+   return r.left>=box.left+parseFloat(p.paddingLeft)-1 && r.right<=box.right-parseFloat(p.paddingRight)+1;
+ };
+ const cols=()=>style('section').gridTemplateColumns.split(' ');
+ const contrast=color=>{
+   const rgb=(color.match(/[\d.]+/g)||[]).slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+   return 1.05/(rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722+.05);
+ };
+ let b=q('button'),a=q('article'),i=q('input'),n=q('nav'),imgs=all('img');
+ switch(id){
+ case 'tables':return [q('table'),all('th[scope="col"]').length>=2,all('td').length>=2];
+ case 'feedback':return [i,!!document.getElementById(i?.getAttribute('aria-describedby')),q('[role="status"]')];
+ case 'semantic':return [all('h1').length===1&&q('h1').textContent.trim(),q('nav a[href="#work"]'),q('main #work')];
+ case 'forms':return [i?.labels?.length&&i.labels[0].textContent.trim(),i?.type==='email',i?.required&&!i.disabled];
+ case 'box':return [style('article').boxSizing==='border-box',parseFloat(style('article').paddingLeft)>=16,parseFloat(style('article').borderLeftWidth)>0&&fits(a)];
+ case 'tokens':return [style('html').getPropertyValue('--brand').trim(),style('h1').color===style('button').backgroundColor,(css.match(/var\(--brand\)/g)||[]).length>=2];
+ case 'flex':return [style('nav').display==='flex',style('nav').alignItems==='center',style('nav').justifyContent==='space-between'];
+ case 'grid':return [style('section').display==='grid',cols().length===3&&cols().every(x=>Math.abs(parseFloat(x)-parseFloat(cols()[0]))<=1.1),style('section').gap==='16px'];
+ case 'breakpoint':return [style('section').display==='grid',/min-width:(48rem|768px)/.test(css),cols().length===(matchMedia('(min-width:48rem)').matches?3:1)];
+ case 'responsiveimg':return [style('img').maxWidth==='100%',css.includes('height:auto'),fits(imgs[0])&&imgs[0].naturalWidth>0&&Math.abs(imgs[0].height-imgs[0].width*imgs[0].naturalHeight/imgs[0].naturalWidth)<=1.1];
+ case 'typeface':return [size('h1')>=size('p')*1.5,size('p')>=16,parseFloat(style('p').lineHeight)>=size('p')*1.5];
+ case 'hierarchy':{const p=style('.primary'),s=style('.secondary');return [p.backgroundColor!==s.backgroundColor,p.color==='rgb(255, 255, 255)'&&contrast(p.backgroundColor)>=4.5&&!p.backgroundColor.endsWith(', 0)'),s.backgroundColor==='rgba(0, 0, 0, 0)'&&parseFloat(s.borderWidth)>0]}
+ case 'events':{b.click();const open=visible(n),aria=b.getAttribute('aria-expanded')==='true';b.click();return [open,aria,!visible(n)&&b.getAttribute('aria-expanded')==='false']}
+ case 'filter':{const query=v=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));return all('li').filter(visible).map(x=>x.textContent).join('')};return [query('海')==='海岸',query('zzz')===''&&visible(q('p')),query('')==='海岸山林'&&!visible(q('p'))]}
+ case 'keyboard':return [b&&b.tabIndex>=0&&!b.disabled,b?.textContent.trim()||b?.getAttribute('aria-label'),/:focus-visible\{[^}]*outline:[1-9]/.test(css)];
+ case 'alttext':return [imgs.length===2,imgs[0]?.alt.trim(),imgs[1]?.getAttribute('alt')===''];
+ case 'easing':return [style('button').transitionProperty.includes('transform'),style('button').transitionDuration==='0.25s',/:hover\{[^}]*translatey\(-4px\)/.test(css)];
+ case 'keyframes':return [/@keyframes.*opacity:0.*opacity:1/.test(css),/article\{[^}]*animation:/.test(css),/prefers-reduced-motion:reduce.*animation:none/.test(css)];
+ }
+}
+function boot(id,key,check){
+ const send=data=>parent.postMessage({key,...data},'*');
+ addEventListener('error',e=>send({error:e.message||'程式執行失敗'}));
+ addEventListener('submit',e=>e.preventDefault());
+ addEventListener('load',()=>{
+   if(!check)return;
+   const perform=()=>{try{send({results:inspect(id).map(Boolean)})}
+   catch(e){send({error:'找不到指定的元素，請核對標籤與選擇器。'})}};
+   let tries=0;const settle=()=>{if(innerWidth<100&&tries++<12)setTimeout(settle,45);else perform()};setTimeout(settle,65);
+ });
+}
+function doc(code,setup=''){
+ const end='</scr'+'ipt>';
+ return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+ `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">`+
+ '<style>'+base+'</style><style>'+code.css+'</style><body><script>'+setup+end+code.html+'<script>'+code.js.replace(/<\/script/gi,'<\\/script')+end+'</body></html>';
+}
+function mount(root,id,opts={}){
+ const t=catalog[id], locked=!!opts.locked, teacher=!!opts.teacher;
+ let tab=t.tab,code={...(opts.initial||t.code)},key='',dirty=false,delay,autosave,busy=null,version=0,active=true,width=0,started=false;
+ const el=s=>root.querySelector(s),buttons=(map)=>Object.entries(map).map(([k,v])=>'<button type="button" data-p="'+k+'">'+v+'</button>').join('');
+ root.classList.add('fflab');
+ root.innerHTML=`<div class="labgoal"><div><small>實作任務</small><strong></strong></div><div class="labtools">${buttons({run:'執行預覽',check:'檢查作品'})}</div></div>
+ <div class="labpair"><div class="labpane labdark"><div class="labtools">${buttons({html:'HTML',css:'CSS',js:'JavaScript'})}</div><textarea maxlength="30000" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea></div>
+ <div class="labpane"><div class="labtools previewtools"><b>預覽</b>${buttons({fit:'適應',mobile:'手機',desktop:'桌機'})}</div><div class="labcanvas"><iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="作品預覽"></iframe></div></div></div>
+ <div class="labcoach"><div class="labtools">${buttons({coach:'實作提示',diff:'比對起始碼',stopRun:'停止預覽'})}</div><pre class="coachOut" aria-live="polite"></pre></div>
+ <div class="laberror"  role="alert"></div>
+ <div class="labcheck"><b>自我檢查</b><span></span><ul></ul></div>
+ <div class="labfoot"><div class="labtools">${locked?'':buttons({reset:'還原起始碼',save:'儲存草稿'})}${teacher?'':buttons({download:'匯出 HTML'})}${opts.submit&&!locked?buttons({submit:'繳交作品'}):''}</div><small role="status"></small></div>
+ ${locked?'':'<details><summary>查看參考寫法</summary><pre></pre><button type="button" data-p="apply">套用參考寫法</button> <small>可對照目前的寫法，手動修改後再檢查。</small></details>'}`;
+ const editor=el('textarea'),frame=el('iframe'),state=el('[role=status]'),err=el('.laberror'),canvas=el('.labcanvas');
+ const mark=(a,v)=>a.forEach(k=>el('[data-p='+k+']').setAttribute('aria-pressed',String(k===v)));
+ el('strong').textContent=t.goal;editor.readOnly=locked;
+ if(!locked)el('details pre').textContent=t.solution;let coachLevel=0,results=null;
+ function switchTab(k){tab=k;editor.value=code[k];editor.setAttribute('aria-label',k+' 程式碼');mark(['html','css','js'],k)}
+ function report(r){
+   results=r;
+   if(r&&opts.onCheck)opts.onCheck(r.every(Boolean));
+   el('.labcheck span').textContent=r?r.filter(Boolean).length+' / 3 達成':'僅供練習';
+   el('ul').innerHTML=t.checks.map((s,j)=>'<li class="'+(r?r[j]?'pass':'retry':'')+'">'+(r?r[j]?'符合　':'待調整　':'')+s+'</li>').join('');
+ }
+ function resize(){
+   const w=canvas.clientWidth||1, scale=width?Math.min(1,w/width):1;
+   frame.style.width=(width||w)+'px';frame.style.height=Math.ceil(canvas.clientHeight/scale)+'px';
+   frame.style.transform='scale('+scale+')';
+ }
+ function run(check=false){
+   clearTimeout(delay);started=true;err.textContent='';report(null);
+   resize();key=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+   frame.srcdoc=doc(code,inspect.toString()+'\n('+boot.toString()+')('+JSON.stringify(id)+',"'+key+'",'+check+')');
+   resize();
+ }
+ function receive(e){
+   if(e.source!==frame.contentWindow||!e.data||e.data.key!==key)return;
+   if(e.data.error)err.textContent=String(e.data.error).slice(0,220);
+   if(Array.isArray(e.data.results)&&e.data.results.length===3)report(e.data.results);
+ }
+ async function flush(){
+   clearTimeout(autosave);
+   if(busy)await busy;
+   if(!dirty||!active)return;
+   const current=version;
+   busy=Promise.resolve().then(()=>opts.save({...code})).then(()=>{
+     if(current===version){dirty=false;state.textContent='草稿已儲存'}
+   }).catch(e=>{state.textContent='儲存失敗 · '+e.message;throw e}).finally(()=>busy=null);
+   await busy;
+ }
+ function changed(){
+   opts.onEdit?.();coachLevel=0;dirty=true;version++;state.textContent='尚未儲存';report(null);
+   clearTimeout(delay);clearTimeout(autosave);
+   delay=setTimeout(()=>run(),550);autosave=setTimeout(()=>flush().catch(()=>{}),1100);
+ }
+ editor.oninput=()=>{if(!locked){code[tab]=editor.value;changed()}};
+ root.onclick=async e=>{
+   const k=e.target.dataset.p;if(!k)return;
+   if(['html','css','js'].includes(k))return switchTab(k);
+   if(['fit','mobile','desktop'].includes(k)){
+     width={fit:0,mobile:375,desktop:1024}[k];mark(['fit','mobile','desktop'],k);resize();report(null);return;
+   }
+   if(k==='stopRun'){frame.removeAttribute('srcdoc');frame.src='about:blank';key='';clearTimeout(delay);state.textContent='預覽已停止';return}
+   if(k==='diff'){const orig=t.code[tab].split('\n'),current=code[tab].split('\n');let start=0,end=0;while(start<Math.min(orig.length,current.length)&&orig[start]===current[start])start++;while(end<Math.min(orig.length,current.length)-start&&orig[orig.length-1-end]===current[current.length-1-end])end++;const lines=[...orig.slice(start,orig.length-end).map(s=>'− '+s),...current.slice(start,current.length-end).map(s=>'+ '+s)];el('.coachOut').textContent=lines.length?'從第 '+(start+1)+' 行開始\n'+lines.join('\n'):'這個編輯區與起始碼相同。';return}
+   if(k==='coach'){const q=globalThis.ffChallenges?.find(q=>q.video===id),bad=results?.indexOf(false)??-1;coachLevel=coachLevel%3+1;const error=err.textContent.trim();const texts=[error?'先處理預覽錯誤：'+error:bad>=0?'先檢查：'+t.checks[bad]:'本題目標：'+t.goal,q?.hint||t.checks[Math.max(0,bad)],q?.example||t.solution.split('\n')[0]];el('.coachOut').textContent='提示 '+coachLevel+' / 3　'+texts[coachLevel-1]+(q?'\n教材：'+q.title+' · 00:'+String(q.start).padStart(2,'0'):'');return}
+   if(k==='run'||k==='check')return run(k==='check');
+   if(k==='download'){
+     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc(code)],{type:'text/html;charset=utf-8'}));a.download='FocusFlow-'+id+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return;
+   }
+   if(locked)return;
+   if(k==='apply'&&confirm('將本題指定的編輯區改成參考寫法？')){code[t.tab]=t.solution;switchTab(t.tab);changed();editor.focus();return}
+   if(k==='reset'&&confirm('將此題三個編輯區還原為起始碼？')){code={...t.code};switchTab(t.tab);changed();return}
+   if(k==='save'){if(!dirty){dirty=true;version++}await flush().catch(()=>{});return}
+   if(k==='submit'&&confirm('確定繳交目前版本？送出後需等老師退回才能修改。')){
+     e.target.disabled=true;editor.readOnly=true;
+     try{await flush();await opts.submit({...code})}catch(ex){state.textContent=ex.message}
+     finally{e.target.disabled=false;editor.readOnly=false}
+   }
+ };
+ const obs=new ResizeObserver(resize);obs.observe(canvas);addEventListener('message',receive);
+ switchTab(tab);mark(['fit','mobile','desktop'],'fit');report(null);
+ if(!teacher)run();else frame.srcdoc='<p style="font:16px system-ui;padding:20px;color:#565477">請先檢閱程式碼，再按「執行預覽」或「檢查作品」。</p>';
+ return {flush,getCode:()=>({...code}),get dirty(){return dirty},stop(){active=false;clearTimeout(delay);clearTimeout(autosave);obs.disconnect();removeEventListener('message',receive);root.onclick=null}};
+}
+return {has:id=>Object.hasOwnProperty.call(catalog,id),mount,catalog};
+})();
+</script><script>const bundle={"lessons": [{"id": "semantic", "course": "html", "title": "用語意標籤搭出首頁", "question": "語意標籤如何區分導覽和主要內容？", "sections": [["頁面主標題", "\u003ch1>我的作品集\u003c/h1>", "用 h1 說明這一頁的主題。下方用 h2 區分作品和聯絡方式。", "h1,h2,標題,層級"], ["語意標籤", "\u003cnav>…\u003c/nav> \u003cmain>…\u003c/main>", "用 nav 包住主要導覽連結，用 main 標示頁面主內容。語意標籤讓讀者更容易找到想看的區塊。", "語意標籤,語義,nav,main,主內容,導覽"], ["頁內連結", "\u003ca href=\"#work\">作品\u003c/a>", "在作品區塊加上 id=\"work\"。按下導覽列的作品連結，瀏覽器就會跳到這個位置。", "錨點,連結,href,id,跳轉"]], "short": "seed/semantic-recap.mp4", "shortCover": "seed/semantic-recap.jpg", "movie": "seed/semantic.mp4", "poster": "seed/semantic.jpg"}, {"id": "forms", "course": "html", "title": "讓聯絡表單更好填", "question": "標籤要怎麼連到輸入欄？", "sections": [["欄位名稱", "\u003clabel for=\"mail\">信箱\u003c/label>", "讓 label 的 for 對應輸入欄的 id。點選「信箱」文字時，焦點就能移到對應的欄位。", "標籤,label,for,欄位"], ["輸入格式", "\u003cinput id=\"mail\" type=\"email\">", "將輸入欄的 type 設為 email。送出時，瀏覽器會檢查有內容的欄位是否符合信箱格式。", "email,type,輸入格式,信箱"], ["必填與送出", "\u003cbutton type=\"submit\">送出\u003c/button>", "替必填欄位加上 required，再使用送出按鈕。空白時先提示使用者補填。", "必填,required,送出,submit"]], "short": "seed/forms-recap.mp4", "shortCover": "seed/forms-recap.jpg", "movie": "seed/forms.mp4", "poster": "seed/forms.jpg"}, {"id": "box", "course": "css", "title": "卡片為什麼會超出容器？", "question": "盒模型的 padding 與 margin 差在哪裡？", "sections": [["內容與邊框", ".card { border: 1px solid; }", "每個元素都能想成一個盒子。邊框圍住內容與內距，可以用它看清區塊的範圍。", "邊框,border,內容"], ["盒模型的內外距", "padding: 16px; margin: 8px;", "在盒模型裡，padding 留出文字和邊框之間的內距。margin 則控制盒子外部的間隔。", "盒模型,內距,外距,padding,margin"], ["控制總寬", "box-sizing: border-box;", "設定 border-box 後，指定寬度會包含內距與邊框。卡片加厚邊框時，外框寬度能維持不變。", "box-sizing,border-box,總寬,溢出"]], "short": "seed/box-recap.mp4", "shortCover": "seed/box-recap.jpg", "movie": "seed/box.mp4", "poster": "seed/box.jpg"}, {"id": "tokens", "course": "css", "title": "用 CSS 變數統一配色", "question": "如何一起更換所有按鈕的品牌色？", "sections": [["定義品牌色", ":root { --brand: #5145ad; }", "在根元素定義名為 brand 的自訂屬性，讓不同元件共用同一組品牌色。", "根元素,自訂屬性,brand,品牌色"], ["套用顏色", "background: var(--brand);", "按鈕背景用 var 讀取品牌色。之後只要修改變數，使用它的按鈕就會一起變色。", "變數,按鈕,配色,var"], ["局部覆寫", ".promo { --brand: #126451; }", "在活動區塊重新指定品牌色，區塊內的按鈕便會繼承新色，其他區塊維持原樣。", "繼承,覆寫,局部"]], "short": "seed/tokens-recap.mp4", "shortCover": "seed/tokens-recap.jpg", "movie": "seed/tokens.mp4", "poster": "seed/tokens.jpg"}, {"id": "flex", "course": "layout", "title": "用 Flexbox 排導覽列", "question": "如何使導覽項目垂直置中？", "sections": [["建立彈性容器", "display: flex;", "將導覽列設為 flex 容器，直接子元素預設沿著橫向主軸排列。", "flex,容器,主軸"], ["交叉軸置中", "align-items: center;", "橫向排列時，設定 align-items 為 center，讓不同高度的圖示和文字垂直置中。", "置中,垂直,交叉軸,align-items"], ["分配剩餘空間", "justify-content: space-between;", "使用 space-between，首尾項目靠向兩端，剩下的空間平均分配在項目之間。", "justify-content,space-between,間隔"]], "short": "seed/flex-recap.mp4", "shortCover": "seed/flex-recap.jpg", "movie": "seed/flex.mp4", "poster": "seed/flex.jpg"}, {"id": "grid", "course": "layout", "title": "把作品排成網格", "question": "怎麼把作品牆平均分成三欄？", "sections": [["建立網格", "display: grid;", "先將作品清單設成網格容器，每張作品卡就會成為一個網格項目。", "grid,網格,作品牆"], ["三欄等寬", "grid-template-columns: repeat(3, 1fr);", "用 repeat 建立三條一樣的欄軌。每欄各分到一份可分配空間。", "三欄,等寬,repeat,1fr"], ["統一間距", "gap: 16px;", "在容器設定 gap，同時控制列與欄的間距，外框周圍的空間另用內距處理。", "gap,間距,欄距"]], "short": "seed/grid-recap.mp4", "shortCover": "seed/grid-recap.jpg", "movie": "seed/grid.mp4", "poster": "seed/grid.jpg"}, {"id": "breakpoint", "course": "rwd", "title": "手機優先與版面斷點", "question": "何時該加上媒體查詢？", "sections": [["手機優先", ".list { display: grid; }", "先讓內容在窄螢幕以單欄呈現。把最重要的標題和操作放在容易看到的位置。", "手機優先,單欄,窄螢幕"], ["媒體查詢", "@media (min-width: 48rem) { … }", "逐漸加寬視窗，找到兩欄都能清楚閱讀的寬度，再用媒體查詢把它設為斷點。", "媒體查詢,斷點,media,寬度"], ["切換雙欄", "grid-template-columns: 1fr 1fr;", "在斷點以上套用雙欄配置。縮回手機寬度時，檢查長標題有沒有造成水平捲動。", "雙欄,水平捲動,手機版"]], "short": "seed/breakpoint-recap.mp4", "shortCover": "seed/breakpoint-recap.jpg", "movie": "seed/breakpoint.mp4", "poster": "seed/breakpoint.jpg"}, {"id": "responsiveimg", "course": "rwd", "title": "讓圖片跟著螢幕縮放", "question": "怎麼讓圖片縮小又不變形？", "sections": [["避免超寬", "max-width: 100%;", "圖片的最大寬度設為容器的百分之百。當螢幕變窄，圖片就能跟著縮小。", "max-width,縮放,超寬"], ["保留圖片比例", "height: auto;", "設定圖片寬度後，讓高度自動計算，就能保留原本比例，避免照片被拉長。", "比例,變形,高度,auto"], ["縮圖裁切", "object-fit: cover;", "把縮圖放進固定長寬的框內，使用 cover 讓圖片填滿框。記得確認主體沒有被裁掉。", "cover,裁切,object-fit,縮圖"]], "short": "seed/responsiveimg-recap.mp4", "shortCover": "seed/responsiveimg-recap.jpg", "movie": "seed/responsiveimg.mp4", "poster": "seed/responsiveimg.jpg"}, {"id": "typeface", "course": "visual", "title": "建立文字層級", "question": "內文行距要怎麼調整？", "sections": [["建立層級", "h1 { font-size: 2rem; }", "用較大的字級突顯主標題。次標題與內文逐步縮小，讓讀者可以快速掃讀。", "字級,層級,rem"], ["調整行距", "line-height: 1.65;", "行高使用不帶單位的倍數，會隨文字大小調整。觀察相鄰兩行是否容易辨識。", "行高,行距,line-height"], ["控制行長", "max-width: 38em;", "限制文章區塊的最大寬度，避免寬螢幕上一行文字太長，讀者換行時不容易迷失。", "行長,閱讀,文章"]], "short": "seed/typeface-recap.mp4", "shortCover": "seed/typeface-recap.jpg", "movie": "seed/typeface.mp4", "poster": "seed/typeface.jpg"}, {"id": "hierarchy", "course": "visual", "title": "讓主要按鈕更容易找到", "question": "如何突顯主要操作？", "sections": [["辨識主任務", ".primary { font-weight: 700; }", "先決定這一頁最重要的操作。以報名頁為例，讓讀者一眼就能找到報名按鈕。", "主按鈕,主要操作,報名"], ["色彩對比", "color: white; background: #342584;", "按鈕文字和底色要有足夠對比。用對比檢查工具確認文字在不同狀態都能看清楚。", "對比,色彩,底色"], ["次要操作", ".secondary { background: transparent; }", "把查看說明改用外框按鈕，保留清楚的文字與邊界，讓主要操作更突出。", "次要操作,外框,層次"]], "short": "seed/hierarchy-recap.mp4", "shortCover": "seed/hierarchy-recap.jpg", "movie": "seed/hierarchy.mp4", "poster": "seed/hierarchy.jpg"}, {"id": "events", "course": "js", "title": "點擊按鈕展開選單", "question": "怎麼監聽按鈕點擊事件？", "sections": [["找到按鈕", "const btn = document.querySelector(\"button\");", "用 querySelector 選取頁面中的第一個按鈕。確認按鈕已經載入，再綁定事件。", "選取,querySelector,DOM"], ["監聽點擊", "btn.addEventListener(\"click\", toggle);", "用 addEventListener 監聽點擊事件。把處理函式交給它，點擊時才執行。", "點擊,click,事件,監聽,addEventListener"], ["同步選單狀態", "menu.hidden = !menu.hidden;", "點擊時切換選單的隱藏狀態。再同步更新按鈕的 aria-expanded，表達選單是否展開。", "選單,hidden,展開,aria-expanded"]], "short": "seed/events-recap.mp4", "shortCover": "seed/events-recap.jpg", "movie": "seed/events.mp4", "poster": "seed/events.jpg"}, {"id": "filter", "course": "js", "title": "即時篩選作品清單", "question": "搜尋框輸入後如何篩選作品？", "sections": [["讀取搜尋字串", "const q = input.value.trim();", "監聽搜尋欄的 input 事件。每次輸入時讀取內容，先移除頭尾多餘空白。", "搜尋,input,trim"], ["比對作品名稱", "items.filter(x => x.title.includes(q))", "用 filter 逐筆檢查標題。只留下包含搜尋文字的作品，再更新清單。", "篩選,filter,includes"], ["處理空結果", "if (!hits.length) showHint();", "找不到作品時，顯示沒有符合結果的提示，並提供清除搜尋條件的操作。", "空結果,搜尋條件,提示"]], "short": "seed/filter-recap.mp4", "shortCover": "seed/filter-recap.jpg", "movie": "seed/filter.mp4", "poster": "seed/filter.jpg"}, {"id": "keyboard", "course": "a11y", "title": "不用滑鼠也能操作", "question": "為什麼要保留鍵盤焦點？", "sections": [["鍵盤巡覽", "Tab　／　Shift + Tab", "用 Tab 鍵依序移動焦點，再用 Shift 加 Tab 回到上一個操作項目。", "鍵盤,tab,巡覽"], ["可見焦點", ":focus-visible { outline: 3px solid; }", "替鍵盤焦點保留清楚的外框。使用者才能知道下一次按鍵會操作哪個項目。", "焦點,外框,focus-visible"], ["原生按鈕", "\u003cbutton type=\"button\">展開\u003c/button>", "需要觸發動作時使用原生按鈕。鍵盤使用者可以按 Enter 或空白鍵操作。", "原生按鈕,空白鍵,enter"]], "short": "seed/keyboard-recap.mp4", "shortCover": "seed/keyboard-recap.jpg", "movie": "seed/keyboard.mp4", "poster": "seed/keyboard.jpg"}, {"id": "alttext", "course": "a11y", "title": "寫出有用的替代文字", "question": "裝飾圖片需要填寫替代文字嗎？", "sections": [["描述資訊", "alt=\"紅色背包的側邊拉鍊\"", "先想像圖片消失後會缺少哪一項資訊。把這個重點寫進替代文字。", "替代文字,alt,資訊"], ["裝飾圖片", "\u003cimg src=\"wave.svg\" alt=\"\">", "如果波浪圖案只用來裝飾，就把替代文字設為空字串，避免重複朗讀。", "裝飾圖片,空字串,朗讀"], ["連結圖片", "alt=\"回到首頁\"", "如果圖片是連結唯一的內容，替代文字應說明連結目的，例如回到首頁。", "連結圖片,目的,首頁"]], "short": "seed/alttext-recap.mp4", "shortCover": "seed/alttext-recap.jpg", "movie": "seed/alttext.mp4", "poster": "seed/alttext.jpg"}, {"id": "easing", "course": "motion", "title": "讓按鈕動得更自然", "question": "緩動曲線如何影響轉場？", "sections": [["指定過渡屬性", "transition: transform 240ms;", "把過渡效果限定在需要變化的屬性，例如按鈕位移，避免其他樣式一起變動。", "transition,過渡,位移"], ["緩動曲線", "transition-timing-function: ease-out;", "使用 ease-out 時，動作在接近終點時減速。按鈕會平順地停在新的位置。", "緩動,轉場,曲線,ease-out"], ["小幅移動", "transform: translateY(-3px);", "游標移入按鈕時向上移動三個像素。移出時沿相同的過渡設定回到原位。", "translateY,移動,游標"]], "short": "seed/easing-recap.mp4", "shortCover": "seed/easing-recap.jpg", "movie": "seed/easing.mp4", "poster": "seed/easing.jpg"}, {"id": "keyframes", "course": "motion", "title": "淡入動畫與減少動態", "question": "如何照顧希望減少動畫的使用者？", "sections": [["起始畫面", "from { opacity: 0; }", "在關鍵影格的起點把不透明度設為零，準備讓內容從透明狀態開始出現。", "起點,opacity,透明度"], ["結束畫面", "to { opacity: 1; }", "結束時將不透明度調到一。替元素指定動畫名稱和持續時間，完成淡入效果。", "淡入,動畫,結束,keyframes"], ["減少動態", "@media (prefers-reduced-motion: reduce)", "當使用者偏好減少動態效果，停用非必要的位移和淡入，直接呈現可閱讀的內容。", "減少動態,減少動畫,偏好,reduced"]], "short": "seed/keyframes-recap.mp4", "shortCover": "seed/keyframes-recap.jpg", "movie": "seed/keyframes.mp4", "poster": "seed/keyframes.jpg"}, {"id": "tables", "title": "設計可讀的資料表", "course": "dataui", "question": "數字對齊如何設計？", "sections": [["欄位標題", "\u003cth scope=\"col\">月份\u003c/th>", "用 scope 將欄名和同欄數據連結。", "欄位標題"], ["數字對齊", "font-variant-numeric: tabular-nums;", "使用等寬數字並靠右對齊，方便逐列比較。", "數字對齊"], ["小螢幕", "overflow-x: auto;", "把表格放進可水平捲動的容器，保留每一欄。", "小螢幕"]], "short": "seed/tables-recap.mp4", "shortCover": "seed/tables-recap.jpg", "movie": "seed/tables.mp4", "poster": "seed/tables.jpg"}, {"id": "feedback", "title": "寫出能引導修正的回饋", "course": "contentux", "question": "錯誤提示如何設計？", "sections": [["動作標籤", "\u003cbutton>儲存草稿\u003c/button>", "以動詞和具體對象說明操作結果。", "動作標籤"], ["錯誤提示", "aria-describedby=\"email-hint\"", "在問題欄位旁說明如何修正，並將提示與欄位連結。", "錯誤提示"], ["狀態回饋", "role=\"status\"", "送出完成時更新狀態區，讓讀屏工具讀出結果。", "狀態回饋"]], "short": "seed/feedback-recap.mp4", "shortCover": "seed/feedback-recap.jpg", "movie": "seed/feedback.mp4", "poster": "seed/feedback.jpg"}, {"id": "wayfinding", "title": "用麵包屑標記位置", "course": "discovery", "question": "目前位置如何設計？", "sections": [["由廣到窄", "首頁 → 課程 → 教材", "依階層安排連結，讓使用者能返回上層。", "由廣到窄"], ["目前位置", "aria-current=\"page\"", "讓目前頁有醒目的文字標記，並提供語意狀態。", "目前位置"], ["清楚命名", "入門課程 ／ 進階課程", "用讀者熟悉的分類名稱，避免內部縮寫。", "清楚命名"]], "short": "seed/wayfinding-recap.mp4", "shortCover": "seed/wayfinding-recap.jpg", "movie": "seed/wayfinding.mp4", "poster": "seed/wayfinding.jpg"}, {"id": "imgperf", "title": "改善圖片載入體驗", "course": "perf", "question": "延後載入如何設計？", "sections": [["預留版面", "width=\"640\" height=\"480\"", "先標示圖片尺寸，讓瀏覽器預留空間。", "預留版面"], ["延後載入", "loading=\"lazy\"", "折線下方的圖片接近畫面時才下載，首屏主圖優先載入。", "延後載入"], ["選擇尺寸", "srcset=\"small.jpg 480w, big.jpg 960w\"", "提供不同寬度的圖檔，再用 sizes 描述顯示寬度。", "選擇尺寸"]], "short": "seed/imgperf-recap.mp4", "shortCover": "seed/imgperf-recap.jpg", "movie": "seed/imgperf.mp4", "poster": "seed/imgperf.jpg"}, {"id": "bookmark", "course": "eventlab", "title": "組裝一個會記得狀態的收藏鈕", "question": "收藏兩次要回到未收藏，用哪塊？", "sections": [["聽見點擊", "button.addEventListener('click', handle)", "按下按鈕只會發出事件。先接上監聽積木，再決定要改變什麼。", "click,事件,監聽"], ["翻轉狀態", "saved = !saved", "同一個按鈕按兩次應該回到原點。翻轉布林值讓 true 和 false 交替。", "布林值,toggle,收藏"], ["更新畫面", "button.setAttribute(\"aria-pressed\", saved)", "讀取最新的 saved，同步切換按鈕文字與按下狀態。把更新畫面放在翻轉後面。", "render,aria-pressed,狀態"]], "interactive": true, "short": "seed/bookmark-recap.mp4", "shortCover": "seed/bookmark-recap.jpg", "movie": "seed/bookmark.mp4", "poster": "seed/bookmark.jpg"}, {"id": "stockgate", "course": "branchlab", "title": "讓售罄的商品停止扣庫存", "question": "哪個順序能避免超賣？", "sections": [["收到訂購", "buy.addEventListener(\"click\", order)", "用購買按鈕觸發一次訂購事件。連按三次，檢查第三次是否仍會扣庫存。", "click,購物車,事件"], ["先檢查再扣", "if (stock \u003c= 0) return", "庫存是零就結束這一次處理。把守門條件接在扣庫存之前，才能防止負數。", "guard,if,庫存"], ["顯示剩餘", "stock -= 1", "通過檢查才扣一件。觀察紀錄：從兩件開始，三次點擊應得到 1、0、0。", "狀態,扣除,除錯"]], "interactive": true, "short": "seed/stockgate-recap.mp4", "shortCover": "seed/stockgate-recap.jpg", "movie": "seed/stockgate.mp4", "poster": "seed/stockgate.jpg"}, {"id": "gridwall", "course": "gridlab", "title": "找出卡片牆換欄的臨界點", "question": "卡片下限 120px、間距 12px，三欄至少多寬？", "sections": [["可用寬度", "display: grid", "把六張色票卡放進同一個網格。容器的寬度決定這排能放多少張。", "grid,容器,排版"], ["卡片下限", "repeat(auto-fit, minmax(120px, 1fr))", "每張卡至少 120 像素，超過的空間平均分配。第三張放不下就換行。", "minmax,auto-fit,欄數"], ["別忘間距", "gap: 12px", "三欄有兩道間距。三張 120 像素卡片加上兩道 12 像素間距，一共需要 384 像素。", "gap,臨界點,間距"]], "interactive": true, "short": "seed/gridwall-recap.mp4", "shortCover": "seed/gridwall-recap.jpg", "movie": "seed/gridwall.mp4", "poster": "seed/gridwall.jpg"}, {"id": "easerace", "course": "easelab", "title": "做一場等時不同速的動畫賽跑", "question": "想要一開始快、接近終點慢，選哪條曲線？", "sections": [["相同路程", "transform: translateX(180px)", "兩個標記從相同位置出發，移動相同距離。保留一條等速軌道，才容易看出差異。", "位移,transform,距離"], ["改變緩動", "easing: \"ease-out\"", "ease-out 在開頭走得快，終點前放慢。兩個標記仍會同時到達。", "ease-out,linear,緩動"], ["調整時長", "duration: 1200", "把總時長拉長，再播放一次。時長決定何時到站，緩動決定途中每一刻的位置。", "duration,時間,動畫"]], "interactive": true, "short": "seed/easerace-recap.mp4", "shortCover": "seed/easerace-recap.jpg", "movie": "seed/easerace.mp4", "poster": "seed/easerace.jpg"}, {"id": "keybounce", "course": "keylab", "title": "把彈跳的最高點移到前半拍", "question": "一秒的動畫在 300 毫秒到最高點，offset 是多少？", "sections": [["設定起點", "transform: translateY(0)", "把球放在地面，0% 與 100% 的高度設成相同，播放完就會回到原位。", "keyframes,起點,終點"], ["放置最高點", "offset: 0.3", "offset 表示整段時間的比例。把最高點放在 30%，球會在前段升起，後段落下。", "offset,最高點,時間軸"], ["改變高度", "translateY(-80px)", "負的 Y 位移會把球往上移。拖曳時間游標，逐格對照高度與進度。", "translateY,高度,取樣"]], "interactive": true, "short": "seed/keybounce-recap.mp4", "shortCover": "seed/keybounce-recap.jpg", "movie": "seed/keybounce.mp4", "poster": "seed/keybounce.jpg"}, {"id": "readmeter", "course": "scrolllab", "title": "替文章裝上讀到底才滿的進度條", "question": "捲到最底時要得到 100%，分母該用什麼？", "sections": [["接收捲動", "article.addEventListener(\"scroll\", update)", "在文章視窗內捲動，用 scrollTop 取得已經移動的距離。", "scroll,scrollTop,捲動"], ["真正的總路程", "scrollHeight - clientHeight", "文章到底時，還有一個視窗高度留在螢幕上。分母要用全文高度減去可視高度。", "scrollHeight,clientHeight,進度"], ["對應到畫面", "bar.style.transform = \"scaleX(\" + ratio + \")\"", "把已捲距離除以可捲距離，從左側縮放色條。內容放得下一頁時，直接視為讀完。", "scaleX,百分比,邊界"]], "interactive": true, "short": "seed/readmeter-recap.mp4", "shortCover": "seed/readmeter-recap.jpg", "movie": "seed/readmeter.mp4", "poster": "seed/readmeter.jpg"}], "names": {"html": "HTML 網頁結構", "css": "CSS 樣式與盒模型", "layout": "Flexbox 與 Grid 排版", "rwd": "響應式網頁設計", "visual": "視覺設計與字體", "js": "JavaScript 網頁互動", "a11y": "無障礙網頁設計", "motion": "動態效果與轉場", "dataui": "資料表格設計", "contentux": "介面文案與回饋", "discovery": "資訊架構與尋路", "perf": "網頁效能與圖片", "eventlab": "事件積木與收藏按鈕", "branchlab": "條件積木與購物車", "gridlab": "卡片牆與響應式網格", "easelab": "動畫速度與緩動曲線", "keylab": "關鍵影格動畫設計", "scrolllab": "捲動互動與閱讀進度"}, "desc": {"html": "從標題、導覽到表單，做出一頁能閱讀也能操作的作品集。", "css": "從元件內外距到配色變數，設計能重複使用的卡片。", "layout": "排好導覽列，再把作品牆做成間距一致的網格。", "rwd": "從手機版開始，依照內容需要設定斷點和圖片尺寸。", "visual": "用字級、行距、留白和色彩，建立清楚的閱讀順序。", "js": "練習點擊事件、展開選單與即時篩選。", "a11y": "用鍵盤走過頁面，替圖片、按鈕和錯誤訊息補上清楚的說明。", "motion": "用 CSS 轉場、關鍵影格和減少動態設定，做出自然的介面回饋。", "dataui": "讓欄名、數據與比較關係在小螢幕上也能讀懂。", "contentux": "讓表單錯誤、按鈕與送出狀態都能指引下一步。", "discovery": "梳理層級，設計能看懂自己所在位置的選單。", "perf": "選對尺寸、載入時機與版面保留方式。", "eventlab": "用事件、狀態、畫面三種積木，做出能取消的收藏。", "branchlab": "從兩件庫存開始，設計售罄後會停止的購物車。", "gridlab": "調整可用寬度、卡片下限與間距，觀察瀏覽器何時重新排欄。", "easelab": "讓兩個物件同時出發，觀察同樣秒數如何產生不同手感。", "keylab": "用時間軸安排彈跳高度和最高點出現的時間。", "scrolllab": "把文章的捲動距離連上一條會長大的閱讀進度條。"}, "intro": "seed/login-intro.mp4", "introCover": "seed/login-intro.jpg", "studentGuide": "seed/student-tour.mp4", "studentCover": "seed/student-tour.jpg", "guide": "seed/guide.mp4", "cover": "seed/studio.jpg", "quizzes": [{"id": "quiz-semantic", "course": "html", "video": "semantic", "start": 8, "title": "語意標籤", "q": "作品集頁面的主要內容應放在哪個元素？", "options": ["\u003cnav>", "\u003cmain>", "\u003caside>"], "correct": 1, "hint": "用 nav 包住主要導覽連結，用 main 標示頁面主內容。語意標籤讓讀者更容易找到想看的區塊。", "example": "\u003cnav>…\u003c/nav> \u003cmain>…\u003c/main>", "due": 0}, {"id": "quiz-forms", "course": "html", "video": "forms", "start": 16, "title": "必填與送出", "q": "哪個屬性讓瀏覽器阻止送出空白的必填欄位？", "options": ["placeholder", "autocomplete", "required"], "correct": 2, "hint": "替必填欄位加上 required，再使用送出按鈕。空白時先提示使用者補填。", "example": "\u003cbutton type=\"submit\">送出\u003c/button>", "due": 0}, {"id": "quiz-box", "course": "css", "video": "box", "start": 8, "title": "盒模型的內外距", "q": "卡片的文字太靠近邊框，應調整哪個屬性？", "options": ["padding", "margin", "outline"], "correct": 0, "hint": "在盒模型裡，padding 留出文字和邊框之間的內距。margin 則控制盒子外部的間隔。", "example": "padding: 16px; margin: 8px;", "due": 0}, {"id": "quiz-tokens", "course": "css", "video": "tokens", "start": 8, "title": "套用顏色", "q": "如何讀取已定義的 CSS 自訂屬性 --brand？", "options": ["color(--brand)", "var(--brand)", "#brand"], "correct": 1, "hint": "按鈕背景用 var 讀取品牌色。之後只要修改變數，使用它的按鈕就會一起變色。", "example": "background: var(--brand);", "due": 0}, {"id": "quiz-flex", "course": "layout", "video": "flex", "start": 8, "title": "交叉軸置中", "q": "橫向 Flex 導覽列要在交叉軸置中，該選哪個設定？", "options": ["justify-content: center", "align-content: end", "align-items: center"], "correct": 2, "hint": "橫向排列時，設定 align-items 為 center，讓不同高度的圖示和文字垂直置中。", "example": "align-items: center;", "due": 0}, {"id": "quiz-grid", "course": "layout", "video": "grid", "start": 8, "title": "三欄等寬", "q": "作品牆要三欄等寬，應設定什麼？", "options": ["grid-template-columns: repeat(3, 1fr)", "grid-row: 3", "column-gap: 3fr"], "correct": 0, "hint": "用 repeat 建立三條一樣的欄軌。每欄各分到一份可分配空間。", "example": "grid-template-columns: repeat(3, 1fr);", "due": 0}, {"id": "quiz-breakpoint", "course": "rwd", "video": "breakpoint", "start": 8, "title": "媒體查詢", "q": "手機預設單欄，寬螢幕才雙欄，如何設定斷點？", "options": ["固定 body 寬度", "用 min-width 媒體查詢", "用 line-height 設定"], "correct": 1, "hint": "逐漸加寬視窗，找到兩欄都能清楚閱讀的寬度，再用媒體查詢把它設為斷點。", "example": "@media (min-width: 48rem) { … }", "due": 0}, {"id": "quiz-responsiveimg", "course": "rwd", "video": "responsiveimg", "start": 8, "title": "保留圖片比例", "q": "圖片隨容器縮放時，哪個設定有助維持原始比例？", "options": ["height: 100vh", "固定寬高都為 300px", "height: auto"], "correct": 2, "hint": "設定圖片寬度後，讓高度自動計算，就能保留原本比例，避免照片被拉長。", "example": "height: auto;", "due": 0}, {"id": "quiz-typeface", "course": "visual", "video": "typeface", "start": 8, "title": "調整行距", "q": "長段落行與行太擠，先調整什麼？", "options": ["line-height", "letter-spacing", "font-style"], "correct": 0, "hint": "行高使用不帶單位的倍數，會隨文字大小調整。觀察相鄰兩行是否容易辨識。", "example": "line-height: 1.65;", "due": 0}, {"id": "quiz-hierarchy", "course": "visual", "video": "hierarchy", "start": 16, "title": "次要操作", "q": "結帳頁只需要一個明顯的主要動作，應如何處理？", "options": ["所有按鈕都套滿版強色", "強調結帳並降低次要按鈕的視覺權重", "把文字縮到最小"], "correct": 1, "hint": "把查看說明改用外框按鈕，保留清楚的文字與邊界，讓主要操作更突出。", "example": ".secondary { background: transparent; }", "due": 0}, {"id": "quiz-events", "course": "js", "video": "events", "start": 16, "title": "同步選單狀態", "q": "展開選單後，哪個屬性應隨開關同步更新？", "options": ["tabindex 的正負號", "lang", "aria-expanded"], "correct": 2, "hint": "點擊時切換選單的隱藏狀態。再同步更新按鈕的 aria-expanded，表達選單是否展開。", "example": "menu.hidden = !menu.hidden;", "due": 0}, {"id": "quiz-filter", "course": "js", "video": "filter", "start": 16, "title": "處理空結果", "q": "搜尋作品時沒有符合項目，應怎麼呈現？", "options": ["顯示空結果與重設搜尋的提示", "留下一頁空白", "移除輸入欄"], "correct": 0, "hint": "找不到作品時，顯示沒有符合結果的提示，並提供清除搜尋條件的操作。", "example": "if (!hits.length) showHint();", "due": 0}, {"id": "quiz-keyboard", "course": "a11y", "video": "keyboard", "start": 8, "title": "可見焦點", "q": "鍵盤使用者移動到按鈕時，應保留什麼？", "options": ["只能用滑鼠的提示", "清楚可見的焦點樣式", "自動將焦點移走"], "correct": 1, "hint": "替鍵盤焦點保留清楚的外框。使用者才能知道下一次按鍵會操作哪個項目。", "example": ":focus-visible { outline: 3px solid; }", "due": 0}, {"id": "quiz-alttext", "course": "a11y", "video": "alttext", "start": 8, "title": "裝飾圖片", "q": "只為裝飾且不傳遞資訊的圖片，alt 怎麼寫？", "options": ["alt=\"圖片\"", "省略所有替代文字屬性", "alt=\"\""], "correct": 2, "hint": "如果波浪圖案只用來裝飾，就把替代文字設為空字串，避免重複朗讀。", "example": "\u003cimg src=\"wave.svg\" alt=\"\">", "due": 0}, {"id": "quiz-easing", "course": "motion", "video": "easing", "start": 8, "title": "緩動曲線", "q": "按鈕 hover 要讓位移有緩入緩出效果，應調整什麼？", "options": ["transition-timing-function", "z-index", "background-size"], "correct": 0, "hint": "使用 ease-out 時，動作在接近終點時減速。按鈕會平順地停在新的位置。", "example": "transition-timing-function: ease-out;", "due": 0}, {"id": "quiz-keyframes", "course": "motion", "video": "keyframes", "start": 16, "title": "減少動態", "q": "使用者偏好減少動態時應採取哪種方式？", "options": ["增加動畫循環", "用 prefers-reduced-motion 降低或停用動畫", "讓所有動畫變快兩倍"], "correct": 1, "hint": "當使用者偏好減少動態效果，停用非必要的位移和淡入，直接呈現可閱讀的內容。", "example": "@media (prefers-reduced-motion: reduce)", "due": 0}, {"id": "quiz-tables", "course": "dataui", "video": "tables", "start": 8, "title": "數字對齊", "q": "哪個做法符合「數字對齊」的目的？", "options": ["使用等寬數字並靠右對齊，方便逐列比較。", "隱藏所有狀態說明。", "將整個頁面轉成一張圖片。"], "correct": 0, "hint": "使用等寬數字並靠右對齊，方便逐列比較。", "example": "font-variant-numeric: tabular-nums;", "due": 0}, {"id": "quiz-feedback", "course": "contentux", "video": "feedback", "start": 8, "title": "錯誤提示", "q": "哪個做法符合「錯誤提示」的目的？", "options": ["在問題欄位旁說明如何修正，並將提示與欄位連結。", "隱藏所有狀態說明。", "將整個頁面轉成一張圖片。"], "correct": 0, "hint": "在問題欄位旁說明如何修正，並將提示與欄位連結。", "example": "aria-describedby=\"email-hint\"", "due": 0}, {"id": "quiz-wayfinding", "course": "discovery", "video": "wayfinding", "start": 8, "title": "目前位置", "q": "哪個做法符合「目前位置」的目的？", "options": ["讓目前頁有醒目的文字標記，並提供語意狀態。", "隱藏所有狀態說明。", "將整個頁面轉成一張圖片。"], "correct": 0, "hint": "讓目前頁有醒目的文字標記，並提供語意狀態。", "example": "aria-current=\"page\"", "due": 0}, {"id": "quiz-imgperf", "course": "perf", "video": "imgperf", "start": 8, "title": "延後載入", "q": "哪個做法符合「延後載入」的目的？", "options": ["折線下方的圖片接近畫面時才下載，首屏主圖優先載入。", "隱藏所有狀態說明。", "將整個頁面轉成一張圖片。"], "correct": 0, "hint": "折線下方的圖片接近畫面時才下載，首屏主圖優先載入。", "example": "loading=\"lazy\"", "due": 0}, {"id": "quiz-bookmark", "course": "eventlab", "video": "bookmark", "start": 8, "title": "翻轉狀態", "q": "收藏兩次要回到未收藏，用哪塊？", "options": ["固定設為 true", "翻轉布林值", "只改按鈕顏色"], "correct": 1, "hint": "同一個按鈕按兩次應該回到原點。翻轉布林值讓 true 和 false 交替。", "example": "saved = !saved", "due": 0}, {"id": "quiz-stockgate", "course": "branchlab", "video": "stockgate", "start": 8, "title": "先檢查再扣", "q": "哪個順序能避免超賣？", "options": ["先扣一件，再檢查", "每次都扣一件", "先檢查庫存，再扣一件"], "correct": 2, "hint": "庫存是零就結束這一次處理。把守門條件接在扣庫存之前，才能防止負數。", "example": "if (stock \u003c= 0) return", "due": 0}, {"id": "quiz-gridwall", "course": "gridlab", "video": "gridwall", "start": 8, "title": "卡片下限", "q": "卡片下限 120px、間距 12px，三欄至少多寬？", "options": ["384px", "360px", "396px"], "correct": 0, "hint": "每張卡至少 120 像素，超過的空間平均分配。第三張放不下就換行。", "example": "repeat(auto-fit, minmax(120px, 1fr))", "due": 0}, {"id": "quiz-easerace", "course": "easelab", "video": "easerace", "start": 8, "title": "改變緩動", "q": "想要一開始快、接近終點慢，選哪條曲線？", "options": ["linear", "ease-out", "ease-in"], "correct": 1, "hint": "ease-out 在開頭走得快，終點前放慢。兩個標記仍會同時到達。", "example": "easing: \"ease-out\"", "due": 0}, {"id": "quiz-keybounce", "course": "keylab", "video": "keybounce", "start": 8, "title": "放置最高點", "q": "一秒的動畫在 300 毫秒到最高點，offset 是多少？", "options": ["0.7", "3", "0.3"], "correct": 2, "hint": "offset 表示整段時間的比例。把最高點放在 30%，球會在前段升起，後段落下。", "example": "offset: 0.3", "due": 0}, {"id": "quiz-readmeter", "course": "scrolllab", "video": "readmeter", "start": 8, "title": "真正的總路程", "q": "捲到最底時要得到 100%，分母該用什麼？", "options": ["全文高度減可視高度", "全文高度", "可視高度"], "correct": 0, "hint": "文章到底時，還有一個視窗高度留在螢幕上。分母要用全文高度減去可視高度。", "example": "scrollHeight - clientHeight", "due": 0}]};
+'use strict';
+globalThis.ffChallenges=[{"video": "semantic", "start": 8, "title": "語意標籤", "hint": "用 nav 包住主要導覽連結，用 main 標示頁面主內容。語意標籤讓讀者更容易找到想看的區塊。", "example": "<nav>…</nav> <main>…</main>"}, {"video": "forms", "start": 16, "title": "必填與送出", "hint": "替必填欄位加上 required，再使用送出按鈕。空白時先提示使用者補填。", "example": "<button type=\"submit\">送出</button>"}, {"video": "box", "start": 8, "title": "盒模型的內外距", "hint": "在盒模型裡，padding 留出文字和邊框之間的內距。margin 則控制盒子外部的間隔。", "example": "padding: 16px; margin: 8px;"}, {"video": "tokens", "start": 8, "title": "套用顏色", "hint": "按鈕背景用 var 讀取品牌色。之後只要修改變數，使用它的按鈕就會一起變色。", "example": "background: var(--brand);"}, {"video": "flex", "start": 8, "title": "交叉軸置中", "hint": "橫向排列時，設定 align-items 為 center，讓不同高度的圖示和文字垂直置中。", "example": "align-items: center;"}, {"video": "grid", "start": 8, "title": "三欄等寬", "hint": "用 repeat 建立三條一樣的欄軌。每欄各分到一份可分配空間。", "example": "grid-template-columns: repeat(3, 1fr);"}, {"video": "breakpoint", "start": 8, "title": "媒體查詢", "hint": "逐漸加寬視窗，找到兩欄都能清楚閱讀的寬度，再用媒體查詢把它設為斷點。", "example": "@media (min-width: 48rem) { … }"}, {"video": "responsiveimg", "start": 8, "title": "保留圖片比例", "hint": "設定圖片寬度後，讓高度自動計算，就能保留原本比例，避免照片被拉長。", "example": "height: auto;"}, {"video": "typeface", "start": 8, "title": "調整行距", "hint": "行高使用不帶單位的倍數，會隨文字大小調整。觀察相鄰兩行是否容易辨識。", "example": "line-height: 1.65;"}, {"video": "hierarchy", "start": 16, "title": "次要操作", "hint": "把查看說明改用外框按鈕，保留清楚的文字與邊界，讓主要操作更突出。", "example": ".secondary { background: transparent; }"}, {"video": "events", "start": 16, "title": "同步選單狀態", "hint": "點擊時切換選單的隱藏狀態。再同步更新按鈕的 aria-expanded，表達選單是否展開。", "example": "menu.hidden = !menu.hidden;"}, {"video": "filter", "start": 16, "title": "處理空結果", "hint": "找不到作品時，顯示沒有符合結果的提示，並提供清除搜尋條件的操作。", "example": "if (!hits.length) showHint();"}, {"video": "keyboard", "start": 8, "title": "可見焦點", "hint": "替鍵盤焦點保留清楚的外框。使用者才能知道下一次按鍵會操作哪個項目。", "example": ":focus-visible { outline: 3px solid; }"}, {"video": "alttext", "start": 8, "title": "裝飾圖片", "hint": "如果波浪圖案只用來裝飾，就把替代文字設為空字串，避免重複朗讀。", "example": "<img src=\"wave.svg\" alt=\"\">"}, {"video": "easing", "start": 8, "title": "緩動曲線", "hint": "使用 ease-out 時，動作在接近終點時減速。按鈕會平順地停在新的位置。", "example": "transition-timing-function: ease-out;"}, {"video": "keyframes", "start": 16, "title": "減少動態", "hint": "當使用者偏好減少動態效果，停用非必要的位移和淡入，直接呈現可閱讀的內容。", "example": "@media (prefers-reduced-motion: reduce)"}];
+const Studio=(()=>{
+const chapters=[["一鍵進入工作室", "登入入口", "點選學生 A、學生 B、教師或管理員，即可進入對應的示範帳號。", ["選擇身分", "進入工作區", "選取功能"]], ["收合你的工作區", "導覽與外觀", "按選單圖示收合側欄；用日月圖示切換明暗。鈴鐺看通知，驚嘆號回報問題。", ["選單", "明暗", "通知"]], ["找到下一個待辦", "系統課程", "切換已修與未修，查看修課狀態。從已修課程接續教材或完成待辦。", ["系統課程", "已修課程", "接續學習"]], ["對照教材提問", "教材與問答", "播放影片，記下時間筆記。學生可持續提問，點引用回到相關片段。", ["觀看教材", "提問", "回看出處"]], ["快速複習一個概念", "教學短片", "每個單元都有一支配樂重點短片。選擇想複習的主題，開啟播放控制。", ["教學短片", "選擇單元", "播放"]], ["從任務開始寫程式", "實作練習", "先看已修課程中需要動手的任務，選定後再編輯、預覽、自測與繳交。", ["挑選任務", "編輯", "檢查"]], ["和同學在班上討論", "班級社群", "選擇一門課，在對話底部輸入訊息。閱讀同學回覆，也可在完整工作站分享作品。", ["選班級", "寫訊息", "送出"]], ["練習與訂正", "學習工坊", "在工坊進行章節測驗、查看提示與錯題，依需要回到對應教材。", ["選擇測驗", "作答", "訂正"]], ["管理課程與教學", "課程與教學", "從授課總覽選一門課，再切換教材、名單或教學工坊。", ["選取授課課程", "管理教材與名單", "開啟教學工坊"]], ["從成績直接批改", "成績與批改", "依課程、學生或狀態找到繳交紀錄，點作品批改並留下評語。", ["篩選本課成績", "開啟繳交作品", "評分或退回修改"]], ["整理教材與製作短片", "AI 教材中心", "在同一門課切換知識庫與短片工作室，從教材片段接續備課。", ["選擇授課課程", "查看教材引用", "切換短片工作室"]], ["查看用量與調整權限", "管理員工作區", "查看 AI 使用量，或到使用者與服務調整帳號啟用及社群發言權限。", ["查看 AI 使用量", "選擇使用者", "儲存權限設定"]]];
+const time=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const attr=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const studentChapters=[["一鍵進入工作室", "登入入口", "點選學生 A、學生 B、教師或管理員，即可進入對應的示範帳號。", ["選擇身分", "進入工作區"]], ["收合你的工作區", "導覽與外觀", "按選單圖示收合側欄；用日月圖示切換明暗。鈴鐺看通知，驚嘆號回報問題。", ["選單　／　明暗　／　通知　／　回報"]], ["找到下一個待辦", "系統課程", "切換已修與未修，查看修課狀態。從已修課程接續教材或完成待辦。", ["系統課程", "已修課程", "接續學習"]], ["對照教材提問", "教材與問答", "播放影片，記下時間筆記。學生可持續提問，點引用回到相關片段。", ["觀看教材", "提問", "回看出處"]], ["快速複習一個概念", "教學短片", "每個單元都有一支配樂重點短片。選擇想複習的主題，開啟播放控制。", ["教學短片", "選擇單元", "播放"]], ["從任務開始寫程式", "實作練習", "先看已修課程中需要動手的任務，選定後再編輯、預覽、自測與繳交。", ["挑選任務", "編輯", "檢查", "繳交"]], ["和同學在班上討論", "班級社群", "選擇一門課，在對話底部輸入訊息。閱讀同學回覆，也可在完整工作站分享作品。", ["選班級", "寫訊息", "送出"]], ["練習與訂正", "學習工坊", "在工坊進行章節測驗、查看提示與錯題，依需要回到對應教材。", ["選擇測驗", "作答", "訂正"]], ["安排一門課", "教師備課", "在工作站建立課程、設定修課名單、加入影片與字幕，再發布教材。", ["課程管理", "名單", "教材"]], ["從回饋看學習", "教師批改", "教師檢視學生提交的作品，留下分數和評語，在成績簿追蹤學習進度。", ["作業批改", "評語", "成績簿"]], ["製作與維護教材", "知識庫與短片工作室", "教師可校訂片段，從課內提問整理短片腳本。確認成片後再發布給學生。", ["校訂字幕", "腳本", "審核發布"]], ["帳號與協助", "管理與導覽", "人頭按鈕開啟個人資料，問號可重播影片或閱讀文字。管理員可查看使用狀態與回報。", ["個人資料　／　操作導覽　／　服務管理"]]];
+const workshopChapter=['從課表開始互動實驗','互動課程','在系統課程選互動課程，按「進入課堂」。每個教材單元都有同頁實驗。播放影片後，可測試排版、鍵盤操作或動畫，再驗證自己的設定。',['選擇互動課程','組裝或調整','驗證挑戰']];
+chapters.push(workshopChapter);
+studentChapters.push(workshopChapter);
+function media(student=false){
+ const src=student?(globalThis.ffStudentTourSource||'/student-tour.mp4'):(globalThis.ffTourSource||'/guide.mp4');
+ const poster=student?(globalThis.ffStudentTourPoster||'/student-tour.jpg'):(globalThis.ffTourPoster||'/studio.jpg');
+ return `<section class="tourPlayer" aria-label="全系統功能導覽"><div class="tourBar"><h2>全系統功能導覽</h2><span>13 章 · 1:36</span></div><video controls playsinline preload="metadata" poster="${attr(poster)}" src="${attr(src)}" aria-label="繁體中文圖解操作導覽"></video><details class="tourIndex"><summary>選擇導覽章節</summary><div>${(student?studentChapters:chapters).map((r,i)=>`<button type="button" data-jump="${i*7}"><small>${time(i*7)}</small> ${r[1]}</button>`).join('')}</div></details></section>`
+}
+function loginIntro(){
+ const src=globalThis.ffLoginIntroSource||'/login-intro.mp4';
+ const poster=globalThis.ffLoginIntroPoster||'/login-intro.jpg';
+ return `<section class="tourPlayer" aria-label="系統介紹"><div class="tourBar"><h2>系統介紹</h2><span>0:30</span></div><video controls playsinline preload="metadata" src="${attr(src)}" poster="${attr(poster)}" aria-label="30 秒認識學生、教師與管理員工作區"></video></section>`;
+}
+function login(panel){
+ return `<div class="front"><div class="frontIntro">${loginIntro()}</div><div class="entryCard">${panel}</div></div>`
+}
+function theme(){const on=document.documentElement.classList.toggle('night');try{localStorage.setItem('ff17-theme',on?'night':'day')}catch{}}
+try{if(localStorage.getItem('ff17-theme')==='night')document.documentElement.classList.add('night')}catch{}
+function showGuide(student=false){const d=document.createElement('dialog');d.className='showTour';d.innerHTML='<button class="closeTour" type="button">關閉導覽</button>'+media(student)+'<section class="guideCopy"><h2>文字操作指南</h2>'+(student?studentChapters:chapters).map((c,i)=>'<p><strong>'+String(i+1).padStart(2,"0")+'　'+c[1]+'</strong><br>'+c[2]+'</p>').join('')+'</section>';d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const v=b.closest('.tourPlayer').querySelector('video');function play(){v.currentTime=Number(b.dataset.jump);v.play().catch(()=>{})}if(v.readyState)play();else{v.addEventListener('loadedmetadata',play,{once:true});v.load()}});
+return {media,login,theme,showGuide};
+})();
+if(typeof bundle==='undefined'&&location.protocol.startsWith('http')&&location.pathname!='/offline.html'&&'serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+'use strict';
+const LessonLab = (() => {
+  const lessons=Object.create(null);
+  const option=(label,items)=>({label,items});
+  const slider=(label,min,max,value,step=1)=>({label,min,max,value,step});
+  const textField=(label,value='')=>({label,value,kind:'text'});
+  const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const act=(key,label,attr='')=>'<button type="button" data-demo="'+key+'" '+attr+'>'+label+'</button>';
+  const cards=['春日誌','色彩集','鉛字社','字間','山與海','城市誌'];
+  const tiles=(n=6)=>cards.slice(0,n).map((x,i)=>'<b class="tile t'+i+'">'+x+'</b>').join('');
+  const scene=(html,readout,code)=>({html,readout,code});
+  function lesson(id,title,goal,fields,view,pass,hint,action){
+    lessons[id]={title,goal,fields,view,pass,hint,action};
+  }
+  lesson('semantic','畫出首頁地標','為導覽和內容選標籤，再用「跳到主內容」測試。',
+    {nav:option('導覽區標籤',['div','nav','aside']),main:option('內容區標籤',['div','main','section'])},
+    (s,t)=>scene('<'+s.nav+' class="band">首頁　／　作品　／　聯絡</'+s.nav+'><'+s.main+' class="paper" tabindex="-1"><strong>本週選件</strong><p>一本談城市字體的手工誌。</p></'+s.main+'>'+act('jump','跳到主內容'),
+      '頁面地標：'+([s.nav==='nav'?'導覽':null,s.main==='main'?'主要內容':null].filter(Boolean).join('、')||'尚未標記')+(t.note?' · '+t.note:''),
+      '<'+s.nav+'>…</'+s.nav+'>\n<'+s.main+' id="content" tabindex="-1">…</'+s.main+'>'),
+    (s,t)=>s.nav==='nav'&&s.main==='main'&&t.jumped,'請把導覽設成 nav、主要內容設成 main，再測試跳轉。',
+    (a,s,t)=>{if(a==='jump'){t.jumped=s.main==='main';t.note=t.jumped?'焦點已移到主要內容':'找不到 main 地標';return t.jumped?'main':null}});
+  lesson('forms','表單送出測試台','讓空白和錯誤格式都無法送出，再送出一個有效的示範地址。',
+    {type:option('欄位格式',['text','email']),required:option('必填設定',['選填','必填']),value:textField('測試用地址','hello')},
+    (s,t)=>scene('<div class="paper"><label>電子郵件<input readonly aria-label="測試內容" type="'+s.type+'" '+(s.required==='必填'?'required':'')+' value="'+esc(s.value)+'"></label>'+act('send','試送表單')+'</div>',
+      t.note||'可用 hello、空白或 studio@example.com 比較結果。','<input type="'+s.type+'" '+(s.required==='必填'?'required':'')+'>'),
+    (s,t)=>s.type==='email'&&s.required==='必填'&&t.ok,'請選 email 和必填，輸入有效的示範地址，再試送。',
+    (a,s,t)=>{if(a==='send'){const input=document.createElement('input');input.type=s.type;input.required=s.required==='必填';input.value=s.value;t.ok=input.checkValidity();t.note=t.ok?'通過瀏覽器檢查，模擬送出成功。':input.validity.valueMissing?'缺少必填資料。':'格式有誤，請補上完整地址。'}});
+  lesson('box','卡片寬度量尺','在有 20px 內距的情況下，讓卡片外框仍剛好填滿容器。',
+    {model:option('尺寸計算',['content-box','border-box']),padding:slider('內距（px）',0,32,8,2)},
+    s=>scene('<div class="ruler"><div style="box-sizing:'+s.model+';width:100%;border:2px solid #397266;padding:'+s.padding+'px;background:#c5ded0">作品封面</div></div>',
+      s.model==='border-box'?'外框正好填滿容器。':'外框超出容器 '+(s.padding*2+4)+' px。','width: 100%;\nbox-sizing: '+s.model+';\npadding: '+s.padding+'px;\nborder: 2px solid;'),
+    s=>s.model==='border-box'&&s.padding===20,'改用 border-box，並將左右內距設成 20px。');
+  const colors={松綠:'#266352',磚紅:'#994635',靛藍:'#3d5091'};
+  lesson('tokens','一鍵換品牌色','把品牌改為靛藍，同時讓限量商品維持磚紅。',
+    {brand:option('全站品牌色',Object.keys(colors)),special:option('限量卡片',['跟隨品牌','覆寫為磚紅'])},
+    s=>scene('<div style="--brand:'+colors[s.brand]+'"><div class="brand">山海選物</div><div class="pair"><b class="brand">標準系列</b><b class="brand" style="'+(s.special==='跟隨品牌'?'':'--brand:#994635')+'">限量系列</b></div></div>',
+      '標準系列使用'+s.brand+'；限量系列使用'+(s.special==='跟隨品牌'?s.brand:'磚紅')+'。',
+      ':root { --brand: '+colors[s.brand]+'; }\n.card { background: var(--brand); }'+(s.special==='跟隨品牌'?'':'\n.limited { --brand: #994635; }')),
+    s=>s.brand==='靛藍'&&s.special==='覆寫為磚紅','先改全站品牌色，再替限量卡片覆寫同一個變數。');
+  lesson('flex','排一列展場導覽','讓三個導覽標籤分散到左右兩端，並在高度不同的列裡垂直置中。',
+    {justify:option('主軸分布',['flex-start','center','space-between']),align:option('交叉軸對齊',['flex-start','center','flex-end'])},
+    s=>scene('<div class="rail" style="display:flex;justify-content:'+s.justify+';align-items:'+s.align+'"><b>展覽</b><b style="padding-block:14px">工作坊</b><b>關於</b></div>',
+      '主軸 '+s.justify+' · 交叉軸 '+s.align,'display: flex;\njustify-content: '+s.justify+';\nalign-items: '+s.align+';'),
+    s=>s.justify==='space-between'&&s.align==='center','主軸分配剩餘空間，交叉軸使用 center。');
+  lesson('grid','作品展牆排版台','把六張海報排成三欄兩列，每張之間留下 12px。',
+    {columns:slider('欄數',1,4,2),gap:slider('間距（px）',0,24,4,2)},
+    s=>scene('<div style="display:grid;grid-template-columns:repeat('+s.columns+',1fr);gap:'+s.gap+'px">'+tiles()+'</div>',
+      s.columns+' 欄 × '+Math.ceil(6/s.columns)+' 列','display: grid;\ngrid-template-columns: repeat('+s.columns+', 1fr);\ngap: '+s.gap+'px;'),
+    s=>s.columns===3&&s.gap===12,'六張卡片排成三欄時會有兩列，間距設為 12。');
+  lesson('breakpoint','跨越版面斷點','把斷點設為 600px，先試窄於斷點的畫面，再加寬到兩欄。',
+    {width:slider('模擬視窗（px）',320,900,420,20),cut:slider('斷點（px）',400,800,640,20)},
+    (s,t)=>{const wide=s.width>=s.cut;if(s.cut===600){if(wide)t.wide=true;else t.narrow=true}
+      return scene('<div style="width:'+Math.round(s.width/900*100)+'%;min-width:100px;border:2px solid #315d59;padding:5px"><div class="band">視窗</div><div style="display:grid;grid-template-columns:repeat('+(wide?2:1)+',1fr);gap:3px">'+tiles(4)+'</div></div>',
+        '模擬 '+s.width+' px · '+(wide?'雙欄':'單欄'),'.cards { display: grid; }\n@media (min-width: '+s.cut+'px) {\n  .cards { grid-template-columns: 1fr 1fr; }\n}')},
+    (s,t)=>s.cut===600&&t.narrow&&t.wide,'斷點固定在 600，再把視窗從斷點以下拉到以上。');
+  // Draw an image with a recognisable subject and frame markers for cropping.
+  function sampleImage(){
+    const canvas=document.createElement('canvas');canvas.width=320;canvas.height=160;
+    const g=canvas.getContext('2d');g.fillStyle='#e6bda0';g.fillRect(0,0,320,160);
+    g.fillStyle='#ffe190';g.beginPath();g.arc(254,45,26,0,2*Math.PI);g.fill();
+    for(const [x,y,c] of [[-30,62,'#789c91'],[55,45,'#365f64'],[148,88,'#48816a']]){
+      g.fillStyle=c;g.beginPath();g.moveTo(x,160);g.lineTo(x+90,y);g.lineTo(x+205,160);g.fill()}
+    return canvas.toDataURL();
+  }
+  let landscape;
+  const photo=()=>landscape||(landscape=sampleImage());
+  lesson('responsiveimg','圖片取景框','用方形框填滿照片，再把焦點移到右側，讓右上角的太陽進入畫面。',
+    {fit:option('圖片適應',['contain','cover','fill']),position:option('取景焦點',['left','center','right'])},
+    s=>scene('<img alt="遠山與右上方的太陽" style="display:block;width:136px;height:136px;margin:auto;background:#f1ead5;object-fit:'+s.fit+';object-position:'+s.position+'" src="'+photo()+'">',
+      ({contain:'保留全圖，可能留白。',cover:'維持比例填滿方框，多出的部分會被裁掉。',fill:'填滿方框，長寬比例隨框改變。'})[s.fit],
+      'object-fit: '+s.fit+';\nobject-position: '+s.position+';'),
+    s=>s.fit==='cover'&&s.position==='right','選 cover，再將焦點靠右，觀察太陽的位置。');
+  lesson('typeface','編排一段展覽短文','做出清楚的標題與內文層級，給內文至少 1.6 倍行距，並把行長限制在 18 字以內。',
+    {size:slider('標題字級（px）',16,36,18,2),leading:slider('行距（倍）',1,2,1.2,0.1),measure:slider('每行字數上限',10,26,24)},
+    s=>scene('<article class="paper"><strong style="font-size:'+s.size+'px">沿著山線散步</strong><p style="font-size:16px;line-height:'+s.leading+';max-width:'+s.measure+'em">從車站出發，沿著舊街散步。沿途的招牌、磁磚與門牌，藏著每一代居民留下的字體風景。</p></article>',
+      '標題 '+s.size+' px／內文 16 px','h2 { font-size: '+s.size+'px; }\np { line-height: '+s.leading+'; max-width: '+s.measure+'em; }'),
+    s=>s.size>=24&&s.leading>=1.6&&s.measure<=18,'試試至少 24px 的標題、1.6 倍行距，以及較短的行長。');
+  lesson('hierarchy','找出主要操作','設計活動報名卡：讓「立即報名」突出、「稍後再看」保持次要，再試按主要操作。',
+    {primary:option('實心按鈕',['兩者相同','立即報名','稍後再看'])},
+    (s,t)=>scene('<div class="paper"><strong>週六版畫體驗</strong><p>準備完成後，選擇下一步。</p><div class="pair">'+['立即報名','稍後再看'].map((n,i)=>act(i?'later':'join',n,'class="'+(s.primary===n?'solid':'quiet')+'"')).join('')+'</div></div>',
+      t.note||'試著只看一眼，再按下最明顯的操作。','主操作：'+s.primary+'\n.primary { background: #27594f; color: white; }'),
+    (s,t)=>s.primary==='立即報名'&&t.join,'把實心樣式給報名，再按一次立即報名。',
+    (a,s,t)=>{t.join=a==='join'&&s.primary==='立即報名';t.note=a==='join'?'已進入模擬報名流程。':'活動已留待稍後查看。'});
+  lesson('events','測試展開選單','接上點擊事件並同步展開狀態，再用同一顆按鈕打開、收回選單。',
+    {listener:option('事件監聽',['未接上','click']),sync:option('aria-expanded',['固定 false','跟著選單'])},
+    (s,t)=>scene(act('toggle','展場選單','aria-expanded="'+(s.sync==='跟著選單'&&!!t.open)+'"')+(t.open?'<div class="band">展覽時間　／　入場須知</div>':''),
+      '畫面：'+(t.open?'展開':'收合')+' · aria-expanded='+String(s.sync==='跟著選單'&&!!t.open),
+      s.listener==='click'?'button.onclick = () => {\n  menu.hidden = !menu.hidden;'+(s.sync==='跟著選單'?'\n  button.setAttribute("aria-expanded", !menu.hidden);':'')+'\n};':'// 尚未註冊 click 事件'),
+    (s,t)=>s.listener==='click'&&s.sync==='跟著選單'&&t.cycled,'接上 click、同步狀態，再展開並收合一次。',
+    (a,s,t)=>{if(s.listener==='click'){t.open=!t.open;if(t.open)t.seen=true;else if(t.seen&&s.sync==='跟著選單')t.cycled=true}});
+  const works=['海報｜春光','網站｜山線','海報｜夜市','攝影｜港口'];
+  lesson('filter','搜尋作品並處理零結果','搜尋「海報」找到兩件作品，再試一個不存在的名稱，顯示空結果提示。',
+    {query:textField('搜尋作品'),empty:option('查無結果時',['留白','顯示提示'])},
+    (s,t)=>{const matches=works.filter(x=>x.includes(s.query.trim()));if(s.query.trim()==='海報'&&matches.length===2)t.pair=true;
+      return scene(matches.map(x=>'<div class="row">'+x+'</div>').join('')||(s.empty==='顯示提示'?'<div class="paper">沒有符合的作品，請換個關鍵字。</div>':'<div class="void"></div>'),
+        '找到 '+matches.length+' 件作品','const matches = works.filter(name => name.includes(query.trim()));\n'+(s.empty==='顯示提示'?'if (!matches.length) showEmptyMessage();':''))},
+    (s,t)=>t.pair&&s.query.trim()&&!works.some(x=>x.includes(s.query.trim()))&&s.empty==='顯示提示','先搜尋「海報」，再輸入清單沒有的詞，並開啟提示。');
+  lesson('keyboard','用鍵盤領取入場券','選擇原生按鈕並打開焦點框，然後用 Tab 移到取票，再按 Enter 或空白鍵。',
+    {element:option('取票元件',['一般文字','原生按鈕']),ring:option('鍵盤焦點框',['隱藏','顯示'])},
+    (s,t)=>scene('<div class="paper"><p>先點「巡覽起點」，按 Tab 移到下一項。</p>'+act('start','巡覽起點')+' '+(s.element==='原生按鈕'?act('ticket','取票','class="'+(s.ring==='顯示'?'ring':'noring')+'"'):'<span class="faux">取票</span>')+'</div>',
+      t.note||'等待鍵盤操作。',s.element==='原生按鈕'?'<button>取票</button>\nbutton:focus-visible { outline: '+(s.ring==='顯示'?'3px solid #a74d27':'none')+'; }':'<span>取票</span>'),
+    (s,t)=>s.element==='原生按鈕'&&s.ring==='顯示'&&t.key,'使用原生按鈕與可見焦點，從巡覽起點按 Tab，再用鍵盤取票。',
+    (a,s,t,event)=>{if(a==='start')return '[data-demo="start"]';if(a==='ticket'){t.key=event.detail===0;t.note=t.key?'已用鍵盤取票。':'已用指標取票，再試試鍵盤。';return '[data-demo="ticket"]'}});
+  lesson('alttext','替三種圖片配上替代文字','切換三個情境，分別找出能表達內容、略過裝飾和傳達連結目的的替代文字。',
+    {use:option('圖片用途',['內容照片','裝飾分隔','連結縮圖']),alt:option('替代文字',['圖片','暮色裡的遠山與夕陽','空字串','查看山線攝影集'])},
+    (s,t)=>{const best={'內容照片':'暮色裡的遠山與夕陽','裝飾分隔':'空字串','連結縮圖':'查看山線攝影集'};
+      if(s.alt===best[s.use])t[s.use]=true;const alt=s.alt==='空字串'?'':s.alt;
+      return scene('<img src="'+photo()+'" alt="'+esc(alt)+'" style="width:100%;height:83px;object-fit:cover"><p class="row">文字替身：'+(alt||'（略過圖片）')+'</p>',
+        '已配對 '+Object.keys(best).filter(k=>t[k]).length+'／3 種情境',(s.use==='連結縮圖'?'<a href="gallery.html">':'')+'<img src="mountains.jpg" alt="'+alt+'">'+(s.use==='連結縮圖'?'</a>':''))},
+    (s,t)=>t['內容照片']&&t['裝飾分隔']&&t['連結縮圖'],'內容照片說明畫面；裝飾留空；連結要說出前往哪裡。');
+  lesson('easing','按鈕懸浮試驗','設計 150～300ms 的小幅上浮，選 ease-out，按「試播」看看收尾。',
+    {curve:option('緩動曲線',['linear','ease-in','ease-out']),time:slider('時長（ms）',100,800,400,50),lift:slider('上浮距離（px）',0,24,12,2)},
+    s=>scene('<div class="demoFloor"><span class="badge" data-motion="lift">查看作品</span></div>'+act('play','試播'),
+      s.lift+' px · '+s.time+' ms · '+s.curve,'button { transition: transform '+s.time+'ms '+s.curve+'; }\nbutton:hover { transform: translateY(-'+s.lift+'px); }'),
+    (s,t)=>s.curve==='ease-out'&&s.time>=150&&s.time<=300&&s.lift>0&&s.lift<=6&&t.played,'試著使用 2～6px、150～300ms、ease-out，再播放。',
+    (a,s,t)=>{t.played=true;return (root)=>root.querySelector('[data-motion]').animate([{transform:'translateY(0)'},{transform:'translateY(-'+s.lift+'px)'}],{duration:s.time,easing:s.curve,iterations:2,direction:'alternate'})});
+  lesson('keyframes','設計兩種淡入體驗','在一般模式播放卡片淡入，再模擬使用者開啟「減少動態」，讓卡片直接出現。',
+    {mode:option('使用者偏好',['一般','減少動態']),respect:option('網站行為',['一律播放','尊重偏好']),time:slider('動畫時間（ms）',200,1200,600,100)},
+    s=>{const skip=s.mode==='減少動態'&&s.respect==='尊重偏好';return scene('<div class="demoFloor"><span class="badge" data-motion="fade">本日選件</span></div>'+act('play','播放入場'),
+      skip?'現在會直接顯示卡片。':'現在會從透明淡入並小幅上移。',
+      '@keyframes enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }\n.card { animation: enter '+s.time+'ms; }'+(s.respect==='尊重偏好'?'\n@media (prefers-reduced-motion: reduce) { .card { animation:none; } }':''))},
+    (s,t)=>t.normal&&t.reduced&&s.respect==='尊重偏好','一般與減少動態兩種模式都要試播；在減少動態模式下使用尊重偏好。',
+    (a,s,t)=>{if(s.mode==='減少動態'&&s.respect==='尊重偏好'){t.reduced=true;return}if(s.mode==='一般')t.normal=true;
+      return root=>root.querySelector('[data-motion]').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:s.time})});
+  lesson('tables','讓價目表在手機也讀得懂','標記欄位標題、將金額靠右，再在窄螢幕往右查看運費。',
+    {header:option('第一列',['資料格 td','欄標題 th']),align:option('金額對齊',['left','right']),width:option('預覽尺寸',['桌機','手機'])},
+    (s,t)=>{const h=s.header==='欄標題 th'?'th':'td';
+      const row=(a,b,c,d)=>'<tr><td>'+a+'</td>'+[b,c,d].map(x=>'<td style="text-align:'+s.align+'">'+x+'</td>').join('')+'</tr>';
+      return scene('<div class="scrollbox" tabindex="0" aria-label="價目表，可左右捲動" style="max-width:'+(s.width==='手機'?'150px':'100%')+'"><table><caption>設計刊物價目表</caption><thead><tr>'+['刊物','單價','數量','運費'].map(x=>'<'+h+(h==='th'?' scope="col"':'')+'>'+x+'</'+h+'>').join('')+'</tr></thead><tbody>'+row('季刊','280','2','60')+row('年鑑','1,200','1','80')+'</tbody></table></div>'+act('end','查看最右欄'),
+        t.end?'最右欄是運費。':'試著改變閱讀寬度，再查看最右欄。','<'+h+(h==='th'?' scope="col"':'')+'>單價</'+h+'>\n.price { text-align: '+s.align+'; }\n.table-wrap { overflow-x:auto; }')},
+    (s,t)=>s.header==='欄標題 th'&&s.align==='right'&&s.width==='手機'&&t.end,'將標題和數字對齊設定好，在手機尺寸查看最右欄。',
+    (a,s,t)=>{if(s.width==='手機')t.end=true;return root=>{const el=root.querySelector('.scrollbox');el.scrollLeft=el.scrollWidth}});
+  lesson('feedback','可以修正的表單回饋','先用錯誤地址送出，再依照提示修正，讓使用者收到明確的成功訊息。',
+    {copy:option('回饋文案',['籠統','提供修正方式']),label:option('按鈕文字',['確定','訂閱電子報']),address:textField('輸入測試地址','hello')},
+    (s,t)=>scene('<div class="paper"><strong>每週設計短箋</strong><p>'+esc(s.address||'尚未填入地址')+'</p>'+act('send',s.label)+'<p role="status">'+esc(t.note||'等待送出')+'</p></div>',
+      '已完成：'+(t.bad?'錯誤回饋':'尚待測試錯誤')+'／'+(t.good?'成功回饋':'尚待測試成功'),
+      '<button>'+s.label+'</button>\n<p role="status">…</p>'),
+    (s,t)=>s.label==='訂閱電子報'&&s.copy==='提供修正方式'&&t.bad&&t.good,'用具體動作當按鈕名稱，先測錯誤地址，再用有效地址確認成功回饋。',
+    (a,s,t)=>{const input=document.createElement('input');input.type='email';input.required=true;input.value=s.address;const ok=input.checkValidity();
+      if(s.copy==='提供修正方式'){if(ok&&t.bad)t.good=true;else if(!ok)t.bad=true;t.note=ok?'訂閱成功，下期短箋將寄至 '+s.address:'請填寫完整地址，例如 name@example.com。'}else t.note=ok?'完成':'錯誤'});
+  const tree=['首頁','設計選物','杯具','手作陶杯'];
+  lesson('wayfinding','沿麵包屑找回杯具分類','排列清楚的層級、標出所在頁，再從商品頁按「杯具」回到分類。',
+    {order:option('路徑方向',['由窄到廣','由廣到窄']),mark:option('目前頁面',['全部可點','標記所在頁'])},
+    (s,t)=>{const index=t.index??3;let nodes=tree.slice(0,index+1);if(s.order==='由窄到廣')nodes.reverse();
+      return scene('<nav aria-label="麵包屑">'+nodes.map(n=>s.mark==='標記所在頁'&&tree[index]===n?'<strong aria-current="page">'+n+'</strong>':act('go'+tree.indexOf(n),n)).join(' › ')+'</nav><div class="paper"><strong>'+tree[index]+'</strong></div>'+act('product','重回商品頁'),
+        '目前位置：'+tree[index],'<nav aria-label="麵包屑">\n  '+nodes.map(n=>n===tree[index]&&s.mark==='標記所在頁'?'<span aria-current="page">'+n+'</span>':'<a href="/catalog/'+tree.indexOf(n)+'">'+n+'</a>').join('\n  ')+'\n</nav>')},
+    (s,t)=>s.order==='由廣到窄'&&s.mark==='標記所在頁'&&t.back&&t.index===2,'從商品頁由廣到窄排列，標記所在頁，再按「杯具」。',
+    (a,s,t)=>{const prev=t.index??3;t.index=a==='product'?3:Number(a.slice(2));t.back=prev===3&&t.index===2;});
+  lesson('imgperf','等待圖片載入的版面','保留圖片空間，讓首屏載入主圖、延後下方圖集，再載入主圖看內文是否移位。',
+    {reserve:option('圖片空間',['不預留','預留比例']),lazy:option('下方圖集',['立即載入','靠近時載入']),size:option('手機圖檔',['1200px','480px'])},
+    (s,t)=>{const reserved=s.reserve==='預留比例',loaded=!!t.loaded;
+      return scene('<div class="paper"><strong>旅行手記</strong><div style="height:'+(reserved||loaded?82:0)+'px;background:#d6e3d7;overflow:hidden">'+(loaded?'<img src="'+photo()+'" alt="山線日落" style="width:100%;height:82px;object-fit:cover">':'')+'</div><p>日落時，山線染上暖色。</p></div>'+act('load',loaded?'重新測試載入':'模擬主圖載入'),
+        '模擬首屏請求 '+(s.lazy==='立即載入'?4:1)+' 張圖 · 主圖像素 '+(s.size==='480px'?'480 × 240（11.5 萬）':'1200 × 600（72 萬）')+(loaded?' · 內文位移 '+(reserved?0:82)+'px':' · 等待主圖'),
+        '<img '+(reserved?'width="480" height="240" ':'')+'src="hero-'+s.size+'.jpg">'+'\n<img loading="'+(s.lazy==='立即載入'?'eager':'lazy')+'" src="gallery.jpg">')},
+    (s,t)=>s.reserve==='預留比例'&&s.lazy==='靠近時載入'&&s.size==='480px'&&t.loaded,'先保留空間，使用手機圖檔並延後圖集，再測試主圖載入。',
+    (a,s,t)=>{t.loaded=!t.loaded});
+  const styles=':host{display:block;color:#193934;font:15px/1.6 system-ui,sans-serif;min-width:0}*{box-sizing:border-box}button,input{font:inherit}button{cursor:pointer;border:1px solid #97aba2;border-radius:6px;background:#fffaf2;color:#254a45;padding:6px 10px;margin:3px}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #b25626;outline-offset:2px}.paper,.ruler,.rail,.scrollbox,.void,.demoFloor{background:#fffaf0;border:1px solid #bbcbbe;border-radius:8px;padding:12px;margin-block:8px}.void{height:56px}.band,.brand,.badge,.solid{display:block;padding:9px;background:#265950;color:white;border-radius:6px}.brand{background:var(--brand)}.pair{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.rail{min-height:100px;padding:4px}.rail b,.tile,.faux{padding:6px;background:#d4e2ce;border-radius:5px}.tile{padding:10px 3px;text-align:center;min-width:0}.t1,.t4{background:#ecc8ae}.t2,.t5{background:#cac5dc}.row{padding:6px;border-bottom:1px solid #b0c4b8}.ruler{width:70%;padding:0;border:2px dashed #a1583e;margin:15px 0 15px 4px}.ruler div{overflow-wrap:anywhere}.quiet{background:transparent}.solid{display:inline-block}.noring:focus{outline:none}.ring:focus{outline:3px solid #b25626}.demoFloor{display:grid;place-items:center;height:110px}.badge{display:inline-block}.scrollbox{overflow:auto;padding:0}table{border-collapse:collapse;min-width:240px;width:100%}td,th{padding:5px 8px;border-bottom:1px solid #bfcdc3;white-space:nowrap}th{background:#e2ebd9}caption{text-align:left;padding:6px;font-weight:bold}label,input{display:block}input{max-width:100%}p{margin:6px 0}';
+  function valid(field,value){
+    if(field.items)return field.items.includes(value);
+    if(field.kind==='text')return typeof value==='string'&&value.length<=100;
+    return Number.isFinite(value)&&value>=field.min&&value<=field.max;
+  }
+  function open(id,actor,host){
+    const spec=lessons[id],key='focusflow.lesson22.'+actor+'.'+id;
+    const defaults=Object.fromEntries(Object.entries(spec.fields).map(([k,f])=>[k,f.items?f.items[0]:f.value]));
+    let state={...defaults},trial={},done=false;
+    try{const old=JSON.parse(localStorage.getItem(key));if(old){for(const [k,f] of Object.entries(spec.fields))if(valid(f,old.state?.[k]))state[k]=old.state[k];done=old.done===true}}catch{}
+    const panel=document.createElement(host?'section':'dialog');panel.className=host?'plDialog plInline':'plDialog';panel.setAttribute('aria-label',spec.title);
+    panel.innerHTML='<header class="plHead"><div><small>互動實驗</small><h2>'+spec.title+'</h2></div>'+(host?'':'<button type="button" data-close>關閉實驗</button>')+'</header><p class="plGoal">'+spec.goal+'</p><div class="plGrid"><section class="plControls" aria-label="操作面板"></section><section class="plStage" aria-label="即時預覽"><small>即時預覽</small><div class="lxCanvas"></div><p class="lxRead"></p></section></div><section class="plFoot"><div><button type="button" data-check>驗證挑戰</button><button type="button" data-reset>重設實驗</button><span class="plMark"></span></div><p class="plMsg" role="status"></p><details><summary>看底層是怎麼做的</summary><pre></pre></details></section>';
+    (host||document.body).append(panel);
+    const q=sel=>panel.querySelector(sel),controls=q('.plControls'),shadow=q('.lxCanvas').attachShadow({mode:'open'});
+    shadow.innerHTML='<style>'+styles+'</style><div class="preview"></div>';
+    const preview=shadow.querySelector('.preview');
+    function save(){try{localStorage.setItem(key,JSON.stringify({state,done}))}catch{q('.plMsg').textContent='此瀏覽器無法保存，下次開啟會從頭開始。'}}
+    function makeControls(){controls.replaceChildren();for(const [k,f] of Object.entries(spec.fields)){
+      const label=document.createElement('label');label.className='plRange';label.append(f.label);
+      const el=document.createElement(f.items?'select':'input');el.dataset.field=k;el.setAttribute('aria-label',f.label);
+      if(f.items){for(const v of f.items)el.add(new Option(v,v))}
+      else if(f.kind==='text'){el.type='text';el.maxLength=100;el.autocomplete='off'}
+      else{el.type='range';el.min=f.min;el.max=f.max;el.step=f.step;const out=document.createElement('output');out.dataset.val=k;label.append(out)}
+      el.value=state[k];label.append(el);controls.append(label);
+    }}
+    function draw(){const v=spec.view(state,trial);preview.innerHTML=v.html;q('.lxRead').textContent=v.readout;q('pre').textContent=v.code;q('.plMark').textContent=done?'已完成挑戰':'';for(const el of controls.querySelectorAll('output'))el.textContent=state[el.dataset.val]}
+    controls.addEventListener('input',e=>{const el=e.target,k=el.dataset.field;if(!k)return;state[k]=el.type==='range'?Number(el.value):el.value;if(id==='imgperf')trial.loaded=false;if(id==='easing')trial.played=false;if(id==='forms')trial.ok=false;if(id==='feedback'||id==='forms')trial.note='';q('.plMsg').textContent='';draw();save()});
+    if(id==='tables')shadow.addEventListener('scroll',e=>{
+      const box=e.target;
+      if(box.matches?.('.scrollbox')&&state.width==='手機'&&box.scrollLeft>0&&box.scrollLeft+box.clientWidth>=box.scrollWidth-2){
+        trial.end=true;q('.lxRead').textContent='最右欄是運費。';
+      }
+    },true);
+    shadow.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(!b||!spec.action)return;
+      const next=spec.action(b.dataset.demo,state,trial,e);draw();
+      if(typeof next==='function')next(shadow);else if(next)shadow.querySelector(next)?.focus();else shadow.querySelector('[data-demo="'+b.dataset.demo+'"]')?.focus({preventScroll:true});
+    });
+    q('[data-check]').onclick=()=>{const ok=spec.pass(state,trial);if(ok){done=true;save();q('.plMark').textContent='已完成挑戰'}q('.plMsg').textContent=ok?'挑戰完成！可以繼續試其他組合。':spec.hint;};
+    q('[data-reset]').onclick=()=>{state={...defaults};trial={};makeControls();draw();save();q('.plMsg').textContent='已重設操作參數。'};
+    const dispose=()=>panel.remove();
+    if(!host){q('[data-close]').onclick=()=>panel.close();panel.addEventListener('close',dispose,{once:true});panel.showModal()}
+    makeControls();draw();return {id,actor,panel,dispose};
+  }
+  return {has:id=>Object.hasOwn(lessons,id),title:id=>lessons[id].title,open};
+})();
+
+'use strict';
+const PlayLab = (() => {
+  const courses = {
+    bookmark: ['事件積木', '收藏按鈕', '把「點擊按鈕、翻轉收藏、更新畫面」接成流程，讓同一顆按鈕能收藏，也能取消。'],
+    stockgate: ['條件積木', '最後兩張票', '票亭只剩兩張票。組裝購票流程，讓第三次點擊停在售罄。'],
+    gridwall: ['排版實驗', '色票卡片牆', '把卡片下限設為 120、間距設為 12，找出剛好放得下三欄的最小寬度。'],
+    easerace: ['緩動實驗', '等時賽跑', '讓下方選手先衝出去，再慢慢靠站。把時長調到至少一秒，播放比較兩條軌道。'],
+    keybounce: ['影格實驗', '前半拍的彈跳', '把最高點安排在 30%，高度設為 80 像素，再把時間游標移到最高點觀察。'],
+    readmeter: ['捲動實驗', '讀到哪裡了', '替文章挑選正確的進度公式。實際捲到文章底端，讓進度條剛好走到 100%。']
+  };
+  const blocks = {
+    bookmark: {event:'點擊按鈕',flip:'翻轉收藏',paint:'更新畫面',on:'固定為已收藏'},
+    stockgate: {event:'點擊購票',guard:'售罄就停止',take:'扣掉一張',extra:'加回一張'}
+  };
+  const button=(id,text)=>'<button type="button" data-do="'+id+'">'+text+'</button>';
+  function entry(id) {
+    return LessonLab.has(id)?'<button type="button" class="plLaunch" data-playlab="'+id+'">預覽實驗 · '+LessonLab.title(id)+'</button>':Object.hasOwn(courses,id) ? '<button type="button" class="plLaunch" data-playlab="'+id+'">進入互動實驗 · '+courses[id][1]+'</button>' : '';
+  }
+  const has=id=>Object.hasOwn(courses,id)||LessonLab.has(id);
+  const originalTitle=document.title;
+  let mounted=null;
+  function requested() {
+    const parts=location.hash.match(/^#classroom\/([a-zA-Z0-9_-]+)\/([a-zA-Z0-9_-]+)$/);
+    return parts && has(parts[2]) ? {course:parts[1],video:parts[2]} : null;
+  }
+  function setRoute(course,video,title) {
+    document.title=title ? title+' · focus flow test version' : originalTitle;
+    if (!video && !requested())return;
+    const hash=video?'#classroom/'+course+'/'+video:'';
+    if(location.hash!==hash){
+      try{history.pushState(null,'',hash||location.href.split('#')[0])}
+      catch(error){if(error.name!=='SecurityError')throw error}
+    }
+  }
+  function release() {
+    if(!mounted)return;
+    mounted.dispose();mounted=null;
+  }
+  function mount(host,id,actor) {
+    if(!host||!has(id)||!actor){release();return}
+    if(mounted && mounted.id===id && mounted.actor===actor){
+      if(mounted.panel.parentNode!==host)host.replaceChildren(mounted.panel);
+      return;
+    }
+    release();
+    mounted=open(id,actor,host);
+  }
+  function open(id,actor,host=null) {
+    if(actor && LessonLab.has(id) && !document.querySelector('dialog.plDialog'))return LessonLab.open(id,actor,host);
+    if (!courses[id] || !actor || document.querySelector('dialog.plDialog')) return;
+    const [type,title,goal]=courses[id];
+    const key='focusflow.playlab.v20.'+actor+'.'+id;
+    const defaults={chain:[],width:320,min:140,gap:8,curve:'linear',duration:800,peak:60,height:50,point:0,formula:'full',done:false};
+    let s={...defaults};
+    try {
+      const saved=JSON.parse(localStorage.getItem(key));
+      if(saved && typeof saved==='object') {
+        if(blocks[id] && Array.isArray(saved.chain)) s.chain=[...new Set(saved.chain.filter(k=>Object.hasOwn(blocks[id],k)))].slice(0,3);
+        for(const [k,lo,hi] of [['width',240,620],['min',80,170],['gap',0,24],['duration',400,2200],['peak',10,90],['height',20,100],['point',0,100]])
+          if(Number.isInteger(saved[k])&&saved[k]>=lo&&saved[k]<=hi)s[k]=saved[k];
+        if(['ease-in','ease-out','linear','ease-in-out'].includes(saved.curve))s.curve=saved.curve;
+        if(['full','visible','travel'].includes(saved.formula))s.formula=saved.formula;
+        s.done=saved.done===true;
+      }
+    } catch {}
+    let bookmark=false,stock=2,display=false,actions=[],played=false,scrolled=false,drag=null,observer,animations=[],frame;
+    const dialog=document.createElement(host?'section':'dialog');dialog.className=host?'plDialog plInline':'plDialog';
+    dialog.setAttribute('aria-labelledby','plTitle');
+    dialog.innerHTML='<header class="plHead"><div><small>'+(host?'互動實驗 · ':'')+type+'</small><h2 id="plTitle">'+title+'</h2></div>'+ (host?'':button('close','關閉實驗')) +'</header><p class="plGoal">'+goal+'</p><div class="plGrid"><section class="plControls" aria-label="操作面板"></section><section class="plStage" aria-label="即時預覽"></section></div><section class="plFoot"><div>'+button('check','驗證挑戰')+button('reset','重設實驗')+' <span class="plMark"></span></div><p role="status" class="plMsg"></p><details><summary>看底層是怎麼做的</summary><pre></pre></details></section>';
+    (host||document.body).append(dialog);
+    const q=sel=>dialog.querySelector(sel), controls=q('.plControls'),stage=q('.plStage'),msg=q('.plMsg'),code=q('pre');
+    function persist(){try{localStorage.setItem(key,JSON.stringify(s))}catch{msg.textContent='本次實驗可以繼續，本機無法保存進度。'}}
+    function mark(){q('.plMark').textContent=s.done?'已完成挑戰':''}
+    function hint(text){msg.textContent=text}
+    function range(k,label,min,max,step=1){return '<label class="plRange">'+label+' <output data-value="'+k+'">'+s[k]+'</output><input aria-label="'+label+'" type="range" data-key="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[k]+'"></label>'}
+    function choices(k,label,pairs){return '<label>'+label+'<select data-key="'+k+'">'+pairs.map(([v,t])=>'<option value="'+v+'" '+(s[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
+    function clearRun(){bookmark=false;display=false;stock=2;actions=[];played=false;scrolled=false}
+    function cancel(){for(const a of animations)a.cancel();animations=[];cancelAnimationFrame(frame)}
+    function clearAll(){cancel();observer?.disconnect();observer=null}
+    function makeBlocks(){
+      const names=blocks[id];
+      controls.innerHTML='<h3>積木盒</h3><p>拖到流程空位，或按積木依序加入。</p><div class="plPalette">'+Object.entries(names).map(([k,v])=>'<button draggable="true" data-piece="'+k+'">'+v+'</button>').join('')+'</div><h3>執行順序</h3><ol class="plChain">'+[0,1,2].map(i=>{const k=s.chain[i];return '<li data-slot="'+i+'">'+(k?'<b draggable="true" data-move="'+i+'">'+names[k]+'</b><div>'+(i?button('left-'+i,'往前'):'')+button('del-'+i,'移除')+'</div>':'<span>放入積木</span>')+'</li>'}).join('')+'</ol>';
+      stage.innerHTML='<small>網頁預覽</small><div class="plTicket"><span>'+ (id==='bookmark'?'我的口袋展覽':'週末設計展')+'</span><h3>'+ (id==='bookmark'?'字體的日常':'午後場入場券')+'</h3><p class="plState"></p>'+button('trigger',id==='bookmark'?'收藏':'購買一張')+'</div><small>最近三次操作</small><p class="plLog"></p>';
+      showBlocks();
+    }
+    function showBlocks(){
+      q('.plState').textContent=id==='bookmark'?(display?'已加入收藏':'尚未收藏'):'剩餘票數　'+stock;
+      if(id==='bookmark'){const b=q('[data-do="trigger"]');b.textContent=display?'取消收藏':'收藏';b.setAttribute('aria-pressed',String(display))}
+      q('.plLog').textContent=actions.length?actions.slice(-3).join(' → '):'等待你操作預覽';
+      const lines={flip:'saved = !saved;',paint:'render(saved);',on:'saved = true;',guard:'if (stock <= 0) return;',take:'stock -= 1;',extra:'stock += 1;'};
+      code.textContent=(s.chain[0]==='event'?'button.addEventListener("click", () => {':'// 尚未接上點擊事件')+'\n'+s.chain.filter(k=>k!=='event').map(k=>'  '+lines[k]).join('\n')+(s.chain[0]==='event'?'\n});':'');
+    }
+    function place(k,to){
+      if(!Object.hasOwn(blocks[id],k))return;
+      let next=s.chain.filter(x=>x!==k);
+      if(next.length===3){hint('流程已有三塊，先移除其中一塊再試。');return}
+      next.splice(Math.min(to,next.length),0,k);s.chain=next;clearRun();persist();makeBlocks();hint('流程已更新，可以測試預覽。');
+    }
+    function fire(){
+      if(s.chain[0]!=='event'){hint('點擊還沒有接到流程，把事件放在第一格。');return}
+      for(const k of s.chain.slice(1)){
+        if(k==='guard'&&stock<=0)break;
+        if(k==='flip')bookmark=!bookmark;
+        if(k==='paint')display=bookmark;
+        if(k==='on')bookmark=true;
+        if(k==='take')stock--;if(k==='extra')stock++;
+      }
+      actions.push(id==='bookmark'?(display?'已收藏':'未收藏'):stock);showBlocks();
+    }
+    function grid(){
+      controls.innerHTML=range('width','容器寬度（px）',240,620)+range('min','卡片下限（px）',80,170)+range('gap','間距（px）',0,24);
+      stage.innerHTML='<small>響應式色票牆</small><div class="plScale"><div class="plWall">'+['鼠尾草','蜜桃','丁香','海鹽','琥珀','莓果'].map((n,i)=>'<b style="--sw:'+['#b5ccaa','#eab19d','#c5b8e0','#96c5c7','#e8c575','#dba7b8'][i]+'">'+n+'</b>').join('')+'</div></div><p class="plRead"></p>';
+      const wrap=q('.plScale'),wall=q('.plWall');
+      function fit(){const f=Math.min(1,wrap.clientWidth/s.width);wall.style.transform='scale('+f+')';wrap.style.height=Math.ceil(wall.offsetHeight*f)+'px'}
+      observer=new ResizeObserver(fit);observer.observe(wrap);
+      return ()=>{wall.style.width=s.width+'px';wall.style.gap=s.gap+'px';wall.style.gridTemplateColumns='repeat(auto-fit,minmax('+s.min+'px,1fr))';fit();q('.plRead').textContent=s.width+' px · '+getComputedStyle(wall).gridTemplateColumns.split(' ').length+' 欄';code.textContent='display: grid;\ngrid-template-columns: '+wall.style.gridTemplateColumns+';\ngap: '+s.gap+'px;'};
+    }
+    function race(){
+      controls.innerHTML=choices('curve','挑選速度曲線',[['linear','linear · 等速'],['ease-in','ease-in · 慢起步'],['ease-out','ease-out · 慢收尾'],['ease-in-out','ease-in-out · 兩端慢']])+range('duration','播放時間（毫秒）',400,2200,100)+button('play','發車比較');
+      stage.innerHTML='<small>同起點 · 同終點</small>'+['等速參考','你的曲線'].map((t,i)=>'<p>'+t+'</p><div class="plLane"><b class="plCar c'+i+'"></b></div>').join('')+'<p class="plRead"></p>';
+      return ()=>{q('.plRead').textContent=s.curve+' · '+s.duration+' ms';code.textContent='car.animate([{transform:"translateX(0)"},\n  {transform:"translateX("+distance+"px)"}],\n  {duration:'+s.duration+', easing:"'+s.curve+'", fill:"forwards"});'};
+    }
+    function bounce(){
+      controls.innerHTML=range('peak','最高點時間（%）',10,90,5)+range('height','彈跳高度（px）',20,100,5)+range('point','時間游標（%）',0,100)+button('play','播放彈跳');
+      stage.innerHTML='<small>逐格動畫台</small><div class="plCourt"><i></i></div><p class="plRead"></p>';
+      return ()=>{const h=Math.round(s.height*(s.point<=s.peak?s.point/s.peak:(100-s.point)/(100-s.peak)));q('.plCourt i').style.transform='translateY(-'+h+'px)';q('.plRead').textContent='時間 '+s.point+'% · 離地 '+h+' px';code.textContent='ball.animate([\n  {transform:"translateY(0)"},\n  {offset:'+s.peak/100+', transform:"translateY(-'+s.height+'px)"},\n  {transform:"translateY(0)"}\n], {duration:1200, easing:"linear"});'};
+    }
+    function meter(){
+      controls.innerHTML=choices('formula','用哪段距離當分母？',[['full','整篇文章高度'],['visible','目前視窗高度'],['travel','全文高度 − 可視高度']])+'<p>用滑鼠、手指或方向鍵，在右側文章裡往下捲。</p>'+button('bottom','跳到文末測試');
+      stage.innerHTML='<small>閱讀預覽</small><div class="plBar"><i></i></div><div class="plArticle" tabindex="0" aria-label="可捲動文章">'+[['把網站當成一本雜誌','標題提供閱讀入口，留白幫助視線停下來。'],['建立節奏','把段落分成幾個短章節，在主題轉換時留下空間。'],['畫面會移動','捲動時，文章頂端離開視窗，可視範圍也跟著改變。'],['留一個結尾','進度條抵達終點的時候，最後一行仍在視窗內。']].map(([t,p])=>'<h3>'+t+'</h3><p>'+p+'</p>').join('')+'</div><p class="plRead"></p>';
+      const a=q('.plArticle');
+      const update=()=>{const travel=a.scrollHeight-a.clientHeight;const den=s.formula==='travel'?travel:s.formula==='full'?a.scrollHeight:a.clientHeight;const ratio=den?a.scrollTop/den:1;const pct=Math.round(ratio*100);q('.plBar i').style.transform='scaleX('+Math.min(1,ratio)+')';q('.plRead').textContent='捲動 '+Math.round(a.scrollTop)+' px · 計算結果 '+pct+'%';code.textContent='const distance = '+({full:'article.scrollHeight',visible:'article.clientHeight',travel:'article.scrollHeight - article.clientHeight'})[s.formula]+';\nconst ratio = distance ? article.scrollTop / distance : 1;\nbar.style.transform = "scaleX("+Math.min(1,ratio)+")";';scrolled=travel>0&&Math.abs(a.scrollTop-travel)<2;};
+      a.onscroll=update;return update;
+    }
+    let refresh;
+    function draw(){clearAll();if(blocks[id]){makeBlocks();refresh=()=>{}}else{refresh=({gridwall:grid,easerace:race,keybounce:bounce,readmeter:meter})[id]();refresh()}mark()}
+    function play(){
+      cancel();
+      if(id==='easerace'){
+        const cars=stage.querySelectorAll('.plCar');cars.forEach((el,i)=>{const dx=el.parentNode.clientWidth-el.offsetWidth;animations.push(el.animate([{transform:'translateX(0px)'},{transform:'translateX('+dx+'px)'}],{duration:s.duration,easing:i?s.curve:'linear',fill:'forwards'}))});
+        played=true;hint('比較起步與抵達前的速度。');
+      }else{
+        const start=performance.now();
+        function tick(now){s.point=Math.min(100,Math.round((now-start)/12));q('[data-key="point"]').value=s.point;q('[data-value="point"]').textContent=s.point;refresh();if(s.point<100)frame=requestAnimationFrame(tick);else persist()}
+        frame=requestAnimationFrame(tick);
+      }
+    }
+    function check(){
+      const tests={
+        bookmark:()=>[s.chain.join()==='event,flip,paint'&&actions.includes('已收藏')&&actions.includes('未收藏'),'試著點兩次；翻轉狀態之後，記得更新畫面。'],
+        stockgate:()=>[s.chain.join()==='event,guard,take'&&actions.length>=3&&stock===0,'從兩張票連買三次，應得到 1 → 0 → 0。'],
+        gridwall:()=>[s.width===384&&s.min===120&&s.gap===12,'三張卡片加上兩道間距。把容器調到剛好，不多一個像素。'],
+        easerace:()=>[s.curve==='ease-out'&&s.duration>=1000&&played,'選慢收尾的曲線，設好時間後再發車比較。'],
+        keybounce:()=>[s.peak===30&&s.height===80&&s.point===30,'讓最高點與時間游標都停在 30%，高度是 80。'],
+        readmeter:()=>[s.formula==='travel'&&scrolled,'確認分母只算能捲動的路程，然後到文末檢查。']
+      };
+      const [ok,feedback]=tests[id]();if(ok){s.done=true;persist();mark()}hint(ok?'挑戰完成！可以繼續改參數，觀察另一種結果。':feedback);
+    }
+    dialog.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.piece){place(b.dataset.piece,s.chain.length);return}
+      const a=b.dataset.do;if(!a)return;
+      if(a==='close')dialog.close();
+      if(a==='check')check();
+      if(a==='trigger')fire();
+      if(a==='play')play();
+      if(a==='bottom'){const el=q('.plArticle');el.scrollTop=el.scrollHeight;refresh()}
+      if(a==='reset'){s={...defaults,chain:[],done:s.done};clearRun();draw();persist();hint('實驗已回到起點。')}
+      if(a.startsWith('left-')){const i=Number(a.slice(5));place(s.chain[i],i-1)}
+      if(a.startsWith('del-')){s.chain.splice(Number(a.slice(4)),1);clearRun();makeBlocks();persist();hint('已移除積木。')}
+    });
+    dialog.addEventListener('input',e=>{const k=e.target.dataset.key;if(!k)return;cancel();played=false;s[k]=e.target.type==='range'?Number(e.target.value):e.target.value;const output=q('[data-value="'+k+'"]');if(output)output.textContent=s[k];refresh();hint('');persist()});
+    dialog.addEventListener('dragstart',e=>{const el=e.target.closest('[data-piece],[data-move]');if(!el)return;drag=el.dataset.piece||s.chain[Number(el.dataset.move)];e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'});
+    dialog.addEventListener('dragover',e=>{if(drag&&e.target.closest('[data-slot]'))e.preventDefault()});
+    dialog.addEventListener('drop',e=>{const slot=e.target.closest('[data-slot]');if(!slot||!drag)return;e.preventDefault();place(drag,Number(slot.dataset.slot));drag=null});
+    dialog.addEventListener('dragend',()=>{drag=null});
+    const dispose=()=>{clearAll();dialog.remove()};
+    if(!host){dialog.addEventListener('close',dispose,{once:true});dialog.showModal()}
+    draw();return {id,actor,panel:dialog,dispose};
+
+  }
+  return {entry,open,has,mount,release,requested,setRoute};
+})();
+
+'use strict';
+const $=id=>document.getElementById(id),lessons=bundle.lessons,movie=$('movie');let key='focusflow.studio.18.student';
+const statusName={new:'未開始',draft:'草稿',pending:'待批改',returned:'待修改',approved:'已通過'};
+const latest=r=>r.history[r.history.length-1];
+function status(r){return latest(r)?.status||(r.code?'draft':'new')}
+const fresh=()=>lessons.map(l=>({id:l.id,code:null,time:0,watched:false,pass:false,history:[],notes:[]}));
+const validCode=c=>c&&['html','css','js'].every(k=>typeof c[k]==='string'&&c[k].length<=30000);
+function validate(s){
+ let a=JSON.parse(s);
+ if(Array.isArray(a)&&[16,20].includes(a.length)&&a.every((r,i)=>r?.id===lessons[i].id))a=a.concat(fresh().slice(a.length));
+ if(!Array.isArray(a)||a.length!==lessons.length||!a.every((r,i)=>r&&r.id===lessons[i].id&&(!r.code||validCode(r.code))&&Number.isFinite(r.time)&&r.time>=0&&r.time<=25&&typeof r.watched==='boolean'&&typeof r.pass==='boolean'&&Array.isArray(r.notes)&&r.notes.every(n=>n&&typeof n.text==='string'&&n.text.length<=500&&Number.isFinite(n.time)&&n.time>=0&&n.time<=25)&&Array.isArray(r.history)&&r.history.every(w=>w&&validCode(w.code)&&['pending','returned','approved'].includes(w.status)&&typeof w.feedback==='string'&&typeof w.date==='string'&&(w.grade===null||Number.isInteger(w.grade)&&w.grade>=0&&w.grade<=100))))throw Error('請選擇 相容版本匯出的練習紀錄。');
+ if(!a.every(r=>(r.cover===undefined||Array.isArray(r.cover)&&r.cover.every(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=0&&p[1]>=p[0]&&p[1]<=25))&&(r.answers===undefined||Array.isArray(r.answers)&&r.answers.every(x=>x&&typeof x.pass==='boolean'&&Number.isFinite(x.date)))))throw Error('學習紀錄格式錯誤。');
+ return a;
+}
+let rows=fresh(),idx=0,teacher=false,ed=null,storageOK=true,rev=-1,loaded=-1,changedAt=0,opening=false;
+try{const saved=localStorage.getItem(key)||localStorage.getItem('focusflow.studio.8');if(saved)rows=validate(saved);const j=Number(localStorage.getItem(key+'.last'));if(lessons[j])idx=j}catch(e){storageOK=false}
+function persist(){
+ if(!actor)return;
+ try{localStorage.setItem(key,JSON.stringify(rows));localStorage.setItem(key+'.last',String(idx));storageOK=true}catch(e){storageOK=false}
+ $('notice').textContent='單機示範 · 紀錄依學生帳號分開保存。'+(storageOK?'已自動儲存，換瀏覽器前請匯出紀錄。':'這個環境無法儲存，關閉前請匯出紀錄。');
+}
+function add(parent,tag,text,cls=''){const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el}
+function btn(parent,text,handler,cls=''){const b=add(parent,'button',text,cls);b.onclick=handler;return b}
+const fmt=t=>'00:'+String(Math.floor(t)).padStart(2,'0');
+function list(){
+ if(typeof portableQuiz==='function')portableQuiz();
+ const count=s=>rows.filter(r=>status(r)===s).length,passed=count('approved'),pending=count('pending');
+ $('metricLabel').textContent=teacher?'待批改':'已通過實作';$('count').textContent=(teacher?pending:passed)+' / '+rows.filter((r,i)=>Practice.has(lessons[i].id)&&mine18(lessons[i].course)).length;$('progress').value=teacher?pending:passed;
+ $('stats').textContent=teacher?'已通過 '+passed+'　待修改 '+count('returned'):'已看完 '+rows.filter(r=>r.watched).length+'　待修改 '+count('returned')+'　待批改 '+pending;
+ $('nextTask').textContent=teacher?'下一份作業':'下一個待辦';
+ $('list').replaceChildren();$('mobile').replaceChildren();let group='',filter=$('filter').value;
+ rows.forEach((r,i)=>{
+  const l=lessons[i],s=status(r),label=statusName[s]+(r.pass?' · 自測達成':'')+(r.notes.length&&!teacher?' · 筆記 '+r.notes.length:'');
+  $('mobile').append(new Option((i+1)+'　'+l.title+' · '+label,i));
+  if(filter!=='all'&&filter!==s&&!(filter==='todo'&&!['pending','approved'].includes(s))&&!(filter==='notes'&&r.notes.length))return;
+  if(group!==l.course){group=l.course;add($('list'),'h3',bundle.names[group])}
+  const b=btn($('list'),l.title,()=>openLesson(i),idx===i?'current':'');add(b,'small',label);
+ });
+ $('mobile').value=idx;if(!$('list').children.length)add($('list'),'p','目前沒有符合的單元。');
+}
+function position(){
+ if(loaded!==idx||teacher||movie.readyState<1)return;
+ const r=rows[idx];r.time=movie.currentTime;
+ const ranges=[...(r.cover||[]),...Array.from({length:movie.played.length},(_,i)=>[movie.played.start(i),movie.played.end(i)])].sort((a,b)=>a[0]-b[0]);r.cover=[];for(const [a,b] of ranges){const last=r.cover.at(-1);if(last&&a<=last[1])last[1]=Math.max(last[1],b);else r.cover.push([a,b])}
+ if(r.cover.reduce((s,[a,b])=>s+b-a,0)>=movie.duration*.8&&!r.watched){r.watched=true;list()}
+ persist();
+}
+function jump(t){movie.currentTime=t;movie.play().catch(()=>{})}
+function notes(){
+ $('notes').replaceChildren();const r=rows[idx];
+ r.notes.sort((a,b)=>a.time-b.time).forEach((n,j)=>{
+   const row=add($('notes'),'div','','row');row.style.marginTop='7px';
+   btn(row,fmt(n.time),()=>jump(n.time));const p=add(row,'p',n.text);p.style.flex='1';p.style.minWidth='0';
+   btn(row,'刪除',()=>{if(confirm('刪除這則筆記？')){r.notes.splice(j,1);persist();notes();list()}});
+ });
+}
+function film(){
+ const l=lessons[idx],r=rows[idx];$('lesson').hidden=teacher;
+ if(teacher){loaded=-1;movie.removeAttribute('src');movie.load();return}
+ if(loaded!==idx){
+   loaded=idx;const t=r.time;
+   movie.onloadedmetadata=()=>{if(t>0&&t<movie.duration-.5)movie.currentTime=t};
+   movie.poster=l.poster;movie.src=l.movie;
+   $('cues').replaceChildren();$('memo').value='';
+   l.sections.forEach(([title,code,desc],i)=>{
+     const b=btn($('cues'),'',()=>jump(i*8));add(b,'small',fmt(i*8));add(b,'b',title);add(b,'span',desc);
+   });
+ }
+ notes();highlight();
+}
+function highlight(){
+ $('point').textContent=fmt(movie.currentTime||0);
+ [...$('cues').children].forEach((b,j)=>b.classList.toggle('playing',j===Math.min(2,Math.floor(movie.currentTime/8))));
+}
+movie.ontimeupdate=()=>{highlight();if(!movie.paused&&Date.now()-changedAt>1200){changedAt=Date.now();position()}};
+movie.onpause=position;movie.onended=position;
+$('addNote').onclick=()=>{const text=$('memo').value.trim();if(!text)return;$('memo').value='';rows[idx].notes.push({text,time:movie.currentTime||0});persist();notes();list()};
+$('memo').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('addNote').click()};
+function historyView(r,w){
+ const root=$('history');root.hidden=!teacher&&!r.history.length;root.replaceChildren();
+ if(!r.history.length){if(teacher)add(root,'p','此單元還沒有繳交紀錄。可切回學生完成實作，或選擇待批改的單元。');return}
+ add(root,'h2','繳交與批改紀錄');const group=add(root,'div','','log');
+ r.history.forEach((item,i)=>btn(group,'第 '+(i+1)+' 版 · '+statusName[item.status],()=>openLesson(idx,teacher,i),i===rev?'on':''));
+ if(!teacher&&latest(r).status==='returned')btn(group,'修改草稿',()=>openLesson(idx),rev===-1?'on':'');
+ const a=w||latest(r);add(root,'p',a.date+'　'+statusName[a.status]+(a.grade===null?'':' · '+a.grade+' 分')+(a.feedback?'\n教師評語　'+a.feedback:''),'feedback');
+}
+async function openLesson(i,asTeacher=teacher,v=-1){
+ if(opening||!lessons[i])return;if(idx!==i){quizFeedback='';hintStep=0}opening=true;
+ try{
+   await ed?.flush();ed?.stop();ed=null;movie.pause();position();
+   if(teacher!==asTeacher)$('filter').value='all';
+   teacher=asTeacher;idx=i;const r=rows[i],l=lessons[i],s=status(r);
+   rev=v<0&&(teacher||['pending','approved'].includes(s))?r.history.length-1:v;
+   const w=r.history[rev];$('error').textContent='';$('course').textContent=bundle.names[l.course]+'　/　單元 '+(i+1)+' · '+statusName[s];$('title').textContent=l.title;const live=mode18==='lesson'&&!teacher&&PlayLab.has(l.id);
+   $('classCode').hidden=!(live&&Practice.has(l.id));$('classCode').onclick=()=>detail18(i,'lab');
+   $('plRoom').classList.toggle('classRoom',live);
+   $('plLessonEntry').hidden=!live;$('classTools').hidden=!live;
+   $('lesson').querySelector('.classFilmCaption').hidden=!live;
+   PlayLab.mount(live?$('plLessonEntry'):null,l.id,actor);
+   PlayLab.setRoute(l.course,live?l.id:null,live?bundle.names[l.course]:null);
+   $('prev').disabled=i===0;$('next').disabled=i===lessons.length-1;$('student').classList.toggle('on',!teacher);$('teacher').classList.toggle('on',teacher);
+   $('review').hidden=!(teacher&&w?.status==='pending');$('warning').textContent='';$('feedback').value='';$('grade').value='';
+   list();film();historyView(r,w);$('lab').replaceChildren();$('lab').hidden=teacher&&!w;
+   if(mode18==='lab'&&Practice.has(l.id)&&(!teacher||w))ed=Practice.mount($('lab'),l.id,{initial:w?.code||r.code,teacher,locked:teacher||!!w,
+     save:code=>{r.code=code;persist();list()},
+     onEdit:()=>{if(r.pass){r.pass=false;list()}},
+     onCheck:ok=>{if(!teacher&&!w){r.pass=ok;persist();list()}},
+     submit:async code=>{
+       if(!code.html.trim())throw Error('請先填寫 HTML');
+       if(['pending','approved'].includes(status(r)))throw Error('此作品已繳交');
+       r.code={...code};r.history.push({code:{...code},date:new Date().toLocaleString('zh-TW'),status:'pending',grade:null,feedback:''});persist();await openLesson(i);$('history').scrollIntoView({block:'nearest'});
+     }});
+   persist();
+ }catch(e){$('error').textContent=e.message}finally{opening=false}
+}
+function grade(approved){
+ const w=rows[idx].history[rev],feedback=$('feedback').value.trim(),val=$('grade').value;
+ if(!teacher||w?.status!=='pending')return;
+ if(!feedback||approved&&!val||val!==''&&(!Number.isInteger(+val)||+val<0||+val>100)){$('warning').textContent='請填寫評語，通過時請填 0 到 100 的整數分數。';return}
+ Object.assign(w,{feedback,grade:val===''?null:+val,status:approved?'approved':'returned'});persist();openLesson(idx,true,rev);
+}
+$('back').onclick=()=>grade(false);$('pass').onclick=()=>grade(true);
+$('filter').onchange=list;$('mobile').onchange=()=>openLesson(+$('mobile').value);
+$('student').onclick=()=>openLesson(idx,false);$('teacher').onclick=()=>{const j=rows.findIndex(r=>status(r)==='pending');openLesson(j<0?idx:j,true)};
+$('prev').onclick=()=>openLesson(idx-1);$('next').onclick=()=>openLesson(idx+1);
+$('nextTask').onclick=()=>{
+ const order=rows.map((_,i)=>(idx+1+i)%lessons.length);
+ for(const target of teacher?['pending']:['returned','draft','new']){
+  const i=order.find(j=>status(rows[j])===target);if(i!==undefined){$('filter').value='all';openLesson(i);return}
+ }
+ $('error').textContent=teacher?'目前沒有待批改作品。':'目前沒有待繳交或待修改的作品。';
+};
+function download(name,s,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+$('export').onclick=async()=>{await ed?.flush();position();download('FocusFlow-v17.json',JSON.stringify(rows),'application/json')};
+$('importBtn').onclick=()=>$('import').click();
+$('import').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>16000000)throw Error('紀錄檔過大');const next=validate(await f.text());
+ if(!confirm('匯入將取代這個瀏覽器的紀錄，作品可能包含程式碼。只匯入你信任的檔案。確定匯入？'))return;
+ ed?.stop();ed=null;movie.pause();loaded=-1;rows=next;$('filter').value='all';persist();await go18('系統課程')
+ }catch(ex){$('error').textContent=ex.message}finally{e.target.value=''}
+};
+$('csv').onclick=()=>download('FocusFlow-v8.csv','\ufeff課程,單元,影片完成,實作狀態,繳交次數,分數,筆記數\r\n'+rows.map((r,i)=>[bundle.names[lessons[i].course],lessons[i].title,r.watched?'是':'否',statusName[status(r)],r.history.length,latest(r)?.grade??'',r.notes.length].join(',')).join('\r\n'),'text/csv;charset=utf-8');
+addEventListener('pagehide',()=>{if(ed?.dirty&&!teacher&&rev===-1)rows[idx].code=ed.getCode();position();persist()});
+
+globalThis.ffLoginIntroSource=bundle.intro;
+globalThis.ffLoginIntroPoster=bundle.introCover;
+globalThis.ffStudentTourSource=bundle.studentGuide;
+globalThis.ffStudentTourPoster=bundle.studentCover;
+globalThis.ffTourSource=bundle.guide;
+globalThis.ffTourPoster=bundle.cover;
+let quizFeedback='',hintStep=0;
+function portableQuiz(){
+ const wrap=$('localQuiz');if(!wrap)return;wrap.replaceChildren();
+ const q=quiz19(idx),r=rows[idx];if(!q||!r)return;
+ add(wrap,'h2',teacher?'本機作答紀錄':'章節測驗');add(wrap,'p',q.q);
+ if(!teacher){const select=document.createElement('select');select.setAttribute('aria-label','測驗答案');select.append(new Option('請選答案',''));q.options.forEach((x,i)=>select.append(new Option(x,i)));wrap.append(select);
+ const actions=add(wrap,'div','','pillGroup');btn(actions,'送出答案',()=>{if(select.value===''){out.textContent='請先選擇答案。';return}const pass=+select.value===q.correct;r.answers=Array.isArray(r.answers)?r.answers:[];r.answers.push({pass,date:Date.now()});quizFeedback=(pass?'答對了。':'已加入本機錯題簿。')+q.hint;persist();portableQuiz()});
+ btn(actions,'分層提示',()=>{hintStep=hintStep%3+1;out.textContent='提示 '+hintStep+' / 3　'+[q.title,q.hint,q.example][hintStep-1]});btn(actions,'回看教材 '+fmt(q.start),()=>jump(q.start));}
+ const out=add(wrap,'p',quizFeedback,'feedback');out.setAttribute('role','status');
+ const a=Array.isArray(r.answers)?r.answers:[];add(wrap,'small',a.length?'作答 '+a.length+' 次 · 首次'+(a[0].pass?'答對':'待複習')+' · 最近'+(a.at(-1).pass?'答對':'待複習'):'尚無作答紀錄');
+ const missed=rows.map((r,i)=>r.answers?.length&&!r.answers.at(-1).pass?i:-1).filter(i=>i>=0&&mine18(lessons[i].course));if(missed.length){const d=add(wrap,'details','');add(d,'summary','本機錯題簿（'+missed.length+'）');missed.forEach(i=>btn(d,lessons[i].title,()=>detail18(i,'quiz')))}
+}
+$('readCue').onclick=()=>{if(!('speechSynthesis'in window)){$('error').textContent='此瀏覽器未提供語音朗讀。';return}movie.pause();speechSynthesis.cancel();const cue=lessons[idx].sections[Math.min(2,Math.floor(movie.currentTime/8))];const u=new SpeechSynthesisUtterance(cue[2]);u.lang='zh-TW';speechSynthesis.speak(u)};
+
+
+'use strict';
+const glyphs18={
+ menu:'M3 6h18M3 12h18M3 18h18',theme:'M20 15a8.8 8.8 0 0 1-11-11A8.7 8.7 0 1 0 20 15Z',
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+ bell:'M4 17h16l-2-3V9a6 6 0 1 0-12 0v5Zm6 3a2 2 0 0 0 4 0',report:'M12 3 1.8 20h20.4ZM12 9v5m0 2v1',
+ user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2c0-6 16-6 16 0v2',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 2v1'};
+const glyph18=id=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs18[id]}"/></svg>`;
+const toolsList18=[['bell','通知'],['report','問題回報'],['user','個人資料'],['help','操作導覽']];
+const util18=()=>toolsList18.map(([i,n])=>`<button class="ib" type="button" title="${n}" aria-label="${n}" data-act="${i==='help'?'tour':'nav'}" data-id="${n}">${glyph18(i)}</button>`).join('');
+let collapsed18=matchMedia('(max-width:760px)').matches,scope18='已修';
+function rail18(){
+ const nav=document.querySelector('#nav'),toggle=document.querySelector('#rail18');
+ document.body.classList.toggle('fold18',collapsed18);
+ if(nav)nav.inert=collapsed18;
+ if(toggle){toggle.innerHTML=glyph18('menu');toggle.setAttribute('aria-expanded',String(!collapsed18));toggle.setAttribute('aria-label',collapsed18?'展開導覽列':'收合導覽列');toggle.onclick=()=>{collapsed18=!collapsed18;rail18()}}
+ for(const b of document.querySelectorAll('.themeToggle')){b.innerHTML=glyph18(document.documentElement.classList.contains('night')?'sun':'theme');b.title='切換明暗'}
+}
+addEventListener('DOMContentLoaded',rail18);
+new MutationObserver(rail18).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+async function overview18(){
+ const result=await api('catalog'),all=result.items,owned=new Set(home.courses.map(k=>k.id));pathRows=(await api('roadmap')).items;
+ const visible=(k,f)=>f==='互動'?pathRows.some(r=>r.course===k&&PlayLab.has(r.id)):owned.has(k)===(f==='已修');
+ const filters=['已修','未修','互動'].map(f=>button(f+'課程（'+all.filter(x=>visible(x.id,f)).length+'）','courseFilter18',f,scope18===f?'primary':'')).join('');
+ return heading('系統課程','查看修課進度，從待辦接續學習。')+pathMetrics(pathRows)+'<div class="actions filter18">'+filters+'</div><div class="course18">'+all.filter(k=>visible(k.id,scope18)).map(k=>{
+ const items=pathRows.filter(r=>r.course===k.id);return card(k.title,'<p>'+E(k.description)+'</p>'+(owned.has(k.id)?'<small>影片完成 '+items.filter(r=>r.watched).length+' / '+items.length+'</small>'+items.map(r=>'<div class="unit18"><b>'+E(r.title)+'</b>'+button(PlayLab.has(r.id)?'進入課堂':r.watched?'重看':'繼續學習','pathFilm',pathRows.indexOf(r),'soft')+(r.practice?button(['pending','approved'].includes(r.status)?'查看作品':r.status==='returned'?'修改作品':'待辦實作','pathLab',pathRows.indexOf(r)):'')+'</div>').join(''):tag('未修課程')))}).join('')+'</div>';
+}
+async function pick18(){
+ pathRows=(await api('roadmap')).items;
+ const groups=home.courses.map(k=>{const tasks=pathRows.filter(r=>r.course===k.id&&r.practice&&!['approved','pending'].includes(r.status));return tasks.length?card(k.title,tasks.map(r=>'<div class="unit18"><b>'+E(r.title)+'</b>'+tag(labStatus[r.status])+button('開啟任務','pathLab',pathRows.indexOf(r),'soft')+'</div>').join('')):''});
+ return heading('實作練習','選擇要做的任務。已送出與已通過的作品可回到系統課程查看。')+'<div class="course18">'+(groups.join('')||empty('目前沒有待做實作。'))+'</div>';
+}
+
+
+document.addEventListener('click',e=>{if(e.target.closest('#nav button')&&matchMedia('(max-width:760px)').matches){collapsed18=true;rail18()}});
+
+'use strict';
+const teacherMenu19=['課程與教學','成績與批改','AI 教材中心','班級社群'],adminMenu19=['AI 使用量','使用者與服務'];
+const localTabs19={'課程與教學':['授課總覽','課程管理','教學工坊'],'成績與批改':['成績簿','繳交紀錄'],'AI 教材中心':['AI 知識庫','短片工作室'],'使用者與服務':['帳號與權限','服務回報']};
+let localCourse19=lessons[0].course,activeTab19={},gradeFilter19='全部';
+function rights19(id){return get18('permissions.'+id,{active:true,chat:true})}
+function desc19(k){return get18('desc.'+k,bundle.desc[k])}
+function quiz19(i){return {...bundle.quizzes[i],...get18('quiz.'+lessons[i].id,{})}}
+function staffSelect19(){
+ return '<label>目前課程 <select id="staffCourse19">'+Object.entries(bundle.names).map(([k,n])=>`<option value="${k}" ${k===localCourse19?'selected':''}>${clean18(n)}</option>`).join('')+'</select></label>';
+}
+function staffLocal19(name){
+ const view=$('offlineView'),tabs=localTabs19[name]||[],tab=activeTab19[name]||tabs[0],units=lessons.map((l,i)=>({l,i})).filter(({l})=>l.course===localCourse19);
+ const refresh=()=>go18(name);
+ const show=body=>{view.innerHTML=`<div class="staffHead"><div><small>${roles18[actor]}工作區</small><h1>${name}</h1></div>${actor==='teacher'&&tab!=='授課總覽'?staffSelect19():''}</div>`+(tabs.length?'<div class="staffTabs">'+tabs.map(t=>`<button class="${t===tab?'main':''}" data-stafftab="${t}">${t}</button>`).join('')+'</div>':'')+'<div class="staffBody">'+body+'</div>';
+ view.querySelectorAll('[data-stafftab]').forEach(b=>b.onclick=()=>{activeTab19[name]=b.dataset.stafftab;refresh()});if($('staffCourse19'))$('staffCourse19').onchange=e=>{localCourse19=e.target.value;refresh()};};
+ const title=bundle.names[localCourse19];
+ if(name==='課程與教學'&&tab==='授課總覽'){
+  show('<div class="staffCourses">'+Object.entries(bundle.names).map(([k,n])=>card18(n,'<p>'+clean18(desc19(k))+'</p><small>'+lessons.filter(l=>l.course===k).length+' 個教材單元</small><div><button data-manage="'+k+'">管理課程</button></div>')).join('')+'</div>');
+  view.querySelectorAll('[data-manage]').forEach(b=>b.onclick=()=>{localCourse19=b.dataset.manage;activeTab19[name]='課程管理';refresh()});
+ }else if(name==='課程與教學'&&tab==='課程管理'){
+  show(card18(title,'<form id="courseEdit19"><label>課程簡介<textarea required maxlength="600">'+clean18(desc19(localCourse19))+'</textarea></label><button>儲存簡介</button></form>')+card18('教材清單',units.map(({l})=>'<p>'+clean18(l.title)+PlayLab.entry(l.id)+'</p>').join(''))+'<p role="status" id="save19"></p>');
+  $('courseEdit19').onsubmit=e=>{e.preventDefault();if(put18('desc.'+localCourse19,e.target.querySelector('textarea').value.trim()))$('save19').textContent='課程簡介已更新。'};
+ }else if(name==='課程與教學'){
+  show(units.map(({l,i})=>{const q=quiz19(i);return card18(l.title,`<form data-quiz="${i}"><label>章節測驗題目<textarea required maxlength="300" name="q">${clean18(q.q)}</textarea></label><label>正確選項<select name="correct">${q.options.map((o,j)=>`<option value="${j}" ${j===q.correct?'selected':''}>${clean18(o)}</option>`).join('')}</select></label><label>解題提示<textarea required name="hint" maxlength="600">${clean18(q.hint)}</textarea></label><button>儲存測驗</button><output></output></form>`)}).join(''));
+  view.querySelectorAll('[data-quiz]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(put18('quiz.'+lessons[+f.dataset.quiz].id,{q:d.get('q'),correct:Number(d.get('correct')),hint:d.get('hint')}))f.querySelector('output').textContent='已儲存，學生下次開啟即可作答。'});
+ }else if(name==='成績與批改'){
+  const options=['全部','待批改','待修改','已通過','未繳交'];
+  const records=units.filter(({l})=>mine18(l.course)&&Practice.has(l.id)).flatMap(({l,i})=>{const h=rows[i].history;if(tab==='繳交紀錄')return h.map((w,j)=>({l,i,w,j})).reverse();return [{l,i,w:h.at(-1),j:h.length-1}]}).filter(r=>gradeFilter19==='全部'||(r.w?statusName[r.w.status]:'未繳交')===gradeFilter19);
+  show('<div class="staffSearch"><label>查看學生 <select id="student19">'+['student','learner'].map(w=>`<option value="${w}" ${w===owner?'selected':''}>${clean18(name18(w))}</option>`).join('')+'</select></label><label>狀態 <select id="gradeFilter19">'+options.map(o=>`<option ${o===gradeFilter19?'selected':''}>${o}</option>`).join('')+'</select></label></div>'+(records.length?'<div class="staffTable"><table><thead><tr><th>實作</th><th>狀態</th><th>分數</th><th>作品</th></tr></thead><tbody>'+records.map(({l,i,w,j})=>`<tr><td>${clean18(l.title)}</td><td>${w?statusName[w.status]:'未繳交'}</td><td>${w?.grade??'—'}</td><td>${w?`<button data-grade="${i}" data-version="${j}">${w.status==='pending'?'批改作品':'查看第 '+(j+1)+' 版'}</button>`:'—'}</td></tr>`).join('')+'</tbody></table></div>':'<p>這個學生、課程與篩選條件下沒有紀錄。</p>'));
+  $('student19').onchange=e=>{chooseOwner(e.target.value);refresh()};$('gradeFilter19').onchange=e=>{gradeFilter19=e.target.value;refresh()};
+  view.querySelectorAll('[data-grade]').forEach(b=>b.onclick=async()=>{await detail18(+b.dataset.grade,'lab',+b.dataset.version)});
+ }else if(name==='AI 教材中心'){
+  if(tab==='短片工作室'){
+   show(units.map(({l,i})=>card18(l.title,`<details><summary>預覽配樂短片與來源</summary><video controls playsinline preload="none" data-preview="${i}" poster="${l.shortCover}"></video><small>來源　${clean18(title)} ／ ${clean18(l.title)}</small></details>`)).join('')+'<small>剪輯、審核與發布在完整工作站處理。</small>');
+   view.querySelectorAll('details').forEach(el=>el.ontoggle=()=>{const v=el.querySelector('video');if(el.open&&!v.getAttribute('src'))v.src=lessons[+v.dataset.preview].short;if(!el.open)v.pause()});
+  }else{
+   show('<label>搜尋教材片段 <input type="search" placeholder="輸入觀念或程式碼" id="find19"></label><div id="refs19"></div>');
+   const find=()=>{const q=$('find19').value.trim().toLowerCase();$('refs19').innerHTML=units.map(({l})=>{const list=l.sections.map(([t,code,desc],i)=>[t,code,desc,i]).filter(r=>r.join(' ').toLowerCase().includes(q));return list.length?card18(l.title,list.map(([t,code,desc,i])=>`<details><summary>${fmt(i*8)}　${clean18(t)}</summary><p>${clean18(desc)}</p><code>${clean18(code)}</code></details>`).join('')):''}).join('')||'<p>本課沒有符合的片段。</p>'};$('find19').oninput=find;find();
+  }
+ }else if(name==='AI 使用量'){
+  const logs=get18('queries19',{});show(card18('本機課內提問','<p>累計 '+Object.values(logs).reduce((a,b)=>a+b,0)+' 次。單檔版使用內嵌教材檢索。</p>')+card18('各課程提問',Object.entries(logs).map(([k,n])=>'<p>'+clean18(bundle.names[k]||k)+'　'+n+' 次</p>').join('')||'<p>目前尚無本機提問紀錄。</p>')+'<small>完整工作站顯示回答生成、向量及語音任務的實際使用次數。</small>');
+ }else if(tab==='服務回報'){
+  show(card18('服務回報',get18('cases',[]).map(r=>'<div class="unit18"><b>'+clean18(r.body)+'</b>'+clean18(r.state)+(r.state==='已送出'?'<button data-finish="'+Number(r.id)+'">標為已處理</button>':'')+'</div>').join('')||'<p>目前尚無回報。</p>'));
+ }else{
+  show(card18('帳號與權限',Object.entries(roles18).map(([id,n])=>{const rights=rights19(id);return id===actor?'<p>'+n+' · 目前帳號</p>':`<details><summary>${n}　·　${rights.active?'啟用中':'已停用'}</summary><form data-rights="${id}"><label><input type="checkbox" name="active" ${rights.active?'checked':''}> 啟用帳號</label><label><input type="checkbox" name="chat" ${rights.chat?'checked':''}> 允許班級社群發言</label><button>儲存權限</button><output></output></form></details>`}).join('')));view.querySelectorAll('[data-rights]').forEach(f=>f.onsubmit=e=>{e.preventDefault();if(put18('permissions.'+f.dataset.rights,{active:f.elements.active.checked,chat:f.elements.chat.checked})){f.closest('details').querySelector('summary').textContent=roles18[f.dataset.rights]+'　·　'+(f.elements.active.checked?'啟用中':'已停用');f.querySelector('output').textContent='已儲存權限。'}});
+ }
+}
+
+
+'use strict';
+const roles18={student:'學生 A',learner:'學生 B',teacher:'教師',admin:'管理員'};
+const pages18=['系統課程','教學短片','實作練習','班級社群','學習工坊'];
+let actor='',owner='student',pageName='',filter18='已修',courseFilter='',mode18='lesson';
+const clean18=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function get18(k,defaultValue){try{return JSON.parse(localStorage.getItem('ff18.'+k))??defaultValue}catch{return defaultValue}}
+function put18(k,value){try{localStorage.setItem('ff18.'+k,JSON.stringify(value));return true}catch{$('offlineView').insertAdjacentHTML('afterbegin','<p role="alert">此瀏覽器目前無法儲存紀錄。</p>');return false}}
+function mine18(k){return owner==='learner'?['css', 'layout', 'rwd', 'motion', 'eventlab', 'branchlab', 'gridlab', 'easelab', 'keylab', 'scrolllab'].includes(k):!['discovery','perf'].includes(k)}
+function name18(who){return get18('name.'+who,roles18[who])}
+function chooseOwner(who){owner=who;key='focusflow.studio.18.'+who;rows=fresh();try{const data=localStorage.getItem(key)||(who==='student'&&(localStorage.getItem('focusflow.studio.17')||localStorage.getItem('focusflow.studio.8')));if(data)rows=validate(data)}catch{}loaded=-1;idx=lessons.findIndex(l=>mine18(l.course))}
+async function closeDetail(){PlayLab.release();await ed?.flush();ed?.stop();ed=null;movie.pause();position();loaded=-1;movie.removeAttribute('src');movie.load();$('page').hidden=true}
+function portal(){
+ delete document.body.dataset.workspace;document.body.classList.add('entry');$('desk18').hidden=true;$('portal').hidden=false;$('portal').innerHTML='<div id="studioTop"><div><b>focus flow test version</b></div><button class="themeToggle" aria-label="切換明暗"></button></div>'+Studio.login('<section class="box rolePick"><h2>進入示範教室</h2><p>選擇帳號，直接進入工作區。</p>'+Object.entries(roles18).map(([id,n])=>`<button data-role="${id}" ${rights19(id).active?'':'disabled'}>${n}${rights19(id).active?'':'（已停用）'}</button>`).join('')+'</section>');
+ $('portal').querySelector('.themeToggle').onclick=Studio.theme;rail18();
+ $('portal').onclick=e=>{const b=e.target.closest('[data-role]');if(!b||!rights19(b.dataset.role).active)return;actor=b.dataset.role;activeTab19={};gradeFilter19='全部';chooseOwner(actor==='learner'?'learner':'student');filter18='已修';courseFilter='';teacher=actor==='teacher';$('portal').querySelector('video')?.pause();$('portal').replaceChildren();$('portal').hidden=true;document.body.classList.remove('entry');$('desk18').hidden=false;const initial=PlayLab.requested();
+ if(initial && !teacher && actor!=='admin' && showClassLink(initial))return;
+ go18(actor==='admin'?'AI 使用量':actor==='teacher'?'課程與教學':'系統課程')};
+}
+function deskNav(){
+ document.body.dataset.workspace=actor==='admin'||actor==='teacher'?actor:'student';
+ const list=actor==='admin'?adminMenu19:actor==='teacher'?teacherMenu19:pages18;
+ $('nav').innerHTML='<div class="navWrap"><strong>'+roles18[actor]+'工作區</strong>'+list.map(n=>`<button data-p="${n}" class="${n===pageName?'on':''}">${n}</button>`).join('')+'</div>';
+ $('phead').innerHTML=`<button class="ib" id="rail18" aria-controls="nav"></button><b class="brand">focus flow test version</b><span class="spacer"></span><button aria-label="切換明暗" class="themeToggle"></button><span class="iconBar18">${toolsList18.filter(([id])=>actor!=='admin'||id==='help').map(([id,n])=>`<button class="ib" data-p="${n}" aria-label="${n}" title="${n}">${glyph18(id)}</button>`).join('')}</span><button id="out18">登出</button>`;
+ $('phead').querySelector('.themeToggle').onclick=Studio.theme;$('out18').onclick=async()=>{await closeDetail();PlayLab.setRoute(null,null);actor='';portal()};rail18();
+}
+const card18=(title,body)=>`<section class="box"><h2>${clean18(title)}</h2>${body}</section>`;
+const selector18=(value,all=false)=>`<select id="pickCourse" aria-label="篩選課程">${all?'<option value="">全部已修課程</option>':''}${Object.entries(bundle.names).filter(([k])=>mine18(k)).map(([k,n])=>`<option value="${k}" ${value===k?'selected':''}>${clean18(n)}</option>`).join('')}</select>`;
+const lessonAction=(i,n,m)=>`<button data-unit="${i}" data-mode="${m}">${n}</button>`;
+function enrolledItems(){return lessons.map((l,i)=>({...l,i})).filter(l=>mine18(l.course))}
+async function go18(name){
+ if(actor&&!rights19(actor).active){await closeDetail();actor='';portal();return}
+ if(actor==='admin'&&![...adminMenu19,'操作導覽'].includes(name))name='AI 使用量';
+ if(name==='操作導覽'){Studio.showGuide(actor==='student'||actor==='learner');return}
+ await closeDetail();PlayLab.setRoute(null,null);pageName=name;deskNav();const view=$('offlineView');view.hidden=false;view.innerHTML='';const items=enrolledItems(),names=bundle.names;
+ const render=body=>view.innerHTML='<div class="heading"><h1>'+clean18(name)+'</h1></div>'+body;
+ if(actor==='admin'||actor==='teacher'&&teacherMenu19.includes(name)&&name!=='班級社群'){staffLocal19(name);return}
+ if(name==='系統課程'){
+ const visible=(k,f)=>f==='互動'?items.some(l=>l.course===k&&PlayLab.has(l.id)):mine18(k)===(f==='已修');
+ const buttons=['已修','未修','互動'].map(f=>`<button data-filter="${f}" class="${f===filter18?'main':''}">${f}課程（${Object.keys(names).filter(k=>visible(k,f)).length}）</button>`).join('');
+ render('<div class="tabs18">'+buttons+'</div><div class="course18">'+Object.entries(names).filter(([k])=>visible(k,filter18)).map(([k,n])=>card18(n,'<p>'+clean18(desc19(k))+'</p>'+(mine18(k)?items.filter(l=>l.course===k).map(l=>`<div class="unit18"><b>${l.title}</b>${lessonAction(l.i,PlayLab.has(l.id)?'進入課堂':rows[l.i].watched?'重看教材':'繼續學習','lesson')}${Practice.has(l.id)?lessonAction(l.i,['pending','approved'].includes(status(rows[l.i]))?'查看作品':'待辦實作','lab'):''}</div>`).join(''):'<small>未修課程</small>'))).join('')+'</div>');
+ }else if(name==='教學短片'){
+ render(selector18(courseFilter,true)+'<div class="recaps18">'+items.filter(l=>!courseFilter||courseFilter===l.course).map(l=>`<article class="box"><small>${names[l.course]}</small><h2>${l.title}</h2><video controls playsinline preload="none" data-recap="${l.i}" aria-label="${l.title}短片" poster="${l.shortCover}"></video>${lessonAction(l.i,'回看教材','lesson')}</article>`).join('')+'</div>');
+ view.querySelectorAll('[data-recap]').forEach(v=>{v.src=lessons[+v.dataset.recap].short;v.onplay=()=>view.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})});
+ }else if(name==='實作練習'||name==='作業批改'){
+ const review=name==='作業批改';const pending=items.filter(l=>Practice.has(l.id)&&(review?rows[l.i].history.length:!['pending','approved'].includes(status(rows[l.i]))));
+ render((review?'<label>學生 <select id="reviewOwner"><option value="student">學生 A</option><option value="learner">學生 B</option></select></label>':'')+'<div class="course18">'+Object.entries(names).map(([k,n])=>{const a=pending.filter(l=>l.course===k);return a.length?card18(n,a.map(l=>`<div class="unit18"><b>${l.title}</b><small>${statusName[status(rows[l.i])]}</small>${lessonAction(l.i,review?'查看繳交':'開啟任務','lab')}</div>`).join('')):''}).join('')+'</div>'+(!pending.length?'<p>目前沒有待處理的作品。</p>':''));
+ if($('reviewOwner')){$('reviewOwner').value=owner;$('reviewOwner').onchange=e=>{chooseOwner(e.target.value);go18(name)}}
+ }else if(name==='學習工坊'){
+ const subset=items.filter(l=>!courseFilter||courseFilter===l.course);render(selector18(courseFilter,true)+'<div class="course18">'+Object.entries(names).map(([k,n])=>{const a=subset.filter(l=>l.course===k);return a.length?card18(n,a.map(l=>`<div class="unit18"><b>${bundle.quizzes[l.i].title}</b><small>${rows[l.i].answers?.at(-1)?.pass===false?'待訂正':''}</small>${lessonAction(l.i,'章節測驗','quiz')}</div>`).join('')):''}).join('')+'</div>');
+ }else if(name==='班級社群'){
+ const room=courseFilter&&mine18(courseFilter)?courseFilter:items[0].course;courseFilter=room;const messages=get18('chat.'+room,[]);
+ render(selector18(room)+card18(names[room]+' 班級聊天室','<div class="chatlog18" role="log">'+(messages.map(m=>`<div class="bubble18 ${m.actor===actor?'mine':''}"><small>${clean18(name18(m.actor))} · ${new Date(m.at).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}</small><p>${clean18(m.body)}</p></div>`).join('')||'<p>和同一台裝置上的示範帳號開始對話。</p>')+'</div><form class="compose18" id="sendChat"><input aria-label="訊息" required maxlength="1800" placeholder="寫給班上的同學…"><button>送出</button></form>'));
+ const log=view.querySelector('.chatlog18');log.scrollTop=log.scrollHeight;if(!rights19(actor).chat){$('sendChat').querySelector('input').disabled=true;$('sendChat').querySelector('input').placeholder='此帳號目前僅可閱讀對話';$('sendChat').querySelector('button').disabled=true}$('sendChat').onsubmit=e=>{e.preventDefault();if(!rights19(actor).active||!rights19(actor).chat)return;const body=e.target.elements[0].value.trim();if(body&&put18('chat.'+room,[...get18('chat.'+room,[]),{body,actor,at:Date.now()}]))go18(name)};
+ }else if(name==='個人資料'){
+ render(card18('顯示名稱','<form id="profile18"><input aria-label="顯示名稱" maxlength="60" required><button>儲存</button></form><p role="status"></p>'));view.querySelector('input').value=name18(actor);
+ $('profile18').onsubmit=e=>{e.preventDefault();const n=e.target.elements[0].value.trim();if(n&&put18('name.'+actor,n))view.querySelector('[role=status]').textContent='已儲存'};
+ }else if(name==='問題回報'){
+ const data=get18('cases',[]);render(card18('回報紀錄',(actor==='admin'?data:data.filter(r=>r.actor===actor)).map(r=>'<div class="unit18">'+clean18(r.body)+' · '+clean18(r.state)+(actor==='admin'&&r.state==='已送出'?'<button data-finish="'+r.id+'">標為已處理</button>':'')+'</div>').join('')||'<p>尚無回報。</p>')+card18('新增回報','<form id="report18" class="compose18"><input required maxlength="1200" aria-label="問題說明" placeholder="請說明遇到的情況"><button>送出回報</button></form>'));
+ $('report18').onsubmit=e=>{e.preventDefault();const body=e.target.elements[0].value.trim();if(body&&put18('cases',[...get18('cases',[]),{id:Date.now(),actor,body,state:'已送出'}]))go18(name)};
+ }else if(name==='通知'){
+ const notes=get18('cases',[]).filter(x=>x.actor===actor).map(x=>'問題回報 · '+x.state+' · '+x.body);if(actor==='student'||actor==='learner')rows.forEach((r,i)=>{if(latest(r)?.feedback)notes.push(lessons[i].title+' · '+latest(r).feedback)});
+ render(card18('通知中心',notes.map(n=>'<p>'+clean18(n)+'</p>').join('')||'<p>目前沒有新通知。</p>'));
+ }else render(card18('本機示範資料','<p>4 個帳號 · '+Object.keys(names).length+' 門課程 · '+lessons.length+' 個教材單元</p><button data-p="問題回報">查看問題回報</button>'));
+ if($('pickCourse'))$('pickCourse').onchange=e=>{courseFilter=e.target.value;go18(name)};
+}
+async function detail18(i,m,version=-1){
+ if(!lessons[i]||!mine18(lessons[i].course))return;
+ mode18=m;$('offlineView').hidden=true;$('page').hidden=false;$('page').dataset.mode=m;
+ await openLesson(i,actor==='teacher',version);const old=$('localAsk18');if(old)old.remove();
+ if(m==='lesson'){
+ const q=document.createElement('section');q.id='localAsk18';q.className='box';q.innerHTML='<h2>課程提問</h2><form class="compose18"><input required maxlength="600" aria-label="課程問題" placeholder="輸入課程問題"><button type="submit">提問</button></form><div role="log" aria-label="課程對話"><small class="askEmpty">回答會顯示在這裡。</small></div>';$('plRoom').after(q);
+ const result=q.querySelector('[role=log]');q.querySelector('form').onsubmit=e=>{e.preventDefault();const input=e.target.elements[0],raw=input.value.trim().toLowerCase();if(!raw)return;const usage=get18('queries19',{});usage[lessons[i].course]=(usage[lessons[i].course]||0)+1;put18('queries19',usage);const terms=[...new Set(raw.match(/[a-z0-9_-]+|[\u3400-\u9fff]{2}/g)||[])];const found=enrolledItems().filter(l=>l.course===lessons[i].course).flatMap(l=>l.sections.map((s,j)=>({l,s,j,score:terms.filter(t=>s.join(' ').toLowerCase().includes(t)).length}))).sort((a,b)=>b.score-a.score)[0];result.querySelector('.askEmpty')?.remove();const follow=result.scrollHeight-result.clientHeight-result.scrollTop<4;const p=add(result,'p',input.value.trim()+'　'+(found?.score?found.s[2]:'目前的教材找不到對應說明，可以改用課內概念再問。'));if(found?.score)btn(p,found.l.title+' '+fmt(found.j*8),async()=>{await detail18(found.l.i,'lesson');jump(found.j*8)});input.value='';if(follow)result.scrollTop=result.scrollHeight};
+ }
+}
+document.addEventListener('click',e=>{if(!actor)return;const el=e.target.closest('[data-p],[data-filter],[data-unit],[data-finish]');if(!el)return;if(el.dataset.p){if(el.dataset.p==='教學短片'||el.dataset.p==='學習工坊')courseFilter='';go18(el.dataset.p)}else if(el.dataset.filter){filter18=el.dataset.filter;go18(pageName)}else if(el.dataset.unit!==undefined)detail18(+el.dataset.unit,el.dataset.mode);else if(actor==='admin'){const cases=get18('cases',[]);const item=cases.find(x=>x.id===+el.dataset.finish);if(item){item.state='已處理';put18('cases',cases);go18(pageName)}}});
+window.addEventListener('storage',e=>{if(actor&&e.key==='ff18.permissions.'+actor){go18(pageName);return}if(actor&&pageName==='班級社群'&&e.key==='ff18.chat.'+courseFilter&&!document.querySelector('#sendChat input')?.value)go18(pageName)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-playlab]');if(b && actor && actor!=='admin' && rights19(actor).active)PlayLab.open(b.dataset.playlab,actor)});
+function showClassLink(route){
+ const i=lessons.findIndex(l=>l.id===route.video&&l.course===route.course&&mine18(l.course));
+ if(i<0)return false;
+ pageName='系統課程';filter18='互動';deskNav();detail18(i,'lesson');return true;
+}
+$('classBack').onclick=()=>{filter18='互動';go18('系統課程');window.scrollTo(0,0)};
+$('classJump').onclick=()=>{$('plLessonEntry').focus();$('plLessonEntry').scrollIntoView({block:'start'})};
+window.addEventListener('popstate',()=>{
+ if(!['student','learner'].includes(actor))return;
+ const route=PlayLab.requested();
+ if(route&&showClassLink(route))return;
+ if(route||!$('classTools').hidden){filter18='互動';go18('系統課程')}
+});
+portal();
+
+</script></body></html>

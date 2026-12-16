@@ -1,0 +1,684 @@
+[
+  {
+    "id": "semantic",
+    "course": "html",
+    "title": "用語意標籤搭出首頁",
+    "question": "語意標籤如何區分導覽和主要內容？",
+    "sections": [
+      [
+        "頁面主標題",
+        "<h1>我的作品集</h1>",
+        "用 h1 說明這一頁的主題。下方用 h2 區分作品和聯絡方式。",
+        "h1,h2,標題,層級"
+      ],
+      [
+        "語意標籤",
+        "<nav>…</nav> <main>…</main>",
+        "用 nav 包住主要導覽連結，用 main 標示頁面主內容。語意標籤讓讀者更容易找到想看的區塊。",
+        "語意標籤,語義,nav,main,主內容,導覽"
+      ],
+      [
+        "頁內連結",
+        "<a href=\"#work\">作品</a>",
+        "在作品區塊加上 id=\"work\"。按下導覽列的作品連結，瀏覽器就會跳到這個位置。",
+        "錨點,連結,href,id,跳轉"
+      ]
+    ]
+  },
+  {
+    "id": "forms",
+    "course": "html",
+    "title": "讓聯絡表單更好填",
+    "question": "標籤要怎麼連到輸入欄？",
+    "sections": [
+      [
+        "欄位名稱",
+        "<label for=\"mail\">信箱</label>",
+        "讓 label 的 for 對應輸入欄的 id。點選「信箱」文字時，焦點就能移到對應的欄位。",
+        "標籤,label,for,欄位"
+      ],
+      [
+        "輸入格式",
+        "<input id=\"mail\" type=\"email\">",
+        "將輸入欄的 type 設為 email。送出時，瀏覽器會檢查有內容的欄位是否符合信箱格式。",
+        "email,type,輸入格式,信箱"
+      ],
+      [
+        "必填與送出",
+        "<button type=\"submit\">送出</button>",
+        "替必填欄位加上 required，再使用送出按鈕。空白時先提示使用者補填。",
+        "必填,required,送出,submit"
+      ]
+    ]
+  },
+  {
+    "id": "box",
+    "course": "css",
+    "title": "卡片為什麼會超出容器？",
+    "question": "盒模型的 padding 與 margin 差在哪裡？",
+    "sections": [
+      [
+        "內容與邊框",
+        ".card { border: 1px solid; }",
+        "每個元素都能想成一個盒子。邊框圍住內容與內距，可以用它看清區塊的範圍。",
+        "邊框,border,內容"
+      ],
+      [
+        "盒模型的內外距",
+        "padding: 16px; margin: 8px;",
+        "在盒模型裡，padding 留出文字和邊框之間的內距。margin 則控制盒子外部的間隔。",
+        "盒模型,內距,外距,padding,margin"
+      ],
+      [
+        "控制總寬",
+        "box-sizing: border-box;",
+        "設定 border-box 後，指定寬度會包含內距與邊框。卡片加厚邊框時，外框寬度能維持不變。",
+        "box-sizing,border-box,總寬,溢出"
+      ]
+    ]
+  },
+  {
+    "id": "tokens",
+    "course": "css",
+    "title": "用 CSS 變數統一配色",
+    "question": "如何一起更換所有按鈕的品牌色？",
+    "sections": [
+      [
+        "定義品牌色",
+        ":root { --brand: #5145ad; }",
+        "在根元素定義名為 brand 的自訂屬性，讓不同元件共用同一組品牌色。",
+        "根元素,自訂屬性,brand,品牌色"
+      ],
+      [
+        "套用顏色",
+        "background: var(--brand);",
+        "按鈕背景用 var 讀取品牌色。之後只要修改變數，使用它的按鈕就會一起變色。",
+        "變數,按鈕,配色,var"
+      ],
+      [
+        "局部覆寫",
+        ".promo { --brand: #126451; }",
+        "在活動區塊重新指定品牌色，區塊內的按鈕便會繼承新色，其他區塊維持原樣。",
+        "繼承,覆寫,局部"
+      ]
+    ]
+  },
+  {
+    "id": "flex",
+    "course": "layout",
+    "title": "用 Flexbox 排導覽列",
+    "question": "如何使導覽項目垂直置中？",
+    "sections": [
+      [
+        "建立彈性容器",
+        "display: flex;",
+        "將導覽列設為 flex 容器，直接子元素預設沿著橫向主軸排列。",
+        "flex,容器,主軸"
+      ],
+      [
+        "交叉軸置中",
+        "align-items: center;",
+        "橫向排列時，設定 align-items 為 center，讓不同高度的圖示和文字垂直置中。",
+        "置中,垂直,交叉軸,align-items"
+      ],
+      [
+        "分配剩餘空間",
+        "justify-content: space-between;",
+        "使用 space-between，首尾項目靠向兩端，剩下的空間平均分配在項目之間。",
+        "justify-content,space-between,間隔"
+      ]
+    ]
+  },
+  {
+    "id": "grid",
+    "course": "layout",
+    "title": "把作品排成網格",
+    "question": "怎麼把作品牆平均分成三欄？",
+    "sections": [
+      [
+        "建立網格",
+        "display: grid;",
+        "先將作品清單設成網格容器，每張作品卡就會成為一個網格項目。",
+        "grid,網格,作品牆"
+      ],
+      [
+        "三欄等寬",
+        "grid-template-columns: repeat(3, 1fr);",
+        "用 repeat 建立三條一樣的欄軌。每欄各分到一份可分配空間。",
+        "三欄,等寬,repeat,1fr"
+      ],
+      [
+        "統一間距",
+        "gap: 16px;",
+        "在容器設定 gap，同時控制列與欄的間距，外框周圍的空間另用內距處理。",
+        "gap,間距,欄距"
+      ]
+    ]
+  },
+  {
+    "id": "breakpoint",
+    "course": "rwd",
+    "title": "手機優先與版面斷點",
+    "question": "何時該加上媒體查詢？",
+    "sections": [
+      [
+        "手機優先",
+        ".list { display: grid; }",
+        "先讓內容在窄螢幕以單欄呈現。把最重要的標題和操作放在容易看到的位置。",
+        "手機優先,單欄,窄螢幕"
+      ],
+      [
+        "媒體查詢",
+        "@media (min-width: 48rem) { … }",
+        "逐漸加寬視窗，找到兩欄都能清楚閱讀的寬度，再用媒體查詢把它設為斷點。",
+        "媒體查詢,斷點,media,寬度"
+      ],
+      [
+        "切換雙欄",
+        "grid-template-columns: 1fr 1fr;",
+        "在斷點以上套用雙欄配置。縮回手機寬度時，檢查長標題有沒有造成水平捲動。",
+        "雙欄,水平捲動,手機版"
+      ]
+    ]
+  },
+  {
+    "id": "responsiveimg",
+    "course": "rwd",
+    "title": "讓圖片跟著螢幕縮放",
+    "question": "怎麼讓圖片縮小又不變形？",
+    "sections": [
+      [
+        "避免超寬",
+        "max-width: 100%;",
+        "圖片的最大寬度設為容器的百分之百。當螢幕變窄，圖片就能跟著縮小。",
+        "max-width,縮放,超寬"
+      ],
+      [
+        "保留圖片比例",
+        "height: auto;",
+        "設定圖片寬度後，讓高度自動計算，就能保留原本比例，避免照片被拉長。",
+        "比例,變形,高度,auto"
+      ],
+      [
+        "縮圖裁切",
+        "object-fit: cover;",
+        "把縮圖放進固定長寬的框內，使用 cover 讓圖片填滿框。記得確認主體沒有被裁掉。",
+        "cover,裁切,object-fit,縮圖"
+      ]
+    ]
+  },
+  {
+    "id": "typeface",
+    "course": "visual",
+    "title": "建立文字層級",
+    "question": "內文行距要怎麼調整？",
+    "sections": [
+      [
+        "建立層級",
+        "h1 { font-size: 2rem; }",
+        "用較大的字級突顯主標題。次標題與內文逐步縮小，讓讀者可以快速掃讀。",
+        "字級,層級,rem"
+      ],
+      [
+        "調整行距",
+        "line-height: 1.65;",
+        "行高使用不帶單位的倍數，會隨文字大小調整。觀察相鄰兩行是否容易辨識。",
+        "行高,行距,line-height"
+      ],
+      [
+        "控制行長",
+        "max-width: 38em;",
+        "限制文章區塊的最大寬度，避免寬螢幕上一行文字太長，讀者換行時不容易迷失。",
+        "行長,閱讀,文章"
+      ]
+    ]
+  },
+  {
+    "id": "hierarchy",
+    "course": "visual",
+    "title": "讓主要按鈕更容易找到",
+    "question": "如何突顯主要操作？",
+    "sections": [
+      [
+        "辨識主任務",
+        ".primary { font-weight: 700; }",
+        "先決定這一頁最重要的操作。以報名頁為例，讓讀者一眼就能找到報名按鈕。",
+        "主按鈕,主要操作,報名"
+      ],
+      [
+        "色彩對比",
+        "color: white; background: #342584;",
+        "按鈕文字和底色要有足夠對比。用對比檢查工具確認文字在不同狀態都能看清楚。",
+        "對比,色彩,底色"
+      ],
+      [
+        "次要操作",
+        ".secondary { background: transparent; }",
+        "把查看說明改用外框按鈕，保留清楚的文字與邊界，讓主要操作更突出。",
+        "次要操作,外框,層次"
+      ]
+    ]
+  },
+  {
+    "id": "events",
+    "course": "js",
+    "title": "點擊按鈕展開選單",
+    "question": "怎麼監聽按鈕點擊事件？",
+    "sections": [
+      [
+        "找到按鈕",
+        "const btn = document.querySelector(\"button\");",
+        "用 querySelector 選取頁面中的第一個按鈕。確認按鈕已經載入，再綁定事件。",
+        "選取,querySelector,DOM"
+      ],
+      [
+        "監聽點擊",
+        "btn.addEventListener(\"click\", toggle);",
+        "用 addEventListener 監聽點擊事件。把處理函式交給它，點擊時才執行。",
+        "點擊,click,事件,監聽,addEventListener"
+      ],
+      [
+        "同步選單狀態",
+        "menu.hidden = !menu.hidden;",
+        "點擊時切換選單的隱藏狀態。再同步更新按鈕的 aria-expanded，表達選單是否展開。",
+        "選單,hidden,展開,aria-expanded"
+      ]
+    ]
+  },
+  {
+    "id": "filter",
+    "course": "js",
+    "title": "即時篩選作品清單",
+    "question": "搜尋框輸入後如何篩選作品？",
+    "sections": [
+      [
+        "讀取搜尋字串",
+        "const q = input.value.trim();",
+        "監聽搜尋欄的 input 事件。每次輸入時讀取內容，先移除頭尾多餘空白。",
+        "搜尋,input,trim"
+      ],
+      [
+        "比對作品名稱",
+        "items.filter(x => x.title.includes(q))",
+        "用 filter 逐筆檢查標題。只留下包含搜尋文字的作品，再更新清單。",
+        "篩選,filter,includes"
+      ],
+      [
+        "處理空結果",
+        "if (!hits.length) showHint();",
+        "找不到作品時，顯示沒有符合結果的提示，並提供清除搜尋條件的操作。",
+        "空結果,搜尋條件,提示"
+      ]
+    ]
+  },
+  {
+    "id": "keyboard",
+    "course": "a11y",
+    "title": "不用滑鼠也能操作",
+    "question": "為什麼要保留鍵盤焦點？",
+    "sections": [
+      [
+        "鍵盤巡覽",
+        "Tab　／　Shift + Tab",
+        "用 Tab 鍵依序移動焦點，再用 Shift 加 Tab 回到上一個操作項目。",
+        "鍵盤,tab,巡覽"
+      ],
+      [
+        "可見焦點",
+        ":focus-visible { outline: 3px solid; }",
+        "替鍵盤焦點保留清楚的外框。使用者才能知道下一次按鍵會操作哪個項目。",
+        "焦點,外框,focus-visible"
+      ],
+      [
+        "原生按鈕",
+        "<button type=\"button\">展開</button>",
+        "需要觸發動作時使用原生按鈕。鍵盤使用者可以按 Enter 或空白鍵操作。",
+        "原生按鈕,空白鍵,enter"
+      ]
+    ]
+  },
+  {
+    "id": "alttext",
+    "course": "a11y",
+    "title": "寫出有用的替代文字",
+    "question": "裝飾圖片需要填寫替代文字嗎？",
+    "sections": [
+      [
+        "描述資訊",
+        "alt=\"紅色背包的側邊拉鍊\"",
+        "先想像圖片消失後會缺少哪一項資訊。把這個重點寫進替代文字。",
+        "替代文字,alt,資訊"
+      ],
+      [
+        "裝飾圖片",
+        "<img src=\"wave.svg\" alt=\"\">",
+        "如果波浪圖案只用來裝飾，就把替代文字設為空字串，避免重複朗讀。",
+        "裝飾圖片,空字串,朗讀"
+      ],
+      [
+        "連結圖片",
+        "alt=\"回到首頁\"",
+        "如果圖片是連結唯一的內容，替代文字應說明連結目的，例如回到首頁。",
+        "連結圖片,目的,首頁"
+      ]
+    ]
+  },
+  {
+    "id": "easing",
+    "course": "motion",
+    "title": "讓按鈕動得更自然",
+    "question": "緩動曲線如何影響轉場？",
+    "sections": [
+      [
+        "指定過渡屬性",
+        "transition: transform 240ms;",
+        "把過渡效果限定在需要變化的屬性，例如按鈕位移，避免其他樣式一起變動。",
+        "transition,過渡,位移"
+      ],
+      [
+        "緩動曲線",
+        "transition-timing-function: ease-out;",
+        "使用 ease-out 時，動作在接近終點時減速。按鈕會平順地停在新的位置。",
+        "緩動,轉場,曲線,ease-out"
+      ],
+      [
+        "小幅移動",
+        "transform: translateY(-3px);",
+        "游標移入按鈕時向上移動三個像素。移出時沿相同的過渡設定回到原位。",
+        "translateY,移動,游標"
+      ]
+    ]
+  },
+  {
+    "id": "keyframes",
+    "course": "motion",
+    "title": "淡入動畫與減少動態",
+    "question": "如何照顧希望減少動畫的使用者？",
+    "sections": [
+      [
+        "起始畫面",
+        "from { opacity: 0; }",
+        "在關鍵影格的起點把不透明度設為零，準備讓內容從透明狀態開始出現。",
+        "起點,opacity,透明度"
+      ],
+      [
+        "結束畫面",
+        "to { opacity: 1; }",
+        "結束時將不透明度調到一。替元素指定動畫名稱和持續時間，完成淡入效果。",
+        "淡入,動畫,結束,keyframes"
+      ],
+      [
+        "減少動態",
+        "@media (prefers-reduced-motion: reduce)",
+        "當使用者偏好減少動態效果，停用非必要的位移和淡入，直接呈現可閱讀的內容。",
+        "減少動態,減少動畫,偏好,reduced"
+      ]
+    ]
+  },
+  {
+    "id": "tables",
+    "title": "設計可讀的資料表",
+    "course": "dataui",
+    "question": "數字對齊如何設計？",
+    "sections": [
+      [
+        "欄位標題",
+        "<th scope=\"col\">月份</th>",
+        "用 scope 將欄名和同欄數據連結。",
+        "欄位標題"
+      ],
+      [
+        "數字對齊",
+        "font-variant-numeric: tabular-nums;",
+        "使用等寬數字並靠右對齊，方便逐列比較。",
+        "數字對齊"
+      ],
+      [
+        "小螢幕",
+        "overflow-x: auto;",
+        "把表格放進可水平捲動的容器，保留每一欄。",
+        "小螢幕"
+      ]
+    ]
+  },
+  {
+    "id": "feedback",
+    "title": "寫出能引導修正的回饋",
+    "course": "contentux",
+    "question": "錯誤提示如何設計？",
+    "sections": [
+      [
+        "動作標籤",
+        "<button>儲存草稿</button>",
+        "以動詞和具體對象說明操作結果。",
+        "動作標籤"
+      ],
+      [
+        "錯誤提示",
+        "aria-describedby=\"email-hint\"",
+        "在問題欄位旁說明如何修正，並將提示與欄位連結。",
+        "錯誤提示"
+      ],
+      [
+        "狀態回饋",
+        "role=\"status\"",
+        "送出完成時更新狀態區，讓讀屏工具讀出結果。",
+        "狀態回饋"
+      ]
+    ]
+  },
+  {
+    "id": "wayfinding",
+    "title": "用麵包屑標記位置",
+    "course": "discovery",
+    "question": "目前位置如何設計？",
+    "sections": [
+      [
+        "由廣到窄",
+        "首頁 → 課程 → 教材",
+        "依階層安排連結，讓使用者能返回上層。",
+        "由廣到窄"
+      ],
+      [
+        "目前位置",
+        "aria-current=\"page\"",
+        "讓目前頁有醒目的文字標記，並提供語意狀態。",
+        "目前位置"
+      ],
+      [
+        "清楚命名",
+        "入門課程 ／ 進階課程",
+        "用讀者熟悉的分類名稱，避免內部縮寫。",
+        "清楚命名"
+      ]
+    ]
+  },
+  {
+    "id": "imgperf",
+    "title": "改善圖片載入體驗",
+    "course": "perf",
+    "question": "延後載入如何設計？",
+    "sections": [
+      [
+        "預留版面",
+        "width=\"640\" height=\"480\"",
+        "先標示圖片尺寸，讓瀏覽器預留空間。",
+        "預留版面"
+      ],
+      [
+        "延後載入",
+        "loading=\"lazy\"",
+        "折線下方的圖片接近畫面時才下載，首屏主圖優先載入。",
+        "延後載入"
+      ],
+      [
+        "選擇尺寸",
+        "srcset=\"small.jpg 480w, big.jpg 960w\"",
+        "提供不同寬度的圖檔，再用 sizes 描述顯示寬度。",
+        "選擇尺寸"
+      ]
+    ]
+  },
+  {
+    "id": "bookmark",
+    "course": "eventlab",
+    "title": "組裝一個會記得狀態的收藏鈕",
+    "question": "收藏兩次要回到未收藏，用哪塊？",
+    "sections": [
+      [
+        "聽見點擊",
+        "button.addEventListener('click', handle)",
+        "按下按鈕只會發出事件。先接上監聽積木，再決定要改變什麼。",
+        "click,事件,監聽"
+      ],
+      [
+        "翻轉狀態",
+        "saved = !saved",
+        "同一個按鈕按兩次應該回到原點。翻轉布林值讓 true 和 false 交替。",
+        "布林值,toggle,收藏"
+      ],
+      [
+        "更新畫面",
+        "button.setAttribute(\"aria-pressed\", saved)",
+        "讀取最新的 saved，同步切換按鈕文字與按下狀態。把更新畫面放在翻轉後面。",
+        "render,aria-pressed,狀態"
+      ]
+    ],
+    "interactive": true
+  },
+  {
+    "id": "stockgate",
+    "course": "branchlab",
+    "title": "讓售罄的商品停止扣庫存",
+    "question": "哪個順序能避免超賣？",
+    "sections": [
+      [
+        "收到訂購",
+        "buy.addEventListener(\"click\", order)",
+        "用購買按鈕觸發一次訂購事件。連按三次，檢查第三次是否仍會扣庫存。",
+        "click,購物車,事件"
+      ],
+      [
+        "先檢查再扣",
+        "if (stock <= 0) return",
+        "庫存是零就結束這一次處理。把守門條件接在扣庫存之前，才能防止負數。",
+        "guard,if,庫存"
+      ],
+      [
+        "顯示剩餘",
+        "stock -= 1",
+        "通過檢查才扣一件。觀察紀錄：從兩件開始，三次點擊應得到 1、0、0。",
+        "狀態,扣除,除錯"
+      ]
+    ],
+    "interactive": true
+  },
+  {
+    "id": "gridwall",
+    "course": "gridlab",
+    "title": "找出卡片牆換欄的臨界點",
+    "question": "卡片下限 120px、間距 12px，三欄至少多寬？",
+    "sections": [
+      [
+        "可用寬度",
+        "display: grid",
+        "把六張色票卡放進同一個網格。容器的寬度決定這排能放多少張。",
+        "grid,容器,排版"
+      ],
+      [
+        "卡片下限",
+        "repeat(auto-fit, minmax(120px, 1fr))",
+        "每張卡至少 120 像素，超過的空間平均分配。第三張放不下就換行。",
+        "minmax,auto-fit,欄數"
+      ],
+      [
+        "別忘間距",
+        "gap: 12px",
+        "三欄有兩道間距。三張 120 像素卡片加上兩道 12 像素間距，一共需要 384 像素。",
+        "gap,臨界點,間距"
+      ]
+    ],
+    "interactive": true
+  },
+  {
+    "id": "easerace",
+    "course": "easelab",
+    "title": "做一場等時不同速的動畫賽跑",
+    "question": "想要一開始快、接近終點慢，選哪條曲線？",
+    "sections": [
+      [
+        "相同路程",
+        "transform: translateX(180px)",
+        "兩個標記從相同位置出發，移動相同距離。保留一條等速軌道，才容易看出差異。",
+        "位移,transform,距離"
+      ],
+      [
+        "改變緩動",
+        "easing: \"ease-out\"",
+        "ease-out 在開頭走得快，終點前放慢。兩個標記仍會同時到達。",
+        "ease-out,linear,緩動"
+      ],
+      [
+        "調整時長",
+        "duration: 1200",
+        "把總時長拉長，再播放一次。時長決定何時到站，緩動決定途中每一刻的位置。",
+        "duration,時間,動畫"
+      ]
+    ],
+    "interactive": true
+  },
+  {
+    "id": "keybounce",
+    "course": "keylab",
+    "title": "把彈跳的最高點移到前半拍",
+    "question": "一秒的動畫在 300 毫秒到最高點，offset 是多少？",
+    "sections": [
+      [
+        "設定起點",
+        "transform: translateY(0)",
+        "把球放在地面，0% 與 100% 的高度設成相同，播放完就會回到原位。",
+        "keyframes,起點,終點"
+      ],
+      [
+        "放置最高點",
+        "offset: 0.3",
+        "offset 表示整段時間的比例。把最高點放在 30%，球會在前段升起，後段落下。",
+        "offset,最高點,時間軸"
+      ],
+      [
+        "改變高度",
+        "translateY(-80px)",
+        "負的 Y 位移會把球往上移。拖曳時間游標，逐格對照高度與進度。",
+        "translateY,高度,取樣"
+      ]
+    ],
+    "interactive": true
+  },
+  {
+    "id": "readmeter",
+    "course": "scrolllab",
+    "title": "替文章裝上讀到底才滿的進度條",
+    "question": "捲到最底時要得到 100%，分母該用什麼？",
+    "sections": [
+      [
+        "接收捲動",
+        "article.addEventListener(\"scroll\", update)",
+        "在文章視窗內捲動，用 scrollTop 取得已經移動的距離。",
+        "scroll,scrollTop,捲動"
+      ],
+      [
+        "真正的總路程",
+        "scrollHeight - clientHeight",
+        "文章到底時，還有一個視窗高度留在螢幕上。分母要用全文高度減去可視高度。",
+        "scrollHeight,clientHeight,進度"
+      ],
+      [
+        "對應到畫面",
+        "bar.style.transform = \"scaleX(\" + ratio + \")\"",
+        "把已捲距離除以可捲距離，從左側縮放色條。內容放得下一頁時，直接視為讀完。",
+        "scaleX,百分比,邊界"
+      ]
+    ],
+    "interactive": true
+  }
+]

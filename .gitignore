@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+.venv/
+.voice/
+*.sqlite*
+focus-flow-test-version.html
