@@ -18,7 +18,7 @@
 <div id="desk18" hidden><header id="phead"></header><div class="offlineShell"><nav id="nav" aria-label="工作區"></nav><div class="pmain"><div id="offlineView"></div><header class="legacy"><div class="head"><div class="brand"><i>ƒ</i>focus flow test version</div><div class="group"><button id="deskHome">入口</button><button id="student" class="on">學生</button><button id="teacher">教師批改</button></div></div></header>
 <div id="page" hidden><aside><div class="metric"><div><small id="metricLabel">已通過實作</small>　<b id="count">0 / 16</b></div><progress max="16" value="0" id="progress"></progress><small id="stats"></small><button id="nextTask">下一個待辦</button></div>
 <div class="shelf"><h2>學習清單</h2><select id="filter" aria-label="篩選進度"><option value="all">全部單元</option><option value="todo">待完成</option><option value="returned">待修改</option><option value="pending">待批改</option><option value="approved">已通過</option><option value="notes">有筆記</option></select><div id="list"></div></div></aside>
-<main><select id="mobile" aria-label="切換課堂"></select><div id="classTools" class="classActions" hidden><button id="classBack" type="button">返回互動課程</button><button type="button" id="classCode" hidden>進入程式實作</button><button id="classJump" type="button">前往互動區</button></div><div class="row title"><div><small id="course"></small><h1 id="title">網頁設計實作室</h1></div><div class="group"><button id="prev">上一題</button><button id="next">下一題</button></div></div>
+<main><select id="mobile" aria-label="切換課堂"></select><button type="button" id="labBack23" hidden>返回實作練習</button><div id="classTools" class="classActions" hidden><button id="classBack" type="button">返回互動課程</button><button type="button" id="classCode" hidden>進入程式實作</button><button id="classJump" type="button">前往互動區</button></div><div class="row title"><div><small id="course"></small><h1 id="title">網頁設計實作室</h1></div><div class="group"><button id="prev">上一題</button><button id="next">下一題</button></div></div>
 <div id="error" role="alert"></div><div id="plRoom"><div class="box" id="lesson"><h2 class="classFilmCaption" hidden>本課影片</h2><div class="filmgrid"><video id="movie" controls playsinline preload="metadata" aria-label="課程教學動畫"></video><div id="cues"></div></div>
 <div class="memo"><div class="row"><small id="point">00:00</small><input id="memo" maxlength="500" aria-label="時間筆記" placeholder="把這一秒的重點記下來"><button id="addNote">新增筆記</button></div><button type="button" id="readCue">朗讀目前片段</button><div id="notes"></div></div></div>
 <div id="plLessonEntry" tabindex="-1" hidden></div></div><section class="box campusBox" id="localQuiz"></section><div id="history" class="box" hidden></div><div id="lab"></div>
@@ -125,6 +125,7 @@ async function openLesson(i,asTeacher=teacher,v=-1){
    teacher=asTeacher;idx=i;const r=rows[i],l=lessons[i],s=status(r);
    rev=v<0&&(teacher||['pending','approved'].includes(s))?r.history.length-1:v;
    const w=r.history[rev];$('error').textContent='';$('course').textContent=bundle.names[l.course]+'　/　單元 '+(i+1)+' · '+statusName[s];$('title').textContent=l.title;const live=mode18==='lesson'&&!teacher&&PlayLab.has(l.id);
+   $('labBack23').hidden=mode18!=='lab';$('labBack23').onclick=()=>go18('實作練習');
    $('classCode').hidden=!(live&&Practice.has(l.id));$('classCode').onclick=()=>detail18(i,'lab');
    $('plRoom').classList.toggle('classRoom',live);
    $('plLessonEntry').hidden=!live;$('classTools').hidden=!live;
@@ -259,16 +260,16 @@ async function go18(name){
  if($('pickCourse'))$('pickCourse').onchange=e=>{courseFilter=e.target.value;go18(name)};
 }
 async function detail18(i,m,version=-1){
- if(!lessons[i]||!mine18(lessons[i].course))return;
+ if(!lessons[i]||!mine18(lessons[i].course)||opening)return;
  mode18=m;$('offlineView').hidden=true;$('page').hidden=false;$('page').dataset.mode=m;
- await openLesson(i,actor==='teacher',version);const old=$('localAsk18');if(old)old.remove();
+ await openLesson(i,actor==='teacher',version);if(m==='lab')$('labBack23').scrollIntoView({block:'nearest'});const old=$('localAsk18');if(old)old.remove();
  if(m==='lesson'){
  const q=document.createElement('section');q.id='localAsk18';q.className='box';q.innerHTML='<h2>課程提問</h2><form class="compose18"><input required maxlength="600" aria-label="課程問題" placeholder="輸入課程問題"><button type="submit">提問</button></form><div role="log" aria-label="課程對話"><small class="askEmpty">回答會顯示在這裡。</small></div>';$('plRoom').after(q);
  const result=q.querySelector('[role=log]');q.querySelector('form').onsubmit=e=>{e.preventDefault();const input=e.target.elements[0],raw=input.value.trim().toLowerCase();if(!raw)return;FF.ask(i,input.value.trim(),result);input.value=''};
 
  }
 }
-document.addEventListener('click',e=>{if(!actor)return;const el=e.target.closest('[data-p],[data-filter],[data-unit],[data-finish]');if(!el)return;if(el.dataset.p){if(el.dataset.p==='教學短片'||el.dataset.p==='學習工坊')courseFilter='';go18(el.dataset.p)}else if(el.dataset.filter){filter18=el.dataset.filter;go18(pageName)}else if(el.dataset.unit!==undefined)detail18(+el.dataset.unit,el.dataset.mode);else if(actor==='admin'){const cases=get18('cases',[]);const item=cases.find(x=>x.id===+el.dataset.finish);if(item){item.state='已處理';put18('cases',cases);go18(pageName)}}});
+document.addEventListener('click',e=>{if(!actor)return;const el=e.target.closest('#nav [data-p],#phead [data-p],#offlineView [data-p],#offlineView [data-filter],#offlineView [data-unit],#offlineView [data-finish]');if(!el)return;if(el.dataset.p){if(el.dataset.p==='教學短片'||el.dataset.p==='學習工坊')courseFilter='';go18(el.dataset.p)}else if(el.dataset.filter){filter18=el.dataset.filter;go18(pageName)}else if(el.dataset.unit!==undefined)detail18(+el.dataset.unit,el.dataset.mode);else if(actor==='admin'){const cases=get18('cases',[]);const item=cases.find(x=>x.id===+el.dataset.finish);if(item){item.state='已處理';put18('cases',cases);go18(pageName)}}});
 window.addEventListener('storage',e=>{if(actor&&!FF.cloud&&e.key==='ff18.permissions.'+actor){go18(pageName);return}if(actor&&!FF.cloud&&pageName==='班級社群'&&e.key==='ff18.chat.'+courseFilter&&!document.querySelector('#sendChat input')?.value)go18(pageName)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-playlab]');if(b && actor && actor!=='admin' && (FF.cloud||rights19(actor).active))PlayLab.open(b.dataset.playlab,FF.mode)});
 function showClassLink(route){

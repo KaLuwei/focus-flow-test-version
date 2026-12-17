@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'focus-flow-pages-' + self.registration.scope + '-';
-const CACHE = CACHE_PREFIX + 'v23';
+const CACHE = CACHE_PREFIX + 'v23.1';
 const shell = ['index.html','pages/class.js','pages/class.css','pages/model.js', 'pages/install.css', 'pages/install.js', 'manifest.webmanifest', 'static/studio-small.png', 'static/studio-icon.png'];
 const root = new URL(self.registration.scope);
 
