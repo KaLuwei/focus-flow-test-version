@@ -15,6 +15,23 @@ def render(online=False):
         item.update(short=media(item['id']+'-recap.mp4'),shortCover=media(item['id']+'-recap.jpg'),movie=media(item['id']+'.mp4'),poster=media(item['id']+'.jpg'))
     obj=dict(lessons=lessons,names={k:t for k,t,_ in json.loads(read('seed/courses.json'))})
     obj.update(desc={k:d for k,t,d in json.loads(read('seed/courses.json'))},intro=media('login-intro.mp4'),introCover=media('login-intro.jpg'),studentGuide=media('student-tour.mp4'),studentCover=media('student-tour.jpg'),guide=media('guide.mp4'),cover=media('studio.jpg'),quizzes=json.loads(read('seed/challenges.json')))
+    if online:
+        # Pages keeps the v23 classroom scripts separate from the embedded offline edition.
+        result = read('pages/template.html')
+        sources = {
+            'STYLE': 'static/labs.css', 'DESIGN': 'static/design.css',
+            'PLAYCSS': 'static/playlab.css', 'STAFFCSS': 'static/staff19.css',
+            'DESKCSS': 'portable/desk.css', 'SHELLCSS': 'static/v18.css',
+            'ENGINE': 'static/practice.js', 'TOUR': 'static/tour.js',
+            'LESSONLAB': 'static/lessonlab.js', 'PLAYLAB': 'static/playlab.js',
+            'SHELL18': 'static/v18.js',
+        }
+        for tag, path in sources.items():
+            marker = '/*' + tag + '*/'
+            if result.count(marker) != 1:
+                raise ValueError('Missing or duplicate Pages template marker ' + tag)
+            result = result.replace(marker, read(path))
+        return result.replace('/*DATA*/null', json.dumps(obj, ensure_ascii=False).replace('<', r'\u003c'))
     result=read('portable/template.html').replace('/*STYLE*/',read('static/labs.css')).replace('/*ENGINE*/',read('static/practice.js')).replace('/*APP*/',read('portable/app.js'))
     result=result.replace('/*DESIGN*/',read('static/design.css')+read('static/playlab.css')).replace('/*TOUR*/',read('static/tour.js')+'\n'+read('static/lessonlab.js')+'\n'+read('static/playlab.js')).replace('/*ENTRY*/',read('portable/entry.js'))
     result=result.replace('/*SHELL18*/',read('static/v18.js')).replace('/*DESK18*/',read('portable/staff19.js')+'\n'+read('portable/desk.js')).replace('</style>',read('static/v18.css')+read('portable/desk.css')+read('static/staff19.css')+'</style>',1)

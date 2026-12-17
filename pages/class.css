@@ -1,0 +1,31 @@
+.ff23{font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.ff23 .staffHead select,.ff23 .staffHead button{background:var(--card);color:var(--ink)}
+.ff23 .staffHead label{color:#fff}
+.ff23 label{display:grid;gap:5px;font-size:14px;min-width:0}
+.ff23 .ffbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ffbar label{flex:1 1 130px}
+.ff23 .staffCourses .box{justify-content:flex-start;margin:0}
+.ff23 .staffCourses .box>.ffbar{margin-top:auto}
+.ff23 .box{min-width:0}
+.ff23 .staffCourses{margin:14px 0}
+.ff23 .box form{border-top:1px solid var(--line);padding-block:12px 4px}
+.ff23 .box form:first-child{border-top:0}
+.ff23 :is(textarea,select,input){padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:100%;font:inherit}
+.ff23 textarea{resize:vertical;min-height:88px}
+.ff23 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:360px;overflow:auto;background:var(--soft);padding:14px;border-radius:12px;color:var(--ink)}
+.ff23 .ffref,.ff23 details{padding:12px 0;border-bottom:1px solid var(--line)}
+.ff23 summary{font-size:16px;font-weight:600}
+.ff23 .staffTable th,.ff23 .staffTable td{font-size:14px}
+.ff23 .staffTable{max-width:100%}
+.ff23 .ffempty{padding:18px;color:var(--quiet)}
+.ff23 output{font-size:14px;color:var(--link)}
+.ff23 [hidden],.ffAlert[hidden]{display:none!important}
+.ff23 video{display:block;width:100%;max-height:360px;background:#112b2b;object-fit:contain;border-radius:12px}
+.ffAlert{position:fixed;z-index:99999;bottom:24px;left:50%;transform:translateX(-50%);background:#163635;color:#fff;border:1px solid #d4ab66;box-shadow:0 6px 20px #0002;padding:14px 22px;border-radius:12px}
+.cloudEntry{margin-bottom:18px;padding-bottom:22px;border-bottom:1px solid var(--line);grid-column:1/-1}
+.cloudEntry a{display:block;background:#144a42;color:white;text-align:center;text-decoration:none;border-radius:12px;font-weight:650;padding:12px;margin-top:12px}
+.ff23 [data-form=message]{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.ff23 [data-form=message] .ffbar{margin:0}
+.ff23 .main,.ff23 .staffTabs button.main{background:#165148!important;color:#fff!important}
+.ff23 select{appearance:none;padding-right:32px!important;background-image:linear-gradient(45deg, transparent 50%, currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-repeat:no-repeat!important;background-size:6px 6px!important;background-position:right 16px center,right 10px center!important}
+@media(max-width:640px){.ff23 .staffTabs button{padding:8px 10px}.ff23 .staffHead .ffbar{width:100%}.ff23 .staffHead label{width:100%}.ff23 .staffHead select{width:100%}.ff23 .staffCourses{grid-template-columns:minmax(0,1fr)}}
